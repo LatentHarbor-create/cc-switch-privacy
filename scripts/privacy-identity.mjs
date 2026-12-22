@@ -21,8 +21,9 @@ const SKIP = [
 ];
 
 const RULES = [
-  // ~/.cc-switch, but not temp-file prefixes such as .cc-switch-backup-
-  [/\.cc-switch(?![-\w])/g, ".cc-switch-privacy"],
+  // ~/.cc-switch, but not temp-file prefixes such as .cc-switch-backup-, nor the
+  // Codex provider table [model_providers.cc-switch], whose id must not change.
+  [/(?<!\w)\.cc-switch(?![-\w])/g, ".cc-switch-privacy"],
   [/\bccswitch:\/\//g, "ccswitchprivacy://"],
   // The SQL export header stays as it is: it is a file format marker, and
   // keeping it lets users import a backup made by the official app.

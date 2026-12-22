@@ -2011,7 +2011,7 @@ fn top_level_order_is_open_apps_lightweight_quit() {
         ]
     );
     assert!(matches!(&menu[3], TrayEntry::Item { id, .. } if id == "nav:add:grokbuild"));
-    assert!(matches!(&menu[8], TrayEntry::Item { id, .. } if id == "quit"));
+    assert!(matches!(&menu[7], TrayEntry::Item { id, .. } if id == "quit"));
 }
 
 #[test]

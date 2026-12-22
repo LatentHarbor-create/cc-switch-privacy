@@ -1636,7 +1636,7 @@ base_url = "https://mine.example/v1"
 wire_api = "responses"
 experimental_bearer_token = "sk-mine"
 
-[model_providers.cc-switch-privacy]
+[model_providers.cc-switch]
 name = "Custom"
 base_url = "https://legacy.example/v1"
 experimental_bearer_token = "sk-legacy"
