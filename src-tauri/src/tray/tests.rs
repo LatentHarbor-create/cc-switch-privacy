@@ -235,7 +235,9 @@ fn languages_match_shared_fixture() {
         "en-US",
         "fr-FR",
         "es",
+        "es-419",
         "pt-BR",
+        "it-IT",
     ];
     let path =
         std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../tests/config/languages.json");
@@ -311,7 +313,7 @@ fn locale_matches_language_and_chinese_region_boundaries() {
 
 #[test]
 fn locale_maps_without_matching_other_language_subtags() {
-    let cases: [(&str, &str, &[&str], &[&str]); 3] = [
+    let cases: [(&str, &str, &[&str], &[&str]); 6] = [
         (
             "locale_maps_korean_without_matching_other_language_subtags",
             "ko",
@@ -331,6 +333,24 @@ fn locale_maps_without_matching_other_language_subtags() {
             "de",
             &["de", "de-DE", "de-AT", "de-CH", "DE-de"],
             &["dsb", "del", "den-CA"],
+        ),
+        (
+            "locale_maps_spanish",
+            "es",
+            &["es", "es-ES", "es-419", "ES-mx"],
+            &["est", "ess"],
+        ),
+        (
+            "locale_maps_french",
+            "fr",
+            &["fr", "fr-FR", "fr-CA", "FR-fr"],
+            &["frr", "fry", "frp"],
+        ),
+        (
+            "locale_maps_portuguese",
+            "pt",
+            &["pt", "pt-BR", "pt-PT", "PT-br"],
+            &["pta", "ptu"],
         ),
     ];
     for (case, language, locales, unrelated) in cases {

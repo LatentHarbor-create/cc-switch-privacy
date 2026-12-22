@@ -21,9 +21,6 @@ const CJK = /[\u4e00-\u9fff]/;
 // Files whose Chinese text is not an error message shown in the interface.
 const SKIP =
   /(^|\/)tests?(\/|\.rs$|_)|_tests?\.rs$|test_support|^tray|privacy_filter|providers_seed|init_status|codex_client_catalog/;
-// Maintenance work whose failures are written to the log, not shown.
-const INTERNAL =
-  /^database\/schema\.rs$|^services\/session_usage|^services\/usage_stats|^codex_history_migration|^session_manager\/content/;
 const TOKEN =
   /\/\/[^\n]*|\/\*[\s\S]*?\*\/|\bb?r(#+)"[\s\S]*?"\1|\bb?r"[^"]*"|"(?:[^"\\]|\\[\s\S])*"|'(?:\\(?:x[0-9a-fA-F]{2}|u\{[^}]*\}|.)|[^\\'])'/g;
 
@@ -52,7 +49,7 @@ export function collect() {
   const found = new Map();
   for (const file of walk(SOURCE)) {
     const rel = path.relative(SOURCE, file).replaceAll("\\", "/");
-    if (SKIP.test(rel) || INTERNAL.test(rel)) continue;
+    if (SKIP.test(rel)) continue;
     let source = fs.readFileSync(file, "utf8").replaceAll("\r\n", "\n");
     const tests = source.search(
       /#\[cfg\(test\)\]\s*(?:#\[[^\]]*\]\s*)*(?:pub(?:\([a-z]+\))? )?mod \w+ \{/,

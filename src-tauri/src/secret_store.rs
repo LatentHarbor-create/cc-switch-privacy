@@ -404,6 +404,15 @@ mod tests {
         Cipher::new(&[byte; KEY_LEN]).unwrap()
     }
 
+    /// Run by .github/workflows/rust-windows.yml, on a machine that is thrown away afterwards.
+    #[test]
+    #[ignore = "writes to the real system keychain"]
+    fn real_keychain_keeps_the_key() {
+        let first = load_or_create_key().unwrap();
+        assert_eq!(first.len(), KEY_LEN);
+        assert_eq!(load_or_create_key().unwrap(), first);
+    }
+
     #[test]
     fn round_trip_hides_the_plaintext_and_is_stable() {
         let cipher = cipher_from(7);

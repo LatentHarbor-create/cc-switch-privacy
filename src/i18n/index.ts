@@ -13,8 +13,11 @@ const LOCALE_LOADERS: Record<
 > = {
   de: () => import("./locales/de.json"),
   en: () => import("./locales/en.json"),
+  es: () => import("./locales/es.json"),
+  fr: () => import("./locales/fr.json"),
   ja: () => import("./locales/ja.json"),
   ko: () => import("./locales/ko.json"),
+  pt: () => import("./locales/pt.json"),
   ru: () => import("./locales/ru.json"),
   tr: () => import("./locales/tr.json"),
   zh: () => import("./locales/zh.json"),

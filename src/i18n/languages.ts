@@ -13,8 +13,11 @@ export const LANGUAGES = [
   },
   { id: "en", labelKey: "settings.languageOptionEnglish", locale: "en-US" },
   { id: "de", labelKey: "settings.languageOptionGerman", locale: "de-DE" },
+  { id: "es", labelKey: "settings.languageOptionSpanish", locale: "es-ES" },
+  { id: "fr", labelKey: "settings.languageOptionFrench", locale: "fr-FR" },
   { id: "ja", labelKey: "settings.languageOptionJapanese", locale: "ja-JP" },
   { id: "ko", labelKey: "settings.languageOptionKorean", locale: "ko-KR" },
+  { id: "pt", labelKey: "settings.languageOptionPortuguese", locale: "pt-BR" },
   { id: "ru", labelKey: "settings.languageOptionRussian", locale: "ru-RU" },
   { id: "tr", labelKey: "settings.languageOptionTurkish", locale: "tr-TR" },
 ] as const;
@@ -39,7 +42,7 @@ export function isTraditionalChineseTag(tag: string): boolean {
 
 /**
  * 系统区域对应的界面语言：繁中区域用 zh-TW，其余中文用 zh，界面有的语言
- * 按主标签认，认得出但界面没有的语言（法、西等）用英文：英文大多数人能读，
+ * 按主标签认，认得出但界面没有的语言（如意大利语）用英文：英文大多数人能读，
  * 简中几乎不能。区域为空时用默认的 en。
  */
 export function languageFromLocale(locale: string): Language {

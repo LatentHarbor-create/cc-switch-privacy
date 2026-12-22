@@ -43,7 +43,7 @@ describe("syncLanguageFromSettings", () => {
     await i18n.changeLanguage("en");
 
     await syncLanguageFromSettings(undefined);
-    await syncLanguageFromSettings("fr");
+    await syncLanguageFromSettings("it");
 
     expect(i18n.language).toBe("en");
     expect(localStorage.getItem("language")).toBeNull();

@@ -24,7 +24,7 @@ describe("Turkish language detection", () => {
     expect(i18n.language).toBe("tr");
     expect(i18n.t("common.save")).toBe("Kaydet");
   });
-  it.each(["it-IT", "fr", "es-ES"])(
+  it.each(["it-IT", "nl", "pl-PL"])(
     "uses English for unsupported system language %s",
     async (language) => {
       vi.stubGlobal("navigator", { language });

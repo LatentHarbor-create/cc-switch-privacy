@@ -43,7 +43,7 @@ describe("document language", () => {
     syncDocumentLanguage("zh");
     expect(document.documentElement.lang).toBe("zh-CN");
 
-    syncDocumentLanguage("fr");
+    syncDocumentLanguage("it");
     syncDocumentLanguage(null);
     expect(document.documentElement.lang).toBe("zh-CN");
   });
