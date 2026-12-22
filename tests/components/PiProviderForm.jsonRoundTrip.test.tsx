@@ -211,7 +211,7 @@ describe("PiProviderForm JSON sync and native round-trip", () => {
       target: { value: "json-provider" },
     });
     fireEvent.change(screen.getByLabelText("provider.name"), {
-      target: { value: "CC Switch label" },
+      target: { value: "CC Switch Privacy label" },
     });
 
     const configEditor = screen.getByLabelText("provider.configJson");
@@ -662,7 +662,7 @@ describe("PiProviderForm JSON sync and native round-trip", () => {
         submitLabel="Save unnamed provider"
         onSubmit={onSubmit}
         onCancel={() => {}}
-        initialData={{ name: "CC Switch label", settingsConfig: input }}
+        initialData={{ name: "CC Switch Privacy label", settingsConfig: input }}
       />,
     );
 
@@ -688,12 +688,12 @@ describe("PiProviderForm JSON sync and native round-trip", () => {
         submitLabel="Save independent name"
         onSubmit={onSubmit}
         onCancel={() => {}}
-        initialData={{ name: "CC Switch label", settingsConfig: input }}
+        initialData={{ name: "CC Switch Privacy label", settingsConfig: input }}
       />,
     );
 
     expect(screen.getByLabelText("provider.name")).toHaveValue(
-      "CC Switch label",
+      "CC Switch Privacy label",
     );
     fireEvent.click(
       screen.getByRole("button", { name: "Save independent name" }),

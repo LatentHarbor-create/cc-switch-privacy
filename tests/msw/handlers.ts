@@ -61,7 +61,7 @@ export const handlers = [
   ),
   http.post(`${TAURI_ENDPOINT}/get_models_dev_sync_config`, () =>
     success({
-      configPath: "C:/Users/test/.cc-switch/model-pricing.json",
+      configPath: "C:/Users/test/.cc-switch-privacy/model-pricing.json",
       config: {
         source: "models.dev",
         autoSyncEnabled: true,
@@ -288,7 +288,7 @@ export const handlers = [
   // Skills / 用量：新加的只读或重投影命令，测试里默认都成功
   http.post(`${TAURI_ENDPOINT}/resync_skills_to_apps`, () => success([])),
   http.post(`${TAURI_ENDPOINT}/get_cc_switch_skills_dir`, () =>
-    success("/home/test/.cc-switch/skills"),
+    success("/home/test/.cc-switch-privacy/skills"),
   ),
   http.post(`${TAURI_ENDPOINT}/open_cc_switch_skills_dir`, () => success(true)),
   // 仓库访问令牌（#9666）：默认一个都没有，保存 / 删除原样回主机名

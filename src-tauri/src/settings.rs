@@ -25,7 +25,7 @@ fn default_true() -> bool {
 }
 
 /// Qoder CLI 的版本：国际版（`~/.qoder`、`qodercli`）或国内版（`~/.qoder-cn`、`qoderclicn`）。
-/// 两个版本的数据、账号和 MCP / Skills 目录互相独立，CC Switch 只管设备上选中的那一个。
+/// 两个版本的数据、账号和 MCP / Skills 目录互相独立，CC Switch Privacy 只管设备上选中的那一个。
 #[derive(Debug, Clone, Copy, Serialize, Deserialize, PartialEq, Eq, Default)]
 #[serde(rename_all = "lowercase")]
 pub enum QoderEdition {
@@ -35,7 +35,7 @@ pub enum QoderEdition {
 }
 
 /// WorkBuddy 桌面端的版本：国际版（WorkBuddy AI、`~/.workbuddy-ai`）或国内版（WorkBuddy、`~/.workbuddy`）。
-/// 两个版本的模型、账号、MCP / Skills / MEMORY.md 目录互相独立，CC Switch 只管设备上选中的那一个。
+/// 两个版本的模型、账号、MCP / Skills / MEMORY.md 目录互相独立，CC Switch Privacy 只管设备上选中的那一个。
 #[derive(
     Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize, Default,
 )]
@@ -177,6 +177,32 @@ fn default_profile() -> String {
     "default".to_string()
 }
 
+/// Cloud sync carries credentials, so plain HTTP is accepted only for this machine.
+/// An endpoint without a scheme (allowed for S3) defaults to HTTPS.
+fn require_private_sync_transport(endpoint: &str) -> Result<(), crate::error::AppError> {
+    let endpoint = endpoint.trim();
+    let is_http = endpoint
+        .get(..7)
+        .is_some_and(|scheme| scheme.eq_ignore_ascii_case("http://"));
+    if !is_http {
+        return Ok(());
+    }
+    let is_loopback = url::Url::parse(endpoint).is_ok_and(|url| match url.host() {
+        Some(url::Host::Domain(host)) => host.eq_ignore_ascii_case("localhost"),
+        Some(url::Host::Ipv4(ip)) => ip.is_loopback(),
+        Some(url::Host::Ipv6(ip)) => ip.is_loopback(),
+        None => false,
+    });
+    if is_loopback {
+        return Ok(());
+    }
+    Err(crate::error::AppError::localized(
+        "sync.https_required",
+        "云同步只允许 HTTPS 地址（本机地址除外）",
+        "Cloud sync requires an HTTPS address (except for this computer).",
+    ))
+}
+
 /// WebDAV 同步设置
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
@@ -234,6 +260,7 @@ impl WebDavSyncSettings {
                 "WebDAV username is required.",
             ));
         }
+        require_private_sync_transport(&self.base_url)?;
         Ok(())
     }
 
@@ -339,6 +366,7 @@ impl S3SyncSettings {
                 "S3 Secret Access Key is required.",
             ));
         }
+        require_private_sync_transport(&self.endpoint)?;
         Ok(())
     }
 
@@ -523,7 +551,7 @@ pub(crate) const LANGUAGES: &[&str] = &["zh", "zh-TW", "en", "de", "ja", "ko", "
 
 /// 应用设置结构
 ///
-/// 存储设备级别设置，保存在本地 `~/.cc-switch/settings.json`，不随数据库同步。
+/// 存储设备级别设置，保存在本地 `~/.cc-switch-privacy/settings.json`，不随数据库同步。
 /// 这确保了云同步场景下多设备可以独立运作。
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
@@ -594,7 +622,7 @@ pub struct AppSettings {
     /// many users do not want to chase every release).
     #[serde(default)]
     pub check_tool_updates_on_startup: bool,
-    /// 自动下载 CC Switch 新版本，下好后问用户要不要安装（默认关）。设备级，不随云同步。
+    /// 自动下载 CC Switch Privacy 新版本，下好后问用户要不要安装（默认关）。设备级，不随云同步。
     #[serde(default)]
     pub auto_update_enabled: bool,
     /// 点托盘图标出原生菜单，不出托盘面板（macOS / Windows；Linux 只能出原生菜单，不看这一项）。
@@ -685,8 +713,17 @@ pub struct AppSettings {
     pub quota_pace_display: Option<String>,
     /// 官方账号额度只在手动刷新时查询（授权中心开关，#8990）：开着时界面不自动查，托盘
     /// 悬停也不刷新官方账号额度；第三方余额脚本不受影响
-    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    ///
+    /// Privacy build: on by default. Always serialized, because a skipped `false` would be
+    /// read back as the default and silently undo the user's choice.
+    #[serde(default = "default_true")]
     pub official_quota_manual_only: bool,
+
+    /// Let other devices use the local proxy when it listens on a non-loopback address.
+    /// The proxy adds the stored credentials to every request it accepts, so this is off
+    /// unless the user turns it on.
+    #[serde(default)]
+    pub allow_remote_proxy_clients: bool,
 
     // ===== 主页面显示的应用 =====
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -902,7 +939,8 @@ impl Default for AppSettings {
             workbuddy_edition: None,
             quota_display: None,
             quota_pace_display: None,
-            official_quota_manual_only: false,
+            official_quota_manual_only: true,
+            allow_remote_proxy_clients: false,
             visible_apps: None,
             app_order: None,
             preferred_cli_paths: Default::default(),
@@ -1524,6 +1562,10 @@ pub fn get_proxy_client_host() -> Option<String> {
         .filter(|host| !host.is_empty())
 }
 
+pub fn allow_remote_proxy_clients() -> bool {
+    get_settings().allow_remote_proxy_clients
+}
+
 pub fn set_proxy_client_host(host: &str) -> Result<(), AppError> {
     let host = host.trim();
     mutate_settings(|settings| {
@@ -1837,6 +1879,53 @@ pub fn update_s3_sync_status(status: WebDavSyncStatus) -> Result<(), AppError> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn privacy_defaults_make_no_automatic_requests() {
+        for settings in [
+            AppSettings::default(),
+            serde_json::from_str::<AppSettings>("{}").unwrap(),
+        ] {
+            assert!(settings.official_quota_manual_only);
+            assert!(!settings.auto_update_enabled);
+            assert!(!settings.check_tool_updates_on_startup);
+            assert!(!settings.allow_remote_proxy_clients);
+        }
+    }
+
+    #[test]
+    fn automatic_quota_choice_survives_a_round_trip() {
+        let settings = AppSettings {
+            official_quota_manual_only: false,
+            ..AppSettings::default()
+        };
+        let json = serde_json::to_string(&settings).unwrap();
+        let restored: AppSettings = serde_json::from_str(&json).unwrap();
+        assert!(!restored.official_quota_manual_only);
+    }
+
+    #[test]
+    fn sync_rejects_plain_http_except_loopback() {
+        for ok in [
+            "https://dav.example.com",
+            "minio.example.com",
+            "",
+            "http://localhost:9000",
+            "http://127.0.0.1:9000",
+            "http://[::1]:9000",
+        ] {
+            assert!(require_private_sync_transport(ok).is_ok(), "{ok}");
+        }
+        for bad in [
+            "http://dav.example.com",
+            "HTTP://dav.example.com",
+            "http://192.168.1.5:9000",
+            "http://localhost.evil.example",
+            "http://127.0.0.1@evil.example",
+        ] {
+            assert!(require_private_sync_transport(bad).is_err(), "{bad}");
+        }
+    }
 
     #[cfg(unix)]
     #[test]

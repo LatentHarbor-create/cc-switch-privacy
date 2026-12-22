@@ -57,13 +57,7 @@ describe("kimiProviderPresets", () => {
     expect(new Set(kimiProviderPresets.map(presetGroup))).toEqual(
       new Set(["vendor", "thirdparty", "cloud", "local"]),
     );
-    for (const name of [
-      "88API",
-      "A6API",
-      "AICodeMirror",
-      "OpenRouter",
-      "TokenFactory",
-    ]) {
+    for (const name of ["OpenRouter"]) {
       expect(presetGroup(find(name))).toBe("thirdparty");
       expect(find(name).apiKeyUrl).toBeTruthy();
     }
@@ -197,9 +191,5 @@ describe("kimiProviderPresets", () => {
           expect(config.support_efforts).toContain(config.default_effort);
       }
     }
-    expect(model("PackyCode", "claude-opus-5-5")).toMatchObject({
-      adaptive_thinking: true,
-      max_output_size: 128000,
-    });
   });
 });

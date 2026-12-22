@@ -1,0 +1,128 @@
+import { execFileSync } from "node:child_process";
+import { readFileSync, readdirSync } from "node:fs";
+import path from "node:path";
+import { describe, expect, it } from "vitest";
+import policy from "@/config/presetPolicy.json";
+import { providerPresets } from "@/config/claudeProviderPresets";
+import { claudeDesktopProviderPresets } from "@/config/claudeDesktopProviderPresets";
+import { codebuddyProviderPresets } from "@/config/codebuddyProviderPresets";
+import { codexProviderPresets } from "@/config/codexProviderPresets";
+import { copilotProviderPresets } from "@/config/copilotProviderPresets";
+import { dshProviderPresets } from "@/config/dshProviderPresets";
+import { geminiProviderPresets } from "@/config/geminiProviderPresets";
+import { grokBuildProviderPresets } from "@/config/grokBuildProviderPresets";
+import { hermesProviderPresets } from "@/config/hermesProviderPresets";
+import { kimiProviderPresets } from "@/config/kimiProviderPresets";
+import { mcodeProviderPresets } from "@/config/mcodeProviderPresets";
+import { ompProviderPresets } from "@/config/ompProviderPresets";
+import { openclawProviderPresets } from "@/config/openclawProviderPresets";
+import { opencodeProviderPresets } from "@/config/opencodeProviderPresets";
+import { piProviderPresets } from "@/config/piProviderPresets";
+import { qoderProviderPresets } from "@/config/qoderProviderPresets";
+import { workbuddyProviderPresets } from "@/config/workbuddyProviderPresets";
+import { zcodeProviderPresets } from "@/config/zcodeProviderPresets";
+
+const ROOT = path.resolve(__dirname, "../..");
+const read = (file: string) => readFileSync(path.join(ROOT, file), "utf8");
+
+interface AnyPreset {
+  name: string;
+  category?: string;
+  isPartner?: boolean;
+  primePartner?: boolean;
+  partnerPromotionKey?: string;
+}
+const catalogs: Record<string, readonly AnyPreset[]> = {
+  claude: providerPresets,
+  claudeDesktop: claudeDesktopProviderPresets,
+  codebuddy: codebuddyProviderPresets,
+  codex: codexProviderPresets,
+  copilot: copilotProviderPresets,
+  dsh: dshProviderPresets,
+  gemini: geminiProviderPresets,
+  grok: grokBuildProviderPresets,
+  hermes: hermesProviderPresets,
+  kimi: kimiProviderPresets,
+  mcode: mcodeProviderPresets,
+  omp: ompProviderPresets,
+  openclaw: openclawProviderPresets,
+  opencode: opencodeProviderPresets,
+  pi: piProviderPresets,
+  qoder: qoderProviderPresets,
+  workbuddy: workbuddyProviderPresets,
+  zcode: zcodeProviderPresets,
+};
+
+describe("preset policy", () => {
+  it.each(Object.entries(catalogs))(
+    "%s has only allowed third parties and no sponsor marks",
+    (_app, presets) => {
+      expect(presets.length).toBeGreaterThan(0);
+      for (const preset of presets) {
+        if (policy.restrictedCategories.includes(preset.category ?? ""))
+          expect(policy.allowedThirdParty).toContain(preset.name);
+        expect(preset.isPartner, preset.name).toBeFalsy();
+        expect(preset.primePartner, preset.name).toBeFalsy();
+        expect(preset.partnerPromotionKey, preset.name).toBeUndefined();
+      }
+    },
+  );
+
+  it("carries no tracking parameters in any preset file", () => {
+    const tracking = new RegExp(policy.trackingParamPattern, "i");
+    for (const file of readdirSync(path.join(ROOT, "src/config"))) {
+      if (!/Presets\.ts$/.test(file)) continue;
+      for (const [, url] of read(`src/config/${file}`).matchAll(
+        /"(https?:\/\/[^"\s]*\?[^"\s]*)"/g,
+      )) {
+        const query = url.split("?")[1].split("#")[0];
+        for (const part of query.split("&"))
+          expect(tracking.test(part.split("=")[0]), `${file}: ${url}`).toBe(
+            false,
+          );
+      }
+    }
+  });
+});
+
+describe("cleanup scripts leave nothing to do", () => {
+  it.each(["privacy-presets.mjs", "privacy-identity.mjs"])("%s", (script) => {
+    execFileSync(
+      process.execPath,
+      [path.join(ROOT, "scripts", script), "--check"],
+      { cwd: ROOT, stdio: "pipe" },
+    );
+  });
+});
+
+describe("network surface", () => {
+  const tauri = JSON.parse(read("src-tauri/tauri.conf.json"));
+
+  it("cannot be replaced by an upstream update", () => {
+    expect(tauri.identifier).not.toBe("com.ccswitch.desktop");
+    expect(tauri.plugins.updater.endpoints).toEqual([]);
+    expect(tauri.plugins.updater.pubkey).toBe("");
+  });
+
+  it("keeps the renderer from contacting any remote host", () => {
+    const csp: string = tauri.app.security.csp;
+    for (const directive of ["img-src", "connect-src"]) {
+      const sources = csp
+        .split(";")
+        .map((part) => part.trim().split(/\s+/))
+        .find(([name]) => name === directive)!
+        .slice(1);
+      for (const source of sources)
+        expect(source).toMatch(
+          /^('self'|data:|blob:|ipc:|http:\/\/ipc\.localhost)$/,
+        );
+    }
+  });
+
+  it("does not depend on a telemetry package", () => {
+    const manifests = read("package.json") + read("src-tauri/Cargo.toml");
+    expect(manifests).not.toMatch(
+      /sentry|posthog|amplitude|mixpanel|aptabase|umami|matomo|bugsnag|opentelemetry|google-analytics/i,
+    );
+  });
+});

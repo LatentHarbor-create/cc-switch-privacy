@@ -1,3 +1,4 @@
+import { APP_UPDATES_CONFIGURED } from "@/config/privacy";
 import { getVersion } from "@tauri-apps/api/app";
 
 export type UpdateChannel = "stable" | "beta";
@@ -48,6 +49,8 @@ export async function checkForUpdate(
 ): Promise<
   { status: "up-to-date" } | { status: "available"; info: UpdateInfo }
 > {
+  if (!APP_UPDATES_CONFIGURED) return { status: "up-to-date" };
+
   // 动态引入，避免在未安装插件时导致打包期问题
   const { check } = await import("@tauri-apps/plugin-updater");
 

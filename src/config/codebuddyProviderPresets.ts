@@ -4,7 +4,7 @@ import type { PresetFamilyFields } from "./presetFamilies";
 
 /**
  * One entry of CodeBuddy's `~/.codebuddy/models.json` `models` array.
- * See https://www.codebuddy.ai/docs/cli/models — the model `id` is the CC Switch
+ * See https://www.codebuddy.ai/docs/cli/models — the model `id` is the CC Switch Privacy
  * provider key, so it is not stored here.
  */
 export interface CodebuddyModelConfig {
@@ -13,7 +13,7 @@ export interface CodebuddyModelConfig {
   url?: string;
   apiKey?: string;
   /**
-   * Not edited by the form: CC Switch only targets OpenAI Chat Completions (full
+   * Not edited by the form: CC Switch Privacy only targets OpenAI Chat Completions (full
    * `/chat/completions` URL). Kept as-is when an existing entry carries it.
    */
   api?: string;
@@ -107,69 +107,6 @@ export const codebuddyProviderPresets: CodebuddyProviderPreset[] = [
       vendor: "LongCat",
       url: "https://api.longcat.chat/openai/v1/chat/completions",
       apiKey: "",
-      supportsToolCall: true,
-      supportsImages: true,
-      supportsReasoning: true,
-    },
-  },
-  {
-    // https://modelgo.ai/docs/agents/codebuddy
-    name: "ModelGo",
-    providerKey: "gpt-6.2-sol",
-    websiteUrl: "https://modelgo.ai",
-    apiKeyUrl:
-      "https://modelgo.ai/?utm_source=cc-switch&utm_medium=sponsorship&utm_content=app&campaign_id=cc-switch&ad_group_id=app",
-    category: "aggregator",
-    isPartner: true,
-    partnerPromotionKey: "modelgo",
-    icon: "modelgo",
-    settingsConfig: {
-      name: "GPT-6.2 Sol",
-      vendor: "ModelGo",
-      url: "https://api.modelgo.ai/v1/chat/completions",
-      apiKey: "",
-      maxInputTokens: 272000,
-      maxOutputTokens: 128000,
-      supportsToolCall: true,
-      supportsImages: true,
-      supportsReasoning: true,
-    },
-  },
-  {
-    // https://openkodo.ai/docs/api
-    name: "OpenKodo",
-    providerKey: "deepseek-v4.1-flash-1214",
-    websiteUrl: "https://openkodo.ai",
-    apiKeyUrl: "https://openkodo.ai/dashboard/keys",
-    category: "third_party",
-    icon: "openkodo",
-    settingsConfig: {
-      name: "DeepSeek V4.1 Flash",
-      vendor: "OpenKodo",
-      url: "https://api.openkodo.ai/v1/chat/completions",
-      apiKey: "",
-      maxInputTokens: 1000000,
-      maxOutputTokens: 65536,
-      supportsToolCall: true,
-      supportsImages: true,
-      supportsReasoning: true,
-    },
-  },
-  {
-    // https://router.open-design.ai/models/deepseek-v4-1-flash/
-    name: "OpenDesign",
-    providerKey: "deepseek-v4.1-flash",
-    websiteUrl: "https://open-design.ai",
-    apiKeyUrl: "https://open-design.ai/cloud/api-keys",
-    category: "third_party",
-    icon: "opendesign",
-    settingsConfig: {
-      name: "DeepSeek V4.1 Flash",
-      vendor: "OpenDesign",
-      url: "https://amr-link.open-design.ai/v1/chat/completions",
-      apiKey: "",
-      maxInputTokens: 1000000,
-      maxOutputTokens: 65536,
       supportsToolCall: true,
       supportsImages: true,
       supportsReasoning: true,

@@ -40,7 +40,9 @@ vi.mock("@/hooks/useSettings", () => ({
 
 vi.mock("@/hooks/useSkills", () => ({
   useInstalledSkills: () => ({ data: m.installed }),
-  useCcSwitchSkillsDir: () => ({ data: "/Users/jason/.cc-switch/skills" }),
+  useCcSwitchSkillsDir: () => ({
+    data: "/Users/jason/.cc-switch-privacy/skills",
+  }),
   useResyncSkillsToApps: () => ({ mutateAsync: m.resync, isPending: false }),
   useIsResyncingSkills: () => false,
 }));
@@ -117,11 +119,11 @@ describe("SkillsStorageSheet", () => {
     });
   });
 
-  it("shows the real CC Switch folder and opens it", async () => {
+  it("shows the real CC Switch Privacy folder and opens it", async () => {
     m.openDir.mockResolvedValue(undefined);
     renderDialog();
 
-    expect(screen.getByText("~/.cc-switch/skills")).toBeInTheDocument();
+    expect(screen.getByText("~/.cc-switch-privacy/skills")).toBeInTheDocument();
     await userEvent.click(
       screen.getByRole("button", {
         name: "skills.storageSheet.openFolderAria",

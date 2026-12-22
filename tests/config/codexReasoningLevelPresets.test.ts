@@ -180,14 +180,6 @@ describe("Codex preset pre-filled reasoning levels", () => {
     ["Zhipu GLM", "glm-5.3", ["low", "high", "max"], "max"],
     ["Zhipu GLM", "glm-5-turbo", ["max"]],
     ["Zhipu GLM en", "glm-5.3", ["low", "high", "max"], "max"],
-    // SiliconFlow .com 的 M3：平台级 enable_thinking 布尔开关（后端按平台
-    // 推断兜底），M3 官方可关思考 → 两态
-    ["SiliconFlow en", "MiniMaxAI/MiniMax-M3", ["none", "high"]],
-    // SiliconFlow .cn：平台仅 high/max，显式 high 与预设配置一致。
-    ["SiliconFlow", "deepseek-ai/DeepSeek-V4-Flash", ["high", "max"], "high"],
-    // 聚合平台尚未确认新 GLM 的开关/effort；单档不下发推理控制参数。
-    ["AtlasCloud", "zai-org/glm-5.3", ["high"]],
-    ["Novita AI", "zai-org/glm-5.3", ["high"]],
     // Groq gpt-oss（Chat 路由）：平台声明的 reasoning_effort 枚举
     // low/medium/high（console.groq.com/docs/reasoning，2026-10-14），含 high，
     // 无需显式默认
@@ -439,7 +431,6 @@ describe("Codex preset pre-filled reasoning levels", () => {
     // 两态假开关。
     const UNFILLED: Array<[string, string]> = [
       ["OpenCode Go", "mimo-v2.6-pro"],
-      ["ModelScope", "ZhipuAI/GLM-5.2"],
       // StepFun 无后缀 3.5-flash：官方未暴露 effort，单一常开思考态
       ["StepFun", "step-3.5-flash"],
       ["StepFun en", "step-3.5-flash"],

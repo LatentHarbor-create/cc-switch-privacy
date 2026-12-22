@@ -43,13 +43,17 @@ pub(super) async fn reject_browser_requests(
     let listen_address = state.config.read().await.listen_address.clone();
     let client_host = crate::settings::get_proxy_client_host();
     let conn_addrs = request.extensions().get::<ConnectionAddrs>().copied();
-    match check_request(
-        request.uri().path(),
-        request.headers(),
-        &listen_address,
-        conn_addrs,
-        client_host.as_deref(),
-    ) {
+    let decision = check_remote_peer(conn_addrs, crate::settings::allow_remote_proxy_clients())
+        .and_then(|()| {
+            check_request(
+                request.uri().path(),
+                request.headers(),
+                &listen_address,
+                conn_addrs,
+                client_host.as_deref(),
+            )
+        });
+    match decision {
         Ok(()) => next.run(request).await,
         Err(reason) => {
             log::warn!(
@@ -62,13 +66,25 @@ pub(super) async fn reject_browser_requests(
                 Json(json!({
                     "error": {
                         "type": "forbidden",
-                        "message": format!("CC Switch local proxy: {reason}"),
+                        "message": format!("CC Switch Privacy local proxy: {reason}"),
                     }
                 })),
             )
                 .into_response()
         }
     }
+}
+
+/// The proxy attaches the user's stored credentials to whatever it accepts, so another
+/// device on the network may not use it unless the user allowed that in settings.
+fn check_remote_peer(
+    conn_addrs: Option<ConnectionAddrs>,
+    allow_remote: bool,
+) -> Result<(), &'static str> {
+    if allow_remote || conn_addrs.is_none() || is_same_host_peer(conn_addrs) {
+        return Ok(());
+    }
+    Err("other devices are not allowed; enable remote proxy clients in settings")
 }
 
 fn check_request(
@@ -158,6 +174,26 @@ mod tests {
             map.insert(*name, value.parse().unwrap());
         }
         map
+    }
+
+    #[test]
+    fn other_devices_need_explicit_permission() {
+        let peer = |remote: &str, local: &str| {
+            Some(ConnectionAddrs {
+                remote: remote.parse().unwrap(),
+                local: Some(local.parse().unwrap()),
+            })
+        };
+        let lan = peer("192.168.1.42:54321", "192.168.1.5:15721");
+        assert!(check_remote_peer(lan, false).is_err());
+        assert_eq!(check_remote_peer(lan, true), Ok(()));
+        for same_host in [
+            peer("127.0.0.1:54321", "127.0.0.1:15721"),
+            peer("[::1]:54321", "[::1]:15721"),
+            peer("192.168.1.5:54321", "192.168.1.5:15721"),
+        ] {
+            assert_eq!(check_remote_peer(same_host, false), Ok(()));
+        }
     }
 
     #[test]

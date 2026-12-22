@@ -1,6 +1,5 @@
 import { describe, expect, it } from "vitest";
 import { providerPresets } from "@/config/claudeProviderPresets";
-import { hasIcon } from "@/icons/extracted";
 import { GPT_CONTEXT_WINDOW_CAP } from "@/lib/modelMetadata";
 import type { Provider } from "@/types";
 import { providerNeedsRouting } from "@/utils/providerCapabilities";
@@ -216,51 +215,6 @@ describe("Microsoft Foundry Provider Preset", () => {
   });
 });
 
-describe("Genesis Claude Code preset", () => {
-  const preset = providerPresets.find((p) => p.name === "Genesis");
-
-  it("uses the Genesis logo", () => {
-    expect(preset?.icon).toBe("genesis");
-    expect(hasIcon("genesis")).toBe(true);
-  });
-
-  it("routes Claude Code through OpenAI Chat with a user-supplied bearer key", () => {
-    expect(preset).toBeDefined();
-    expect(preset!.category).toBe("aggregator");
-    expect(preset!.apiFormat).toBe("openai_chat");
-    expect(preset!.settingsConfig).toMatchObject({
-      env: {
-        ANTHROPIC_BASE_URL: "https://token.moi.matrixorigin.cn",
-        ANTHROPIC_AUTH_TOKEN: "",
-      },
-    });
-
-    const provider: Provider = {
-      id: "genesis",
-      name: preset!.name,
-      category: preset!.category,
-      settingsConfig: preset!.settingsConfig as Record<string, any>,
-      meta: { apiFormat: preset!.apiFormat },
-    };
-    expect(providerNeedsRouting("claude", provider)).toBe(true);
-  });
-
-  it("starts with K3 and still discovers the account's chat model choices", () => {
-    const env = (preset!.settingsConfig as any).env;
-    expect(preset!.modelsUrl).toBe(
-      "https://token.moi.matrixorigin.cn/v1/models?type=chat",
-    );
-    for (const key of [
-      "ANTHROPIC_MODEL",
-      "ANTHROPIC_DEFAULT_HAIKU_MODEL",
-      "ANTHROPIC_DEFAULT_SONNET_MODEL",
-      "ANTHROPIC_DEFAULT_OPUS_MODEL",
-    ]) {
-      expect(env).toHaveProperty(key, "kimi-k3");
-    }
-  });
-});
-
 describe("Kimi API 预设的 1M 窗口声明", () => {
   // Claude Code 对非 claude- 前缀 id 默认按 200K 自动压缩，K3.1 Pro 是 1M
   // 模型，四档 id 必须带 [1m] 标记（上游 31038e68 的约定）
@@ -285,7 +239,6 @@ describe("1M 模型预设的窗口声明", () => {
     ["Gemini Native", "gemini-4-hydrogen[1m]"],
     ["StepFun", "step-5[1m]"],
     ["StepFun en", "step-5[1m]"],
-    ["Novita AI", "zai-org/glm-5.3[1m]"],
   ];
 
   for (const [name, model] of cases) {
@@ -301,15 +254,6 @@ describe("1M 模型预设的窗口声明", () => {
       expect(env.ANTHROPIC_DEFAULT_HAIKU_MODEL).toMatch(/\[1m\]$/);
     });
   }
-
-  it("AtlasCloud 用环境变量钉 1M（平台要求禁用 beta）", () => {
-    const preset = providerPresets.find((p) => p.name === "AtlasCloud");
-    const env = (preset!.settingsConfig as any).env;
-    expect(env.CLAUDE_CODE_DISABLE_EXPERIMENTAL_BETAS).toBe("1");
-    expect(env.CLAUDE_CODE_MAX_CONTEXT_TOKENS).toBe("1000000");
-    expect(env.CLAUDE_CODE_AUTO_COMPACT_WINDOW).toBe("1000000");
-    expect(env.ANTHROPIC_MODEL).toBe("zai-org/glm-5.3");
-  });
 });
 
 describe("Zhipu GLM 预设的档位分工", () => {

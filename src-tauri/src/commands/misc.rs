@@ -80,46 +80,18 @@ pub async fn copy_text_to_clipboard(text: String) -> Result<bool, String> {
     .map_err(|e| format!("剪贴板任务执行失败: {e}"))?
 }
 
+/// This build has no release channel yet, and upstream's downloads are a different app.
 #[tauri::command]
-pub async fn check_for_updates(handle: AppHandle) -> Result<bool, String> {
-    crate::host_open::open_url(
-        &handle,
-        "https://github.com/farion1231/cc-switch/releases/latest",
-    )
-    .map_err(|e| format!("打开更新页面失败: {e}"))?;
-
-    Ok(true)
+pub async fn check_for_updates(_handle: AppHandle) -> Result<bool, String> {
+    Err("This build has no update channel".to_string())
 }
 
-/// 便携版新版本压缩包的下载地址，命名与 release.yml 的「Prepare Windows Assets」一致：
-/// `CC-Switch-v<版本>-Windows[-arm64]-Portable.zip`。版本号不像版本号时返回 None。
-fn portable_zip_url(version: &str, arm64: bool) -> Option<String> {
-    let version = version.trim().trim_start_matches('v');
-    let looks_like_version = version.starts_with(|c: char| c.is_ascii_digit())
-        && version
-            .chars()
-            .all(|c| c.is_ascii_alphanumeric() || matches!(c, '.' | '-' | '+'));
-    if !looks_like_version {
-        return None;
-    }
-    let suffix = if arm64 { "-arm64" } else { "" };
-    Some(format!(
-        "https://github.com/farion1231/cc-switch/releases/download/v{version}/CC-Switch-v{version}-Windows{suffix}-Portable.zip"
-    ))
-}
-
-/// 便携版更新：直接下载对应架构的新版压缩包（解压覆盖即可，数据在 ~/.cc-switch 不受影响）。
-/// 不做原地替换自身 exe：那样很容易被杀毒软件当成病毒拦截。
 #[tauri::command]
 pub async fn open_portable_update_download(
-    handle: AppHandle,
-    version: String,
+    _handle: AppHandle,
+    _version: String,
 ) -> Result<bool, String> {
-    let url = portable_zip_url(&version, cfg!(target_arch = "aarch64"))
-        .unwrap_or_else(|| "https://github.com/farion1231/cc-switch/releases/latest".to_string());
-    crate::host_open::open_url(&handle, &url).map_err(|e| format!("打开更新页面失败: {e}"))?;
-
-    Ok(true)
+    Err("This build has no update channel".to_string())
 }
 
 /// 判断是否为便携版（绿色版）运行
@@ -803,9 +775,9 @@ pub(super) fn app_has_direct_installer(tool: &str, method: &str, platform: &str)
         .is_some_and(|installer| installer.platforms.iter().any(|target| target == platform))
 }
 
-/// Whether `tool` documents `channel` on `platform` in CC Switch's install catalog
+/// Whether `tool` documents `channel` on `platform` in CC Switch Privacy's install catalog
 /// (`appInstallers.json` + `installCommands.ts`). This only decides which directories to
-/// search and whether a channel CC Switch cannot update itself gets the Update Guide.
+/// search and whether a channel CC Switch Privacy cannot update itself gets the Update Guide.
 /// Never use it to decide whether an installation can be updated: the catalog lists what
 /// we recommend, so gating on it silently hides updates for every channel it omits.
 /// `resolve_update_command` answers that.
@@ -1526,7 +1498,7 @@ pub async fn run_tool_lifecycle_action(
                         return Err(if manager == "yarn" {
                             "Yarn Classic (1.x) is required for global installs.".into()
                         } else if manager == "pnpm" {
-                            "pnpm global bin directory is unavailable. Run pnpm setup in your terminal and restart CC Switch.".into()
+                            "pnpm global bin directory is unavailable. Run pnpm setup in your terminal and restart CC Switch Privacy.".into()
                         } else if manager == "powershell" {
                             "PowerShell is not available.".into()
                         } else if manager == "cmd" {
@@ -3631,21 +3603,6 @@ mod tests {
             actual, expected,
             "tests/config/tools.json 和 TOOLS 不一致；确认改动后用 CC_SWITCH_UPDATE_GOLDEN=1 重新生成，再同步前端 TOOL_DISPLAY_NAMES"
         );
-    }
-
-    #[test]
-    fn portable_zip_url_matches_release_asset_names() {
-        assert_eq!(
-            portable_zip_url("4.0.12", false).as_deref(),
-            Some("https://github.com/farion1231/cc-switch/releases/download/v4.0.12/CC-Switch-v4.0.12-Windows-Portable.zip")
-        );
-        assert_eq!(
-            portable_zip_url("v4.1.0-beta.1", true).as_deref(),
-            Some("https://github.com/farion1231/cc-switch/releases/download/v4.1.0-beta.1/CC-Switch-v4.1.0-beta.1-Windows-arm64-Portable.zip")
-        );
-        for bad in ["", "v", "latest", "4.0/../x", "4.0.0?x=1"] {
-            assert!(portable_zip_url(bad, false).is_none(), "{bad}");
-        }
     }
 
     #[test]

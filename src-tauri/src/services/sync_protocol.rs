@@ -265,6 +265,15 @@ pub(crate) fn validate_upload_against_remote_encryption(
     local_key: &str,
     allow_plaintext_overwrite: bool,
 ) -> Result<(), AppError> {
+    // Privacy build: the snapshot contains API keys, so it never leaves the device
+    // unencrypted. `allow_plaintext_overwrite` cannot override this.
+    if local_key.trim().is_empty() {
+        return Err(localized(
+            "sync.encryption.key_required",
+            "请先设置云数据加密密钥。本版本不会上传未加密的数据。",
+            "Set a Cloud Data Encryption Key first. This version never uploads unencrypted data.",
+        ));
+    }
     match inspect_remote_encryption(remote_manifest, local_key) {
         RemoteEncryptionStatus::Unencrypted | RemoteEncryptionStatus::Matched => Ok(()),
         RemoteEncryptionStatus::MissingKey => {
@@ -285,8 +294,8 @@ pub(crate) fn validate_upload_against_remote_encryption(
         )),
         RemoteEncryptionStatus::UnsupportedVersion(version) => Err(localized(
             "sync.encryption.unsupported_version",
-            format!("远端同步数据使用了不受支持的加密格式 (v{version})，请升级 CC Switch 后重试。"),
-            format!("Remote sync data uses an unsupported encryption format (v{version}). Upgrade CC Switch and try again."),
+            format!("远端同步数据使用了不受支持的加密格式 (v{version})，请升级 CC Switch Privacy 后重试。"),
+            format!("Remote sync data uses an unsupported encryption format (v{version}). Upgrade CC Switch Privacy and try again."),
         )),
         RemoteEncryptionStatus::Malformed => Err(localized(
             "sync.encryption.invalid_metadata",
@@ -315,8 +324,8 @@ pub(crate) fn validate_download_against_remote_encryption(
         )),
         RemoteEncryptionStatus::UnsupportedVersion(version) => Err(localized(
             "sync.encryption.unsupported_version",
-            format!("远端同步数据使用了不受支持的加密格式 (v{version})，请升级 CC Switch 后重试。"),
-            format!("Remote sync data uses an unsupported encryption format (v{version}). Upgrade CC Switch and try again."),
+            format!("远端同步数据使用了不受支持的加密格式 (v{version})，请升级 CC Switch Privacy 后重试。"),
+            format!("Remote sync data uses an unsupported encryption format (v{version}). Upgrade CC Switch Privacy and try again."),
         )),
         RemoteEncryptionStatus::Malformed => Err(localized(
             "sync.encryption.invalid_metadata",
@@ -1117,20 +1126,27 @@ mod tests {
         assert!(validate_upload_against_remote_encryption(None, "new-key", false).is_ok());
 
         let plain = manifest_with(PROTOCOL_FORMAT, PROTOCOL_VERSION, Some(DB_COMPAT_VERSION));
-        assert!(validate_upload_against_remote_encryption(Some(&plain), "", false).is_ok());
+        for key in ["", "   "] {
+            for allow in [false, true] {
+                assert!(validate_upload_against_remote_encryption(None, key, allow).is_err());
+                assert!(
+                    validate_upload_against_remote_encryption(Some(&plain), key, allow).is_err()
+                );
+            }
+        }
         assert!(validate_upload_against_remote_encryption(Some(&plain), "new-key", false).is_ok());
     }
 
     #[test]
-    fn upload_guard_blocks_plaintext_overwrite_unless_explicitly_confirmed() {
+    fn upload_guard_blocks_plaintext_overwrite_even_when_confirmed() {
         let remote = encrypted_manifest("shared-key");
 
         // Auto-sync / unconfirmed upload without key is refused
         assert!(validate_upload_against_remote_encryption(Some(&remote), "", false).is_err());
         assert!(validate_upload_against_remote_encryption(Some(&remote), "   ", false).is_err());
 
-        // Explicit manual confirmation allows going back to plaintext
-        assert!(validate_upload_against_remote_encryption(Some(&remote), "", true).is_ok());
+        // Privacy build: explicit confirmation does not allow plaintext either
+        assert!(validate_upload_against_remote_encryption(Some(&remote), "", true).is_err());
     }
 
     #[test]

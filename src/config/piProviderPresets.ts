@@ -130,102 +130,10 @@ const kimiForCodingModels = (): PiPresetModel[] => [
   }),
 ];
 
-const packyCodeModels = (): PiPresetModel[] => [
-  piModel("anthropic/claude-opus-5.5", {
-    id: "claude-opus-5-5",
-  }),
-  piModel("anthropic/claude-sonnet-5.5", {
-    id: "claude-sonnet-5-5",
-  }),
-  piModel("anthropic/claude-fable-5.1", { id: "claude-fable-5-1" }),
-];
-
-const apiNebulaModels = (): PiPresetModel[] => [
-  piModel("openai/gpt-6.2-sol", {
-    id: "gpt-6.2-sol",
-  }),
-  piModel("openai/gpt-6-astra", { id: "gpt-6-astra" }),
-];
-
-const aiCodeMirrorModels = (): PiPresetModel[] => [
-  piModel("anthropic/claude-opus-5.5", {
-    id: "claude-opus-5-5",
-  }),
-  piModel("anthropic/claude-sonnet-5.5", {
-    id: "claude-sonnet-5-5",
-  }),
-];
-
-const stringAiModels = (): PiPresetModel[] => [
-  piModel("openai/gpt-6.2-sol", {
-    id: "gpt-6.2-sol",
-  }),
-  piModel("openai/gpt-6-astra", {
-    id: "gpt-6-astra",
-  }),
-];
-
-const fennoAiModels = (): PiPresetModel[] => [
-  piModel("openai/gpt-6.2-sol", {
-    id: "gpt-6.2-sol",
-  }),
-];
-
-const runApiModels = (): PiPresetModel[] => [
-  piModel("anthropic/claude-opus-5.5", {
-    id: "claude-opus-5-5",
-  }),
-  piModel("anthropic/claude-sonnet-5.5", {
-    id: "claude-sonnet-5-5",
-  }),
-  piModel("anthropic/claude-haiku-5.5", {
-    id: "claude-haiku-5-5",
-  }),
-  piModel("anthropic/claude-fable-5.1", { id: "claude-fable-5-1" }),
-];
-
-const openModelModels = (): PiPresetModel[] => [
-  piModel("anthropic/claude-opus-5.5", { id: "claude-opus-5-5" }),
-  piModel("anthropic/claude-sonnet-5.5", { id: "claude-sonnet-5-5" }),
-  piModel("anthropic/claude-haiku-5.5", {
-    id: "claude-haiku-5-5",
-  }),
-  piModel("anthropic/claude-fable-5.1", { id: "claude-fable-5-1" }),
-];
-
-const grooRouteProModels = (): PiPresetModel[] => [
-  piModel("anthropic/claude-opus-5.5", { id: "claude-opus-5-5" }),
-  piModel("anthropic/claude-sonnet-5.5", { id: "claude-sonnet-5-5" }),
-];
-
-const claudeDashIdModels = (): PiPresetModel[] => [
-  piModel("anthropic/claude-opus-5.5", { id: "claude-opus-5-5" }),
-  piModel("anthropic/claude-sonnet-5.5", { id: "claude-sonnet-5-5" }),
-  piModel("anthropic/claude-fable-5.1", { id: "claude-fable-5-1" }),
-];
-
-const shengsuanyunModels = (): PiPresetModel[] => [
-  piModel("anthropic/claude-opus-5.5", {
-    id: "anthropic/claude-opus-5.5",
-  }),
-  piModel("anthropic/claude-sonnet-5.5", {
-    id: "anthropic/claude-sonnet-5.5",
-  }),
-  piModel("anthropic/claude-fable-5.1", {
-    id: "anthropic/claude-fable-5.1",
-  }),
-];
-
 const volcengineAgentPlanModels = (): PiPresetModel[] => [
   piModel("volcengine/ark-code-latest", {
     id: "ark-code-latest",
   }),
-];
-
-const modelflareModels = (): PiPresetModel[] => [
-  piModel("openai/gpt-6.2-sol", { id: "gpt-6.2-sol" }),
-  piModel("openai/gpt-6-astra", { id: "gpt-6-astra" }),
-  piModel("openai/gpt-6-luna", { id: "gpt-6-luna" }),
 ];
 
 const zhipuGlmModels = (): PiPresetModel[] => [
@@ -303,12 +211,6 @@ const claude55Models = (): PiPresetModel[] => [
   piModel("anthropic/claude-haiku-5.5", { id: "claude-haiku-5-5" }),
 ];
 
-const gpt6Models = (): PiPresetModel[] => [
-  piModel("openai/gpt-6.2-sol", { id: "gpt-6.2-sol" }),
-  piModel("openai/gpt-6-sol", { id: "gpt-6-sol" }),
-  piModel("openai/gpt-6-astra", { id: "gpt-6-astra" }),
-];
-
 /**
  * Pi-native provider catalog.
  *
@@ -319,47 +221,13 @@ const gpt6Models = (): PiPresetModel[] => [
  */
 const piProviderPresetDefinitions: PiProviderPreset[] = [
   {
-    name: "TokenPlus",
-    websiteUrl: "https://www.tokenplus.cn/",
-    apiKeyUrl: "https://www.tokenplus.cn/workspace",
-    category: "aggregator",
-    partnerPromotionKey: "tokenplus",
-    icon: "tokenplus",
-    providerKey: "cc-switch-tokenplus",
-    settingsConfig: {
-      name: "TokenPlus",
-      baseUrl: "https://api.tokenplus.cn/v1",
-      api: "openai-completions",
-      apiKey: "",
-      models: [
-        piModel("deepseek/deepseek-v4.1-flash-1017", {
-          id: "deepseek/deepseek-v4.1-flash-1017",
-          name: "DeepSeek V4.1 Flash 1017",
-        }),
-        piModel("zai/glm-5.3-flash", {
-          id: "z-ai/glm-5.3-flash",
-          name: "GLM 5.3 Flash",
-        }),
-        piModel("moonshotai/kimi-k3.1-pro", {
-          id: "moonshot-ai/kimi-k3.1-pro",
-          name: "Kimi K3.1 Pro",
-        }),
-        piModel("minimax/minimax-m3.1-flash", {
-          id: "minimax/m3.1-flash",
-          name: "MiniMax M3.1 Flash",
-        }),
-      ],
-    },
-  },
-  {
     name: "Kimi",
     family: "kimi",
     planKey: "payg",
     regionKey: "cn",
     providerKey: "cc-switch-kimi",
-    websiteUrl:
-      "https://platform.kimi.com?track_id=track-7cf2b91dcde043eda6ef9a95951a042c&aff=cc-switch",
-    apiKeyUrl: "https://platform.kimi.com/console/api-keys?aff=cc-switch",
+    websiteUrl: "https://platform.kimi.com",
+    apiKeyUrl: "https://platform.kimi.com/console/api-keys",
     settingsConfig: {
       name: "Kimi",
       baseUrl: "https://api.moonshot.cn/v1",
@@ -368,8 +236,6 @@ const piProviderPresetDefinitions: PiProviderPreset[] = [
       models: kimiModels(),
     },
     category: "cn_official",
-    primePartner: true,
-    partnerPromotionKey: "kimi",
     icon: "kimi",
     iconColor: "#6366F1",
   },
@@ -380,9 +246,8 @@ const piProviderPresetDefinitions: PiProviderPreset[] = [
     planKey: "payg",
     regionKey: "intl",
     providerKey: "cc-switch-kimi-global",
-    websiteUrl:
-      "https://platform.kimi.ai?track_id=track-674ed6e2af924a5682a87421f7cf753a&aff=cc-switch",
-    apiKeyUrl: "https://platform.kimi.ai/console/api-keys?aff=cc-switch",
+    websiteUrl: "https://platform.kimi.ai",
+    apiKeyUrl: "https://platform.kimi.ai/console/api-keys",
     settingsConfig: {
       name: "Kimi",
       baseUrl: "https://api.moonshot.ai/v1",
@@ -391,7 +256,6 @@ const piProviderPresetDefinitions: PiProviderPreset[] = [
       models: kimiModels(),
     },
     category: "cn_official",
-    partnerPromotionKey: "kimi",
     icon: "kimi",
     iconColor: "#6366F1",
   },
@@ -401,8 +265,8 @@ const piProviderPresetDefinitions: PiProviderPreset[] = [
     planKey: "coding",
     regionKey: "cn",
     providerKey: "cc-switch-kimi-for-coding",
-    websiteUrl: "https://www.kimi.com/code/?aff=cc-switch",
-    apiKeyUrl: "https://platform.kimi.com/console/api-keys?aff=cc-switch",
+    websiteUrl: "https://www.kimi.com/code/",
+    apiKeyUrl: "https://platform.kimi.com/console/api-keys",
     settingsConfig: {
       name: "Kimi For Coding",
       baseUrl: "https://api.kimi.com/coding",
@@ -411,7 +275,6 @@ const piProviderPresetDefinitions: PiProviderPreset[] = [
       models: kimiForCodingModels(),
     },
     category: "cn_official",
-    primePartner: true,
     icon: "kimi",
     iconColor: "#6366F1",
   },
@@ -422,8 +285,8 @@ const piProviderPresetDefinitions: PiProviderPreset[] = [
     planKey: "coding",
     regionKey: "intl",
     providerKey: "cc-switch-kimi-for-coding-global",
-    websiteUrl: "https://www.kimi.ai/code?aff=cc-switch",
-    apiKeyUrl: "https://www.kimi.ai/code?aff=cc-switch",
+    websiteUrl: "https://www.kimi.ai/code",
+    apiKeyUrl: "https://www.kimi.ai/code",
     settingsConfig: {
       name: "Kimi For Coding",
       baseUrl: "https://api.kimi.ai/coding",
@@ -436,618 +299,12 @@ const piProviderPresetDefinitions: PiProviderPreset[] = [
     iconColor: "#6366F1",
   },
   {
-    name: "PackyCode",
-    providerKey: "cc-switch-packy-code",
-    websiteUrl: "https://www.packyapi.net",
-    apiKeyUrl: "https://www.packyapi.net/register?aff=cc-switch",
-    settingsConfig: {
-      name: "PackyCode",
-      baseUrl: "https://www.packyapi.net",
-      api: "anthropic-messages",
-      apiKey: "",
-      models: packyCodeModels(),
-    },
-    category: "third_party",
-    isPartner: true,
-    partnerPromotionKey: "packycode",
-    icon: "packycode",
-  },
-  {
-    name: "APINebula",
-    providerKey: "cc-switch-apinebula",
-    websiteUrl: "https://apinebula.cc",
-    apiKeyUrl: "https://apinebula.cc/VjM74M",
-    settingsConfig: {
-      name: "APINebula",
-      baseUrl: "https://apinebula.cc/v1",
-      api: "openai-completions",
-      apiKey: "",
-      models: apiNebulaModels(),
-    },
-    category: "third_party",
-    isPartner: true,
-    partnerPromotionKey: "apinebula",
-    icon: "apinebula",
-  },
-  {
-    name: "AICodeMirror",
-    providerKey: "cc-switch-aicode-mirror",
-    websiteUrl: "https://www.aicodemirror.net",
-    apiKeyUrl: "https://www.aicodemirror.net/register?invitecode=9915W3",
-    settingsConfig: {
-      name: "AICodeMirror",
-      baseUrl: "https://api.aicodemirror.net",
-      api: "anthropic-messages",
-      apiKey: "",
-      models: aiCodeMirrorModels(),
-    },
-    category: "third_party",
-    isPartner: true,
-    partnerPromotionKey: "aicodemirror",
-    icon: "aicodemirror",
-    iconColor: "#000000",
-  },
-  {
-    name: "hao.ai",
-    providerKey: "cc-switch-hao-ai",
-    websiteUrl: "https://hao.ai",
-    apiKeyUrl: "https://hao.ai/invite/DTBZS3OR",
-    settingsConfig: {
-      name: "hao.ai",
-      baseUrl: "https://api.hao.ai/anthropic",
-      api: "anthropic-messages",
-      apiKey: "",
-      models: [
-        piModel("anthropic/claude-opus-5.5", {
-          id: "anthropic/claude-opus-5-5",
-        }),
-        piModel("anthropic/claude-sonnet-5.5", {
-          id: "anthropic/claude-sonnet-5-5",
-        }),
-      ],
-    },
-    category: "aggregator",
-    isPartner: true,
-    partnerPromotionKey: "haoai",
-    icon: "haoai",
-  },
-  {
-    name: "StringAI",
-    providerKey: "cc-switch-string-ai",
-    websiteUrl: "https://www.string.ink",
-    apiKeyUrl: "https://www.string.ink/register?ref=661AE533A60AF110",
-    settingsConfig: {
-      name: "StringAI",
-      baseUrl: "https://www.string.ink/v1",
-      api: "openai-completions",
-      apiKey: "",
-      models: stringAiModels(),
-    },
-    category: "aggregator",
-    isPartner: true,
-    partnerPromotionKey: "stringai",
-    icon: "stringai",
-  },
-  {
-    name: "FennoAI",
-    providerKey: "cc-switch-fenno-ai",
-    websiteUrl: "https://api.fenno.ai",
-    apiKeyUrl:
-      "https://api.fenno.ai/register?redirect=/purchase?tab=subscription%26group=16&aff=P9MR3D3PLCNL",
-    settingsConfig: {
-      name: "FennoAI",
-      baseUrl: "https://api.fenno.ai/v1",
-      api: "openai-completions",
-      apiKey: "",
-      models: fennoAiModels(),
-    },
-    category: "aggregator",
-    isPartner: true,
-    partnerPromotionKey: "fenno",
-    icon: "fenno",
-  },
-  {
-    name: "RunAPI",
-    providerKey: "cc-switch-run-api",
-    websiteUrl: "https://runapi.site",
-    apiKeyUrl: "https://runapi.site/register?aff=iOKB",
-    settingsConfig: {
-      name: "RunAPI",
-      baseUrl: "https://runapi.site",
-      api: "anthropic-messages",
-      apiKey: "",
-      models: runApiModels(),
-    },
-    category: "aggregator",
-    isPartner: true,
-    partnerPromotionKey: "runapi",
-    icon: "runapi",
-  },
-  {
-    name: "ModelGo",
-    providerKey: "cc-switch-modelgo",
-    websiteUrl: "https://modelgo.ai",
-    apiKeyUrl:
-      "https://modelgo.ai/?utm_source=cc-switch&utm_medium=sponsorship&utm_content=app&campaign_id=cc-switch&ad_group_id=app",
-    // 文档 modelgo.ai/docs/agents：OpenAI 兼容入口 /v1，走 Chat Completions；型号见
-    // modelgo.ai/models（2026-12-16），未用真 Key 验证。窗口按中转口径封顶 272K
-    settingsConfig: {
-      name: "ModelGo",
-      baseUrl: "https://api.modelgo.ai/v1",
-      api: "openai-completions",
-      apiKey: "",
-      models: [
-        piModel("openai/gpt-6.2-sol", { id: "gpt-6.2-sol" }),
-        piModel("openai/gpt-6-astra", { id: "gpt-6-astra" }),
-        piModel("deepseek/deepseek-flash", {
-          id: "deepseek-flash",
-          thinkingProfile: "deepseekV4",
-        }),
-      ],
-    },
-    category: "aggregator",
-    isPartner: true,
-    partnerPromotionKey: "modelgo",
-    icon: "modelgo",
-  },
-  {
-    name: "OpenModel",
-    providerKey: "cc-switch-open-model",
-    websiteUrl: "https://www.openmodel.ai",
-    apiKeyUrl: "https://www.openmodel.ai?ref=cc-switch",
-    settingsConfig: {
-      name: "OpenModel",
-      baseUrl: "https://api.openmodel.ai",
-      api: "anthropic-messages",
-      apiKey: "",
-      models: openModelModels(),
-    },
-    category: "aggregator",
-    isPartner: true,
-    partnerPromotionKey: "openmodel",
-    icon: "openmodel",
-  },
-  {
-    name: "GrooRoute Pro",
-    providerKey: "cc-switch-grooroute-pro",
-    websiteUrl: "https://grooroute.pro",
-    apiKeyUrl: "https://grooroute.pro/sign-up?aff=qqm9",
-    settingsConfig: {
-      name: "GrooRoute Pro",
-      baseUrl: "https://grooroute.pro",
-      api: "anthropic-messages",
-      apiKey: "",
-      models: grooRouteProModels(),
-    },
-    category: "aggregator",
-    isPartner: true,
-    partnerPromotionKey: "grooroute",
-    icon: "grooroute",
-  },
-  {
-    name: "BuyToken",
-    providerKey: "cc-switch-buytoken",
-    websiteUrl: "https://buytoken.work",
-    apiKeyUrl: "https://buytoken.work/sign-up?aff=cc-switch",
-    settingsConfig: {
-      name: "BuyToken",
-      baseUrl: "https://api.buytoken.work",
-      api: "anthropic-messages",
-      apiKey: "",
-      models: grooRouteProModels(),
-    },
-    category: "aggregator",
-    isPartner: true,
-    partnerPromotionKey: "buytoken",
-    icon: "buytoken",
-  },
-  {
-    name: "TokenFactory",
-    nameKey: "providerForm.presets.tokenfactory",
-    providerKey: "cc-switch-tokenfactory",
-    websiteUrl: "https://tokenfactory.cn",
-    apiKeyUrl: "https://console.tokenfactory.cn/login",
-    settingsConfig: {
-      name: "TokenFactory",
-      // 官方 Pi 文档（docs.tokenfactory.cn/tools/pi，2026-10-15 核对）；
-      // 平台入口最大输出 128K，低于目录里的 131072，须覆盖
-      baseUrl: "https://api.tokenfactory.cn/v1",
-      api: "openai-completions",
-      apiKey: "",
-      models: [
-        piModel("zai/glm-5.3", { id: "glm-5.3", maxTokens: 128_000 }),
-        piModel("moonshotai/kimi-k3", { id: "kimi-k3" }),
-        // V4.1 Flash 1017 为较新的带日期构建，窗口与最大输出取站点目录
-        piModel("deepseek/deepseek-flash", {
-          id: "deepseek-v4.1-flash-1017",
-          name: "DeepSeek V4.1 Flash 1017",
-          contextWindow: 1_000_000,
-          maxTokens: 384_000,
-        }),
-        // V4.1 Flash 平台标注可看图，目录里的 V4 Flash 只收文本
-        piModel("deepseek/deepseek-v4-flash", {
-          id: "deepseek-v4.1-flash",
-          name: "DeepSeek V4.1 Flash",
-          input: ["text", "image"],
-          contextWindow: 1_048_576,
-        }),
-        piModel("zai/glm-5.3-flash", {
-          id: "glm-5.3-flash",
-          maxTokens: 128_000,
-        }),
-        piModel("qwen/qwen3.8-flash", {
-          id: "qwen3.8-flash",
-          maxTokens: 128_000,
-        }),
-      ],
-    },
-    category: "aggregator",
-    icon: "tokenfactory",
-  },
-  // FluxA AgentMarket 以合作价转售的百度智能云 TokenPlan：产品页写明
-  // "purchase it through AgentMarket, then use Baidu AI Cloud's endpoint and
-  // API key directly"，端点取其所链的百度国际站 Token Plan Enterprise 文档
-  // （2026-09-16 版）team 专属基址 —— 与国内个人版 qianfan.baidubce.com/
-  // .../personal 是两套部署，勿合并。阵容与 claude/codex/opencode/openclaw/
-  // hermes 五 app 的 FluxA 预设同源：七款取 FluxA 产品页模型表（排除标
-  // Coming soon 的 deepseek-v4-pro-0813 / glm-5.3），kimi-k2.6 是定稿赞助
-  // 文案点名补的。deepseek-v4-flash-0731 无独立目录键，按 v4-flash 同款
-  // 能力取用、id 写真实 wire 名。思考档位（thinkingProfile）不填：国内版
-  // 有、国际 team 部署未实测，与 Codex 侧不声明 codexChatReasoning 同理
-  {
-    name: "FluxA Token Plan",
-    providerKey: "cc-switch-fluxa-token-plan",
-    websiteUrl: "https://agentmarket.fluxapay.xyz/",
-    apiKeyUrl: "https://agentmarket.fluxapay.xyz/marketplace/tokenplans",
-    settingsConfig: {
-      name: "FluxA Token Plan",
-      baseUrl: "https://api.baiduqianfan.ai/v2/tokenplan/team",
-      api: "openai-completions",
-      apiKey: "",
-      models: [
-        piModel("deepseek/deepseek-v4-flash", {
-          id: "deepseek-v4-flash-0731",
-          name: "DeepSeek V4 Flash 0731",
-        }),
-        piModel("deepseek/deepseek-flash", { id: "deepseek-v4.1-flash" }),
-        piModel("deepseek/deepseek-v3.2", { id: "deepseek-v3.2" }),
-        piModel("zai/glm-5.3", { id: "glm-5.3" }),
-        piModel("zai/glm-5.1", { id: "glm-5.1" }),
-        piModel("zai/glm-5", { id: "glm-5" }),
-        piModel("moonshotai/kimi-k3", { id: "kimi-k3" }),
-      ],
-    },
-    category: "aggregator",
-    isPartner: true,
-    partnerPromotionKey: "fluxa",
-    icon: "fluxa",
-  },
-  {
-    name: "SudoCode.chat",
-    family: "sudocode",
-    providerKey: "cc-switch-sudo-code-chat",
-    websiteUrl: "https://sudocode.chat",
-    apiKeyUrl: "https://links.sudocode.chat/cc-switch-app",
-    settingsConfig: {
-      name: "SudoCode.chat",
-      baseUrl: "https://api.sudocode.chat/v1",
-      api: "openai-responses",
-      apiKey: "",
-      models: [
-        piModel("openai/gpt-6.2-sol", {
-          id: "gpt-6.2-sol",
-        }),
-        piModel("openai/gpt-6-sol", { id: "gpt-6-sol" }),
-        piModel("openai/gpt-6-astra", { id: "gpt-6-astra" }),
-        piModel("openai/gpt-6-luna", { id: "gpt-6-luna" }),
-      ],
-    },
-    category: "third_party",
-    isPartner: true,
-    partnerPromotionKey: "sudocode",
-    icon: "sudocode",
-  },
-  {
-    name: "SudoCode.us",
-    family: "sudocode",
-    providerKey: "cc-switch-sudo-code-us",
-    websiteUrl: "https://sudocode.us",
-    apiKeyUrl: "https://sudocode.us",
-    settingsConfig: {
-      name: "SudoCode.us",
-      baseUrl: "https://sudocode.us/v1",
-      api: "openai-responses",
-      apiKey: "",
-      models: [
-        piModel("openai/gpt-6.2-sol", {
-          id: "gpt-6.2-sol",
-        }),
-        piModel("openai/gpt-6-sol", { id: "gpt-6-sol" }),
-        piModel("openai/gpt-6-astra", { id: "gpt-6-astra" }),
-      ],
-    },
-    category: "third_party",
-    isPartner: true,
-    icon: "sudocode-us",
-  },
-  {
-    name: "AIGoCode",
-    providerKey: "cc-switch-aigo-code",
-    websiteUrl: "https://aigocode.net",
-    apiKeyUrl: "https://aigocode.net/invite/CC-SWITCH",
-    settingsConfig: {
-      name: "AIGoCode",
-      baseUrl: "https://api.aigocode.dev",
-      api: "anthropic-messages",
-      apiKey: "",
-      models: packyCodeModels(),
-    },
-    category: "third_party",
-    isPartner: true,
-    partnerPromotionKey: "aigocode",
-    icon: "aigocode",
-    iconColor: "#5B7FFF",
-  },
-  {
-    name: "Qiniu",
-    nameKey: "providerForm.presets.qiniu",
-    providerKey: "cc-switch-qiniu",
-    websiteUrl: "https://s.qiniu.com/nMvAvy",
-    apiKeyUrl: "https://s.qiniu.com/nMvAvy",
-    settingsConfig: {
-      name: "Qiniu",
-      baseUrl: "https://api.qnaigc.com/v1",
-      api: "openai-completions",
-      apiKey: "",
-      models: [
-        piModel("openai/gpt-6.2-sol", { id: "gpt-6.2-sol" }),
-        piModel("moonshotai/kimi-k3", {
-          id: "moonshotai/kimi-k3",
-        }),
-        piModel("zai/glm-5.3", { id: "z-ai/glm-5.3" }),
-        piModel("zai/glm-5.3-flash", { id: "z-ai/glm-5.3-flash" }),
-      ],
-    },
-    category: "aggregator",
-    isPartner: true,
-    partnerPromotionKey: "qiniu",
-    icon: "qiniu",
-  },
-  {
-    name: "AICoding",
-    providerKey: "cc-switch-aicoding",
-    websiteUrl: "https://aicoding.inc",
-    apiKeyUrl: "https://aicoding.inc/i/CCSWITCH",
-    settingsConfig: {
-      name: "AICoding",
-      baseUrl: "https://api.aicoding.inc",
-      api: "anthropic-messages",
-      apiKey: "",
-      models: aiCodeMirrorModels(),
-    },
-    category: "third_party",
-    isPartner: true,
-    partnerPromotionKey: "aicoding",
-    icon: "aicoding",
-    iconColor: "#000000",
-  },
-  {
-    name: "SubRouter",
-    providerKey: "cc-switch-sub-router",
-    websiteUrl: "https://subrouter.ai",
-    apiKeyUrl: "https://subrouter.ai/register?aff=l3ri",
-    settingsConfig: {
-      name: "SubRouter",
-      baseUrl: "https://subrouter.ai/v1",
-      api: "openai-completions",
-      apiKey: "",
-      models: apiNebulaModels(),
-    },
-    category: "aggregator",
-    isPartner: true,
-    partnerPromotionKey: "subrouter",
-    icon: "subrouter",
-  },
-  {
-    name: "OspreyAI",
-    providerKey: "cc-switch-ospreyai",
-    websiteUrl: "https://open.ospreyai.cn",
-    apiKeyUrl: "https://open.ospreyai.cn",
-    settingsConfig: {
-      name: "OspreyAI",
-      baseUrl: "https://open.ospreyai.cn",
-      api: "anthropic-messages",
-      apiKey: "",
-      models: claudeDashIdModels(),
-    },
-    category: "aggregator",
-    isPartner: true,
-    partnerPromotionKey: "ospreyai",
-    icon: "ospreyai",
-  },
-  {
-    name: "Shengsuanyun",
-    nameKey: "providerForm.presets.shengsuanyun",
-    providerKey: "cc-switch-shengsuanyun",
-    websiteUrl: "https://www.shengsuanyun.com/?from=CH_4HHXMRYF",
-    apiKeyUrl: "https://www.shengsuanyun.com/?from=CH_4HHXMRYF",
-    settingsConfig: {
-      name: "Shengsuanyun",
-      baseUrl: "https://router.shengsuanyun.com/api",
-      api: "anthropic-messages",
-      apiKey: "",
-      models: shengsuanyunModels(),
-    },
-    category: "aggregator",
-    isPartner: true,
-    partnerPromotionKey: "shengsuanyun",
-    icon: "shengsuanyun",
-  },
-  {
-    name: "88API",
-    providerKey: "cc-switch-88api",
-    websiteUrl: "https://88api.net",
-    apiKeyUrl: "https://88api.net/sign-up?aff=HSGY",
-    settingsConfig: {
-      name: "88API",
-      baseUrl: "https://api.88api.net",
-      api: "anthropic-messages",
-      apiKey: "",
-      models: openModelModels(),
-    },
-    category: "aggregator",
-    isPartner: true,
-    partnerPromotionKey: "88api",
-    icon: "88api",
-  },
-  {
-    name: "APIKEY.FUN",
-    providerKey: "cc-switch-apikey-fun",
-    websiteUrl: "https://apikey.fan",
-    apiKeyUrl: "https://apikey.fan/register?aff=CCSwitch",
-    settingsConfig: {
-      name: "APIKEY.FUN",
-      baseUrl: "https://ai.api.tm",
-      api: "anthropic-messages",
-      apiKey: "",
-      models: runApiModels(),
-    },
-    category: "third_party",
-    isPartner: true,
-    partnerPromotionKey: "apikeyfun",
-    icon: "apikeyfun",
-  },
-  {
-    name: "9527CODE",
-    providerKey: "cc-switch-9527-code",
-    websiteUrl: "https://9527code.fun/register?channel=ccs",
-    apiKeyUrl: "https://9527code.fun/register?channel=ccs",
-    settingsConfig: {
-      name: "9527CODE",
-      baseUrl: "https://9527code.fun",
-      api: "anthropic-messages",
-      apiKey: "",
-      models: runApiModels(),
-    },
-    category: "aggregator",
-    isPartner: true,
-    partnerPromotionKey: "9527code",
-    icon: "9527code",
-  },
-  {
-    name: "Code0",
-    providerKey: "cc-switch-code0",
-    websiteUrl: "https://code0.ai",
-    apiKeyUrl: "https://code0.ai/agent/register/B2XHxGjGmRvqgznY",
-    settingsConfig: {
-      name: "Code0",
-      baseUrl: "https://code0.ai/v1",
-      api: "openai-completions",
-      apiKey: "",
-      models: apiNebulaModels(),
-    },
-    category: "aggregator",
-    icon: "code0",
-  },
-  {
-    name: "TeamoRouter",
-    providerKey: "cc-switch-teamo-router",
-    websiteUrl: "https://teamorouter.com",
-    apiKeyUrl:
-      "https://teamorouter.com/?utm_source=cc_switch&utm_medium=referral&utm_campaign=ai_directory",
-    settingsConfig: {
-      name: "TeamoRouter",
-      baseUrl: "https://api.teamorouter.com/v1",
-      api: "openai-completions",
-      apiKey: "",
-      models: [
-        piModel("openai/gpt-6.2-sol", { id: "gpt-6.2-sol" }),
-        piModel("openai/gpt-6-astra", { id: "gpt-6-astra" }),
-        piModel("openai/gpt-5.6-sol", {
-          id: "gpt-5.6-sol",
-        }),
-      ],
-    },
-    category: "aggregator",
-    isPartner: true,
-    partnerPromotionKey: "teamorouter",
-    icon: "teamorouter",
-  },
-  {
-    name: "TeamoRouter Claude",
-    providerKey: "cc-switch-teamo-router-claude",
-    websiteUrl: "https://teamorouter.com",
-    apiKeyUrl:
-      "https://teamorouter.com/?utm_source=cc_switch&utm_medium=referral&utm_campaign=ai_directory",
-    settingsConfig: {
-      name: "TeamoRouter Claude",
-      baseUrl: "https://api.teamorouter.com",
-      api: "anthropic-messages",
-      apiKey: "",
-      models: claudeDashIdModels(),
-    },
-    category: "aggregator",
-    isPartner: true,
-    partnerPromotionKey: "teamorouter",
-    icon: "teamorouter",
-  },
-  {
-    name: "PPIO",
-    providerKey: "cc-switch-ppio",
-    websiteUrl: "https://ppio.com",
-    apiKeyUrl: "https://ppio.com/activity/ccswitch",
-    settingsConfig: {
-      name: "PPIO",
-      baseUrl: "https://api.ppio.com/openai/v1",
-      api: "openai-completions",
-      apiKey: "",
-      models: [
-        {
-          ...piModel("deepseek/deepseek-v4-flash", {
-            id: "deepseek/deepseek-v4.1-flash",
-            name: "DeepSeek V4.1 Flash",
-            contextWindow: 1_048_576,
-            maxTokens: 393_216,
-            thinkingProfile: "deepseekV4",
-          }),
-          compat: { ...DEEPSEEK_THINKING_COMPAT },
-        },
-        piModel("moonshotai/kimi-k3.1-pro", { id: "moonshotai/kimi-k3.1-pro" }),
-        piModel("zai/glm-5.3", { id: "zai-org/glm-5.3" }),
-      ],
-    },
-    category: "aggregator",
-    isPartner: true,
-    partnerPromotionKey: "ppio",
-    icon: "ppio",
-    iconColor: "#2874FF",
-  },
-  {
-    name: "ClaudeCN",
-    providerKey: "cc-switch-claude-cn",
-    websiteUrl: "https://claudecn.top",
-    apiKeyUrl: "https://claudecn.ai/register?aff=HEL9",
-    settingsConfig: {
-      name: "ClaudeCN",
-      baseUrl: "https://claudecn.top",
-      api: "anthropic-messages",
-      apiKey: "",
-      models: runApiModels(),
-    },
-    category: "third_party",
-    isPartner: true,
-    partnerPromotionKey: "claudecn",
-    icon: "claudecn",
-  },
-  {
     name: "火山 Agent Plan",
     family: "volcengine",
     planKey: "agentPlan",
     providerKey: "cc-switch-agentplan",
-    websiteUrl:
-      "https://www.volcengine.com/activity/agentplan?ac=MMAP8JTTCAQ2&rc=6J6FV5N2&utm_source=OWO&utm_medium=devrel-1&utm_campaign=hw&utm_term=ccswitch&utm_content=hw",
-    apiKeyUrl:
-      "https://www.volcengine.com/activity/agentplan?ac=MMAP8JTTCAQ2&rc=6J6FV5N2&utm_source=OWO&utm_medium=devrel-1&utm_campaign=hw&utm_term=ccswitch&utm_content=hw",
+    websiteUrl: "https://www.volcengine.com/activity/agentplan",
+    apiKeyUrl: "https://www.volcengine.com/activity/agentplan",
     settingsConfig: {
       name: "火山 Agent Plan",
       baseUrl: "https://ark.cn-beijing.volces.com/api/plan/v3",
@@ -1056,8 +313,6 @@ const piProviderPresetDefinitions: PiProviderPreset[] = [
       models: volcengineAgentPlanModels(),
     },
     category: "cn_official",
-    isPartner: true,
-    partnerPromotionKey: "volcengine_agentplan",
     icon: "huoshan",
     iconColor: "#3370FF",
   },
@@ -1066,10 +321,8 @@ const piProviderPresetDefinitions: PiProviderPreset[] = [
     family: "volcengine",
     planKey: "codingPlan",
     providerKey: "cc-switch-codingplan",
-    websiteUrl:
-      "https://www.volcengine.com/activity/codingplan?ac=MMAP8JTTCAQ2&rc=6J6FV5N2&utm_campaign=hw&utm_content=ccswitch&utm_medium=devrel_tool_web&utm_source=OWO&utm_term=ccswitch",
-    apiKeyUrl:
-      "https://www.volcengine.com/activity/codingplan?ac=MMAP8JTTCAQ2&rc=6J6FV5N2&utm_campaign=hw&utm_content=ccswitch&utm_medium=devrel_tool_web&utm_source=OWO&utm_term=ccswitch",
+    websiteUrl: "https://www.volcengine.com/activity/codingplan",
+    apiKeyUrl: "https://www.volcengine.com/activity/codingplan",
     settingsConfig: {
       name: "火山 Coding Plan",
       baseUrl: "https://ark.cn-beijing.volces.com/api/coding/v3",
@@ -1078,18 +331,14 @@ const piProviderPresetDefinitions: PiProviderPreset[] = [
       models: volcengineAgentPlanModels(),
     },
     category: "cn_official",
-    isPartner: true,
-    partnerPromotionKey: "volcengine_codingplan",
     icon: "huoshan",
     iconColor: "#3370FF",
   },
   {
     name: "BytePlus",
     providerKey: "cc-switch-byte-plus",
-    websiteUrl:
-      "https://www.byteplus.com/en/product/modelark?utm_campaign=hw&utm_content=ccswitch&utm_medium=devrel_tool_web&utm_source=OWO&utm_term=ccswitch",
-    apiKeyUrl:
-      "https://www.byteplus.com/en/product/modelark?utm_campaign=hw&utm_content=ccswitch&utm_medium=devrel_tool_web&utm_source=OWO&utm_term=ccswitch",
+    websiteUrl: "https://www.byteplus.com/en/product/modelark",
+    apiKeyUrl: "https://www.byteplus.com/en/product/modelark",
     settingsConfig: {
       name: "BytePlus",
       baseUrl: "https://ark.ap-southeast.bytepluses.com/api/coding/v3",
@@ -1098,8 +347,6 @@ const piProviderPresetDefinitions: PiProviderPreset[] = [
       models: volcengineAgentPlanModels(),
     },
     category: "cn_official",
-    isPartner: true,
-    partnerPromotionKey: "byteplus",
     icon: "byteplus",
     iconColor: "#3370FF",
   },
@@ -1110,9 +357,9 @@ const piProviderPresetDefinitions: PiProviderPreset[] = [
     nameKey: "providerForm.presets.doubaoseed",
     providerKey: "cc-switch-dou-bao-seed",
     websiteUrl:
-      "https://console.volcengine.com/ark/region:ark+cn-beijing/apiKey?apikey=%7B%7D&utm_campaign=hw&utm_content=ccswitch&utm_medium=devrel_tool_web&utm_source=OWO&utm_term=ccswitch",
+      "https://console.volcengine.com/ark/region:ark+cn-beijing/apiKey?apikey=%7B%7D",
     apiKeyUrl:
-      "https://console.volcengine.com/ark/region:ark+cn-beijing/apiKey?apikey=%7B%7D&utm_campaign=hw&utm_content=ccswitch&utm_medium=devrel_tool_web&utm_source=OWO&utm_term=ccswitch",
+      "https://console.volcengine.com/ark/region:ark+cn-beijing/apiKey?apikey=%7B%7D",
     settingsConfig: {
       name: "Volcengine Doubao",
       baseUrl: "https://ark.cn-beijing.volces.com/api/v3",
@@ -1125,335 +372,8 @@ const piProviderPresetDefinitions: PiProviderPreset[] = [
       ],
     },
     category: "cn_official",
-    isPartner: true,
-    partnerPromotionKey: "doubaoseed",
     icon: "doubao",
     iconColor: "#3370FF",
-  },
-  {
-    name: "A6API",
-    providerKey: "cc-switch-a6-api",
-    websiteUrl: "https://www.a6api.vip",
-    apiKeyUrl: "https://a6api.vip/register?aff=AqNr",
-    settingsConfig: {
-      name: "A6API",
-      baseUrl: "https://api.a6api.vip/v1",
-      api: "openai-completions",
-      apiKey: "",
-      models: apiNebulaModels(),
-    },
-    category: "aggregator",
-    isPartner: true,
-    partnerPromotionKey: "a6api",
-    icon: "a6api",
-  },
-  {
-    name: "CCSub",
-    providerKey: "cc-switch-ccsub",
-    websiteUrl: "https://www.ccsub.net",
-    apiKeyUrl: "https://www.ccsub.net/register?ref=Y6Z8DXEA",
-    settingsConfig: {
-      name: "CCSub",
-      baseUrl: "https://www.ccsub.net/v1",
-      api: "openai-completions",
-      apiKey: "",
-      models: [
-        piModel("openai/gpt-6.2-sol", { id: "gpt-6.2-sol" }),
-        piModel("openai/gpt-6-astra", {
-          id: "gpt-6-astra",
-        }),
-        piModel("openai/gpt-6-luna", { id: "gpt-6-luna" }),
-      ],
-    },
-    category: "aggregator",
-    isPartner: true,
-    icon: "ccsub",
-  },
-  {
-    name: "SSSAiCode",
-    providerKey: "cc-switch-sssai-code",
-    websiteUrl: "https://sssaicodeapi.com",
-    apiKeyUrl: "https://sssaicodeapi.com/register?ref=DCP0SM",
-    settingsConfig: {
-      name: "SSSAiCode",
-      baseUrl: "https://node-hk.sssaicodeapi.com/api",
-      api: "anthropic-messages",
-      apiKey: "",
-      models: aiCodeMirrorModels(),
-    },
-    category: "third_party",
-    isPartner: true,
-    partnerPromotionKey: "sssaicode",
-    icon: "sssaicode",
-    iconColor: "#000000",
-  },
-  {
-    name: "SoleAPI",
-    providerKey: "cc-switch-sole-api",
-    websiteUrl: "https://soleapi.com",
-    apiKeyUrl: "https://soleapi.com/r/ccswitch",
-    settingsConfig: {
-      name: "SoleAPI",
-      baseUrl: "https://soleapi.com",
-      api: "anthropic-messages",
-      apiKey: "",
-      models: [
-        piModel("anthropic/claude-opus-5.5", {
-          id: "claude-opus-5-5",
-        }),
-        piModel("anthropic/claude-sonnet-5.5", {
-          id: "claude-sonnet-5-5",
-        }),
-        piModel("anthropic/claude-haiku-5.5", {
-          id: "claude-haiku-5-5",
-        }),
-      ],
-    },
-    category: "aggregator",
-    isPartner: true,
-    partnerPromotionKey: "soleapi",
-    icon: "soleapi",
-  },
-  {
-    name: "Micu",
-    providerKey: "cc-switch-micu",
-    websiteUrl: "https://www.micuapi.ai",
-    apiKeyUrl: "https://www.micuapi.ai/register?aff=aOYQ",
-    settingsConfig: {
-      name: "Micu",
-      baseUrl: "https://www.micuapi.ai",
-      api: "anthropic-messages",
-      apiKey: "",
-      models: packyCodeModels(),
-    },
-    category: "third_party",
-    isPartner: true,
-    partnerPromotionKey: "micu",
-    icon: "micu",
-    iconColor: "#000000",
-  },
-  {
-    name: "RightCode",
-    providerKey: "cc-switch-right-code",
-    websiteUrl: "https://www.rightapi.ai",
-    apiKeyUrl: "https://www.rightapi.ai/register?aff=CCSWITCH",
-    settingsConfig: {
-      name: "RightCode",
-      baseUrl: "https://www.rightapi.ai/codex/v1",
-      api: "openai-responses",
-      apiKey: "",
-      models: fennoAiModels(),
-    },
-    category: "third_party",
-    icon: "rc",
-    iconColor: "#E96B2C",
-  },
-  {
-    name: "Cubence",
-    providerKey: "cc-switch-cubence",
-    websiteUrl: "https://cubence.com",
-    apiKeyUrl: "https://cubence.com/signup?code=CCSWITCH&source=ccs",
-    settingsConfig: {
-      name: "Cubence",
-      baseUrl: "https://api.cubence.com",
-      api: "anthropic-messages",
-      apiKey: "",
-      models: aiCodeMirrorModels(),
-    },
-    category: "third_party",
-    isPartner: true,
-    partnerPromotionKey: "cubence",
-    icon: "cubence",
-    iconColor: "#000000",
-  },
-  {
-    name: "CrazyRouter",
-    providerKey: "cc-switch-crazy-router",
-    websiteUrl: "https://www.crazyrouter.com",
-    apiKeyUrl: "https://www.crazyrouter.com/register?aff=OZcm&ref=cc-switch",
-    settingsConfig: {
-      name: "CrazyRouter",
-      baseUrl: "https://cn.crazyrouter.com",
-      api: "anthropic-messages",
-      apiKey: "",
-      models: packyCodeModels(),
-    },
-    category: "third_party",
-    isPartner: true,
-    partnerPromotionKey: "crazyrouter",
-    icon: "crazyrouter",
-    iconColor: "#000000",
-  },
-  {
-    name: "DMXAPI",
-    providerKey: "cc-switch-dmxapi",
-    websiteUrl: "https://www.dmxapi.cn",
-    apiKeyUrl: "https://www.dmxapi.cn",
-    settingsConfig: {
-      name: "DMXAPI",
-      baseUrl: "https://www.dmxapi.cn",
-      api: "anthropic-messages",
-      apiKey: "",
-      models: aiCodeMirrorModels(),
-    },
-    category: "aggregator",
-    icon: "dmxapi",
-  },
-  {
-    name: "Modelflare",
-    providerKey: "cc-switch-modelflare",
-    websiteUrl: "https://modelflare.dev",
-    apiKeyUrl:
-      "https://modelflare.dev/sign-up?utm_medium=referral&utm_source=ccswitch",
-    // Responses + /v1（docs.modelflare.dev/guides/endpoints，2026-10-15
-    // 核对）；阵容同 OpenCode
-    settingsConfig: {
-      name: "Modelflare",
-      baseUrl: "https://modelflare.dev/v1",
-      api: "openai-responses",
-      apiKey: "",
-      models: modelflareModels(),
-    },
-    category: "aggregator",
-    isPartner: true,
-    partnerPromotionKey: "modelflare",
-    icon: "modelflare",
-  },
-  {
-    name: "AllTokens",
-    providerKey: "cc-switch-alltokens",
-    websiteUrl: "https://alltokens.cc",
-    apiKeyUrl: "https://alltokens.cc/register",
-    // Sub2API 网关：Key 绑定单个分组，须用 GPT 分组的 Key；GPT 账号池原生走
-    // Responses（分组与模型见 alltokens.cc/api/v1/model-plaza，2026-10-17 核对）
-    settingsConfig: {
-      name: "AllTokens",
-      baseUrl: "https://alltokens.cc/v1",
-      api: "openai-responses",
-      apiKey: "",
-      models: modelflareModels(),
-    },
-    category: "aggregator",
-    isPartner: true,
-    partnerPromotionKey: "alltokens",
-    icon: "alltokens",
-  },
-  {
-    name: "AllTokens SI",
-    providerKey: "cc-switch-alltokens-si",
-    websiteUrl: "https://alltokens.si",
-    // 站点关闭了个人注册（/api/status 的 register_enabled=false），只能企业注册
-    apiKeyUrl: "https://alltokens.si/enterprise-register",
-    // new-api 网关，目录见 alltokens.si/api/pricing（2026-10-19 核对）：GPT 分组
-    // 只声明 Chat Completions，窗口按中转口径封顶 272K
-    settingsConfig: {
-      name: "AllTokens SI",
-      baseUrl: "https://alltokens.si/v1",
-      api: "openai-completions",
-      apiKey: "",
-      models: [
-        piModel("openai/gpt-6.2-sol", { id: "gpt-6.2-sol" }),
-        piModel("openai/gpt-6-astra", { id: "gpt-6-astra" }),
-      ],
-    },
-    category: "aggregator",
-    isPartner: true,
-    partnerPromotionKey: "alltokens_si",
-    icon: "alltokens-si",
-  },
-  {
-    name: "APIONE",
-    providerKey: "cc-switch-apione",
-    websiteUrl: "https://apione.ai",
-    apiKeyUrl: "https://apione.ai/zh?source=ccswitch",
-    // 文档 apione.ai/docs/guides/codex.md：base_url=https://api.apione.ai/v1、wire_api=responses；
-    // gpt-6.2-sol 见模型广场 apione.ai/zh/models（2026-11-28），/v1/models 要 Key，未用真 Key 验证
-    settingsConfig: {
-      name: "APIONE",
-      baseUrl: "https://api.apione.ai/v1",
-      api: "openai-responses",
-      apiKey: "",
-      models: [piModel("openai/gpt-6.2-sol", { id: "gpt-6.2-sol" })],
-    },
-    category: "aggregator",
-    isPartner: true,
-    partnerPromotionKey: "apione",
-    icon: "apione",
-  },
-  {
-    name: "FastAIToken",
-    providerKey: "cc-switch-fastaitoken",
-    websiteUrl: "https://www.fastaitoken.com",
-    apiKeyUrl: "https://www.fastaitoken.com/register?promo=CC-SWITCH&utm=ccs",
-    // Sub2API 网关：Key 绑定分组，GPT 要用 OpenAI 分组的 Key（docs.fastaitoken.com/docs/api-manual）；
-    // gpt-6.2-sol 见模型广场接口 /api/v1/model-plaza（2026-12-07），未用真 Key 验证
-    settingsConfig: {
-      name: "FastAIToken",
-      baseUrl: "https://www.fastaitoken.com/v1",
-      api: "openai-responses",
-      apiKey: "",
-      models: [piModel("openai/gpt-6.2-sol", { id: "gpt-6.2-sol" })],
-    },
-    category: "aggregator",
-    isPartner: true,
-    partnerPromotionKey: "fastaitoken",
-    icon: "fastaitoken",
-  },
-  {
-    name: "Amux",
-    providerKey: "cc-switch-amux",
-    websiteUrl: "https://amux.ai",
-    apiKeyUrl: "https://amux.ai",
-    settingsConfig: {
-      name: "Amux",
-      baseUrl: "https://api.amux.ai/v1",
-      api: "openai-completions",
-      apiKey: "",
-      models: apiNebulaModels(),
-    },
-    category: "aggregator",
-    icon: "amux",
-  },
-  {
-    name: "AtlasCloud",
-    providerKey: "cc-switch-atlas-cloud",
-    websiteUrl: "https://www.atlascloud.ai/console/coding-plan",
-    apiKeyUrl: "https://www.atlascloud.ai/console/coding-plan",
-    settingsConfig: {
-      name: "AtlasCloud",
-      baseUrl: "https://api.atlascloud.ai/v1",
-      api: "openai-completions",
-      apiKey: "",
-      models: [
-        piModel("zai/glm-5.3", { id: "zai-org/glm-5.3" }),
-        piModel("zai/glm-5.3-flash", { id: "zai-org/glm-5.3-flash" }),
-        piModel("moonshotai/kimi-k3", { id: "moonshotai/kimi-k3" }),
-      ],
-    },
-    category: "aggregator",
-    icon: "atlascloud",
-  },
-  {
-    name: "Soshow",
-    providerKey: "cc-switch-soshow",
-    websiteUrl: "https://aimarket.so-show.com",
-    apiKeyUrl: "https://aimarket.so-show.com/workbench/access-key",
-    settingsConfig: {
-      name: "Soshow",
-      baseUrl: "https://maas.so-show.com",
-      api: "anthropic-messages",
-      apiKey: "",
-      models: [
-        piModel("anthropic/claude-sonnet-5", {
-          id: "claude-sonnet-5",
-        }),
-        piModel("anthropic/claude-opus-5", {
-          id: "claude-opus-5",
-        }),
-      ],
-    },
-    category: "aggregator",
-    icon: "soshow",
   },
   {
     name: "DeepSeek",
@@ -1517,9 +437,8 @@ const piProviderPresetDefinitions: PiProviderPreset[] = [
     family: "qianwen",
     planKey: "payg",
     providerKey: "cc-switch-qianwenai",
-    websiteUrl: "https://platform.qianwenai.com/?utm_content=g_20000002971",
-    apiKeyUrl:
-      "https://platform.qianwenai.com/home/api-keys?utm_content=g_20000002972",
+    websiteUrl: "https://platform.qianwenai.com/",
+    apiKeyUrl: "https://platform.qianwenai.com/home/api-keys",
     settingsConfig: {
       name: "千问AI平台",
       baseUrl: "https://maas.qianwenaiapi.com/compatible-mode/v1",
@@ -1543,10 +462,8 @@ const piProviderPresetDefinitions: PiProviderPreset[] = [
     family: "qianwen",
     planKey: "tokenPlan",
     providerKey: "cc-switch-qianwenai-token-plan",
-    websiteUrl:
-      "https://platform.qianwenai.com/pricing/token-plan?utm_content=g_20000002977",
-    apiKeyUrl:
-      "https://platform.qianwenai.com/home/api-keys?utm_content=g_20000002978",
+    websiteUrl: "https://platform.qianwenai.com/pricing/token-plan",
+    apiKeyUrl: "https://platform.qianwenai.com/home/api-keys",
     settingsConfig: {
       name: "千问AI平台 Token Plan",
       baseUrl: "https://token-plan.maas.qianwenaiapi.com/compatible-mode/v1",
@@ -1576,8 +493,8 @@ const piProviderPresetDefinitions: PiProviderPreset[] = [
     family: "qwencloud",
     planKey: "payg",
     providerKey: "cc-switch-qwencloud",
-    websiteUrl: "https://home.qwencloud.com/?utm_content=g_20000002974",
-    apiKeyUrl: "https://home.qwencloud.com/api-keys?utm_content=g_20000002975",
+    websiteUrl: "https://home.qwencloud.com/",
+    apiKeyUrl: "https://home.qwencloud.com/api-keys",
     settingsConfig: {
       name: "QwenCloud",
       baseUrl:
@@ -1619,9 +536,8 @@ const piProviderPresetDefinitions: PiProviderPreset[] = [
     family: "qwencloud",
     planKey: "tokenPlan",
     providerKey: "cc-switch-qwencloud-token-plan",
-    websiteUrl:
-      "https://www.qwencloud.com/pricing/token-plan?utm_content=g_20000002980",
-    apiKeyUrl: "https://home.qwencloud.com/api-keys?utm_content=g_20000002981",
+    websiteUrl: "https://www.qwencloud.com/pricing/token-plan",
+    apiKeyUrl: "https://home.qwencloud.com/api-keys",
     settingsConfig: {
       name: "QwenCloud Token Plan",
       baseUrl: "https://token-plan.maas.qwencloudapi.com/compatible-mode/v1",
@@ -1692,33 +608,12 @@ const piProviderPresetDefinitions: PiProviderPreset[] = [
     iconColor: "#005AFF",
   },
   {
-    name: "ModelScope",
-    providerKey: "cc-switch-model-scope",
-    websiteUrl: "https://modelscope.cn",
-    apiKeyUrl: "https://modelscope.cn/my/myaccesstoken",
-    settingsConfig: {
-      name: "ModelScope",
-      baseUrl: "https://api-inference.modelscope.cn/v1",
-      api: "openai-completions",
-      apiKey: "",
-      models: [
-        piModel("zai/glm-5.2", {
-          id: "ZhipuAI/GLM-5.2",
-        }),
-      ],
-    },
-    category: "aggregator",
-    icon: "modelscope",
-    iconColor: "#624AFF",
-  },
-  {
     name: "StreamLake",
     family: "streamlake",
     regionKey: "cn",
     providerKey: "cc-switch-streamlake",
     websiteUrl: "https://www.streamlake.com",
-    apiKeyUrl:
-      "https://console.streamlake.com/console/wanqing/api-key?channel=ccswitch",
+    apiKeyUrl: "https://console.streamlake.com/console/wanqing/api-key",
     settingsConfig: {
       name: "StreamLake",
       baseUrl: "https://wanqing.streamlakeapi.com/api/gateway/v1/endpoints",
@@ -1735,7 +630,7 @@ const piProviderPresetDefinitions: PiProviderPreset[] = [
     regionKey: "intl",
     providerKey: "cc-switch-kat-coder",
     websiteUrl: "https://console.streamlake.ai",
-    apiKeyUrl: "https://console.streamlake.ai/console/api-key?channel=ccswitch",
+    apiKeyUrl: "https://console.streamlake.ai/console/api-key",
     settingsConfig: {
       name: "StreamLake en",
       baseUrl: "https://vanchin.streamlake.ai/api/gateway/v1/endpoints",
@@ -2024,71 +919,8 @@ const piProviderPresetDefinitions: PiProviderPreset[] = [
       ],
     },
     category: "third_party",
-    partnerPromotionKey: "opencode_go",
     icon: "opencode",
     iconColor: "#211E1E",
-  },
-  {
-    name: "AiHubMix",
-    providerKey: "cc-switch-ai-hub-mix",
-    websiteUrl: "https://aihubmix.com",
-    apiKeyUrl: "https://aihubmix.com",
-    settingsConfig: {
-      name: "AiHubMix",
-      baseUrl: "https://aihubmix.com",
-      api: "anthropic-messages",
-      apiKey: "",
-      models: [
-        piModel("anthropic/claude-opus-5.5", {
-          id: "claude-opus-5-5",
-        }),
-        piModel("anthropic/claude-sonnet-5.5", {
-          id: "claude-sonnet-5-5",
-        }),
-        piModel("anthropic/claude-haiku-5.5", { id: "claude-haiku-5-5" }),
-        piModel("anthropic/claude-fable-5.1", { id: "claude-fable-5-1" }),
-      ],
-    },
-    category: "aggregator",
-    icon: "aihubmix",
-    iconColor: "#006FFB",
-  },
-  {
-    name: "Genesis",
-    providerKey: "cc-switch-genesis",
-    websiteUrl: "https://genesis.moi.matrixorigin.cn/taas/",
-    apiKeyUrl: "https://uc.moi.matrixorigin.cn/account/credentials?app=genesis",
-    // 矩阵起源 TaaS 走 Chat Completions，Pi 1.2.0 实测 kimi-k3 可用。Kimi Code /
-    // MiniMax Code / DeepSeek Harness / Oh My Pi 由这条派生，未逐个实测（#9269）
-    settingsConfig: {
-      name: "Genesis",
-      baseUrl: "https://token.moi.matrixorigin.cn/v1",
-      api: "openai-completions",
-      apiKey: "",
-      models: [
-        {
-          ...piModel("moonshotai/kimi-k3", { id: "kimi-k3" }),
-          compat: { ...OPENAI_COMPLETIONS_COMPAT },
-        },
-      ],
-    },
-    category: "aggregator",
-    icon: "genesis",
-  },
-  {
-    name: "CherryIN",
-    providerKey: "cc-switch-cherry-in",
-    websiteUrl: "https://open.cherryin.ai",
-    apiKeyUrl: "https://open.cherryin.ai/console/token",
-    settingsConfig: {
-      name: "CherryIN",
-      baseUrl: "https://open.cherryin.net",
-      api: "anthropic-messages",
-      apiKey: "",
-      models: shengsuanyunModels(),
-    },
-    category: "aggregator",
-    icon: "cherryin",
   },
   {
     name: "OpenRouter",
@@ -2118,40 +950,6 @@ const piProviderPresetDefinitions: PiProviderPreset[] = [
     category: "aggregator",
     icon: "openrouter",
     iconColor: "#6566F1",
-  },
-  {
-    name: "TheRouter",
-    providerKey: "cc-switch-the-router",
-    websiteUrl: "https://therouter.ai",
-    apiKeyUrl: "https://dashboard.therouter.ai",
-    settingsConfig: {
-      name: "TheRouter",
-      baseUrl: "https://api.therouter.ai/v1",
-      api: "openai-completions",
-      apiKey: "",
-      models: [
-        piModel("anthropic/claude-sonnet-5.5", {
-          id: "anthropic/claude-sonnet-5-5",
-        }),
-        piModel("anthropic/claude-fable-5.1", {
-          id: "anthropic/claude-fable-5-1",
-        }),
-        piModel("openai/gpt-6.2-sol", {
-          id: "openai/gpt-6.2-sol",
-        }),
-        piModel("openai/gpt-6-astra", {
-          id: "openai/gpt-6-astra",
-        }),
-        piModel("google/gemini-3.8-flash", {
-          id: "google/gemini-3.8-flash",
-        }),
-        piModel("qwen/qwen3.8-max", {
-          id: "qwen/qwen3.8-max",
-        }),
-      ],
-    },
-    category: "aggregator",
-    icon: "therouter",
   },
   {
     name: "Baseten",
@@ -2199,34 +997,6 @@ const piProviderPresetDefinitions: PiProviderPreset[] = [
     },
     category: "aggregator",
     icon: "baseten",
-  },
-  {
-    name: "Novita AI",
-    providerKey: "cc-switch-novita-ai",
-    websiteUrl: "https://novita.ai",
-    apiKeyUrl: "https://novita.ai",
-    settingsConfig: {
-      name: "Novita AI",
-      baseUrl: "https://api.novita.ai/openai",
-      api: "openai-completions",
-      apiKey: "",
-      models: [
-        piModel("zai/glm-5.3", { id: "zai-org/glm-5.3" }),
-        piModel("zai/glm-5.3-flash", { id: "zai-org/glm-5.3-flash" }),
-        piModel("moonshotai/kimi-k3.1-pro", { id: "moonshotai/kimi-k3.1-pro" }),
-        piModel("deepseek/deepseek-flash", {
-          id: "deepseek/deepseek-v4.1-flash",
-        }),
-        piModel("minimax/minimax-m3.1-flash", {
-          id: "minimax/minimax-m3.1-flash",
-        }),
-        piModel("qwen/qwen3.8-max", { id: "qwen/qwen3.8-max" }),
-        piModel("xiaomi/mimo-v2.6-pro", { id: "xiaomimimo/mimo-v2.6-pro" }),
-      ],
-    },
-    category: "aggregator",
-    icon: "novita",
-    iconColor: "#000000",
   },
   {
     name: "Nvidia",
@@ -2568,58 +1338,6 @@ const piProviderPresetDefinitions: PiProviderPreset[] = [
     icon: "nebius",
   },
   {
-    name: "ClinePass",
-    // models.dev 已有 cline-pass 供应商，加前缀以免撞上可能的内置同名 ID
-    providerKey: "cc-switch-clinepass",
-    websiteUrl: "https://docs.cline.bot/getting-started/clinepass",
-    apiKeyUrl: "https://app.cline.bot",
-    settingsConfig: {
-      name: "ClinePass",
-      // 官方只有 OpenAI Chat 端点（docs.cline.bot/getting-started/clinepass）。
-      // 阵容取 2026-10-26 官方公开列表 api.cline.bot/api/v1/ai/cline/
-      // recommended-models 的 clinePass 段；同 Novita / Nebius，聚合式套餐不
-      // 假定厂商私有参数，不写 thinkingProfile / compat。窗口按 models.dev 的
-      // cline-pass 供应商覆盖
-      baseUrl: "https://api.cline.bot/api/v1",
-      api: "openai-completions",
-      apiKey: "",
-      models: [
-        piModel("moonshotai/kimi-k3.1-pro", { id: "cline-pass/kimi-k3.1-pro" }),
-        piModel("zai/glm-5.3", {
-          id: "cline-pass/glm-5.3",
-          contextWindow: 1_000_000,
-        }),
-        piModel("zai/glm-5.3-flash", {
-          id: "cline-pass/glm-5.3-flash",
-          contextWindow: 1_000_000,
-        }),
-        piModel("moonshotai/kimi-k3", { id: "cline-pass/kimi-k3" }),
-        piModel("deepseek/deepseek-v4-pro", {
-          id: "cline-pass/deepseek-v4-pro",
-        }),
-        piModel("deepseek/deepseek-flash", {
-          id: "cline-pass/deepseek-v4.1-flash",
-        }),
-        piModel("qwen/qwen3.8-max", {
-          id: "cline-pass/qwen3.8-max",
-          contextWindow: 1_000_000,
-        }),
-        piModel("qwen/qwen3.7-plus", { id: "cline-pass/qwen3.7-plus" }),
-        piModel("minimax/minimax-m3", {
-          id: "cline-pass/minimax-m3",
-          contextWindow: 1_048_576,
-        }),
-        piModel("minimax/minimax-m3.1-flash", {
-          id: "cline-pass/minimax-m3.1-flash",
-        }),
-        piModel("xiaomi/mimo-v2.6-pro", { id: "cline-pass/mimo-v2.6-pro" }),
-        piModel("xiaomi/mimo-v2.6-flash", { id: "cline-pass/mimo-v2.6-flash" }),
-      ],
-    },
-    category: "third_party",
-    icon: "cline",
-  },
-  {
     name: "Mistral AI",
     // Pi 内置的 mistral provider 用同名 ID，加前缀避免遮蔽内置定义
     providerKey: "cc-switch-mistral",
@@ -2808,53 +1526,6 @@ const piProviderPresetDefinitions: PiProviderPreset[] = [
     category: "cloud_provider",
     icon: "azure",
     iconColor: "#0078D4",
-  },
-  {
-    name: "PIPELLM",
-    providerKey: "cc-switch-pipellm",
-    websiteUrl: "https://code.pipellm.ai",
-    apiKeyUrl: "https://code.pipellm.ai/login?ref=uvw650za",
-    settingsConfig: {
-      name: "PIPELLM",
-      baseUrl: "https://cc-api.pipellm.ai",
-      api: "anthropic-messages",
-      apiKey: "",
-      models: claude55Models(),
-    },
-    category: "aggregator",
-    icon: "pipellm",
-  },
-  {
-    name: "AICodeWith",
-    providerKey: "cc-switch-aicode-with",
-    websiteUrl: "https://aicodewith.ai",
-    apiKeyUrl: "https://aicodewith.ai/login?tab=register",
-    settingsConfig: {
-      name: "AICodeWith",
-      baseUrl: "https://api.aicodewith.ai/v1",
-      api: "openai-responses",
-      apiKey: "",
-      models: gpt6Models(),
-    },
-    category: "aggregator",
-    icon: "aicodewith",
-    iconColor: "#3A3B40",
-  },
-  {
-    name: "E-FlowCode",
-    providerKey: "cc-switch-e-flow-code",
-    websiteUrl: "https://e-flowcode.cc",
-    apiKeyUrl: "https://e-flowcode.cc",
-    settingsConfig: {
-      name: "E-FlowCode",
-      baseUrl: "https://e-flowcode.cc/v1",
-      api: "openai-responses",
-      apiKey: "",
-      models: gpt6Models(),
-    },
-    category: "third_party",
-    icon: "eflowcode",
-    iconColor: "#000000",
   },
   {
     name: "AWS Bedrock",
@@ -3274,263 +1945,6 @@ const piProviderPresetDefinitions: PiProviderPreset[] = [
     category: "cn_official",
     icon: "tencent",
     iconColor: "#00A4FF",
-  },
-  {
-    name: "Tu-zi",
-    nameKey: "providerForm.presets.tuzi",
-    providerKey: "cc-switch-tuzi",
-    websiteUrl: "https://api.tu-zi.com",
-    apiKeyUrl: "https://api.tu-zi.com/token",
-    settingsConfig: {
-      name: "Tu-zi",
-      baseUrl: "https://api.tu-zi.com",
-      api: "anthropic-messages",
-      apiKey: "",
-      models: runApiModels(),
-    },
-    category: "aggregator",
-    icon: "tuzi",
-  },
-  {
-    name: "模力方舟",
-    providerKey: "cc-switch-moark",
-    websiteUrl: "https://moark.com",
-    apiKeyUrl: "https://moark.com/dashboard/tokens",
-    settingsConfig: {
-      name: "模力方舟",
-      baseUrl: "https://api.moark.com/v1",
-      api: "openai-completions",
-      apiKey: "",
-      // 聚合网关，上游思考档位语义未逐一核对，交给 Pi 原生默认行为（{}）
-      models: [
-        piModel("deepseek/deepseek-flash", {
-          id: "deepseek-v4.1-flash",
-        }),
-        piModel("zai/glm-5.3", { id: "GLM-5.3" }),
-        piModel("zai/glm-5.3-flash", { id: "GLM-5.3-Flash" }),
-        piModel("moonshotai/kimi-k3.1-pro", { id: "kimi-k3.1-pro" }),
-        piModel("qwen/qwen3.8-max", { id: "qwen3.8-max" }),
-        piModel("qwen/qwen3.8-flash", { id: "qwen3.8-flash" }),
-        piModel("minimax/minimax-m3", { id: "MiniMax-M3" }),
-        piModel("stepfun/step-3.7-flash", { id: "Step-3.7-Flash" }),
-      ],
-    },
-    category: "aggregator",
-    icon: "moark",
-  },
-  {
-    name: "SoruxGPT",
-    providerKey: "cc-switch-sorux-gpt",
-    websiteUrl: "https://ai.soruxgpt.com",
-    apiKeyUrl: "https://ai.soruxgpt.com/console/token",
-    settingsConfig: {
-      name: "SoruxGPT",
-      baseUrl: "https://ai.soruxgpt.com",
-      api: "anthropic-messages",
-      apiKey: "",
-      models: openModelModels(),
-    },
-    category: "aggregator",
-    icon: "soruxgpt",
-  },
-  {
-    name: "IKunCode",
-    providerKey: "cc-switch-ikun-code",
-    websiteUrl: "https://api.ikuncode.ai",
-    apiKeyUrl: "https://api.ikuncode.ai/console/token",
-    settingsConfig: {
-      name: "IKunCode",
-      baseUrl: "https://api.ikuncode.ai",
-      api: "anthropic-messages",
-      apiKey: "",
-      models: openModelModels(),
-    },
-    category: "aggregator",
-    icon: "ikuncode",
-  },
-  {
-    name: "RunToken",
-    providerKey: "cc-switch-run-token",
-    websiteUrl: "https://www.runtoken.ai",
-    apiKeyUrl: "https://www.runtoken.ai/console/token",
-    settingsConfig: {
-      name: "RunToken",
-      baseUrl: "https://www.runtoken.ai",
-      api: "anthropic-messages",
-      apiKey: "",
-      models: openModelModels(),
-    },
-    category: "aggregator",
-    icon: "runtoken",
-  },
-  {
-    name: "BotCF",
-    providerKey: "cc-switch-bot-cf",
-    websiteUrl: "https://botcf.com",
-    apiKeyUrl: "https://botcf.com/console/token",
-    settingsConfig: {
-      name: "BotCF",
-      baseUrl: "https://botcf.com",
-      api: "anthropic-messages",
-      apiKey: "",
-      models: openModelModels(),
-    },
-    category: "aggregator",
-    icon: "botcf",
-  },
-  {
-    name: "YYLX",
-    nameKey: "providerForm.presets.yylx",
-    providerKey: "cc-switch-yylx",
-    websiteUrl: "https://yylx.io",
-    apiKeyUrl: "https://app.yylx.io/keys",
-    settingsConfig: {
-      name: "YYLX",
-      baseUrl: "https://app.yylx.io",
-      api: "anthropic-messages",
-      apiKey: "",
-      models: openModelModels(),
-    },
-    category: "aggregator",
-    icon: "yylx",
-  },
-  {
-    name: "TokenFlux",
-    providerKey: "cc-switch-token-flux",
-    websiteUrl: "https://tokenflux.com",
-    apiKeyUrl: "https://tokenflux.com/keys",
-    settingsConfig: {
-      name: "TokenFlux",
-      baseUrl: "https://tokenflux.com",
-      api: "anthropic-messages",
-      apiKey: "",
-      models: openModelModels(),
-    },
-    category: "aggregator",
-    icon: "tokenflux",
-  },
-  {
-    name: "NekoCode",
-    providerKey: "cc-switch-neko-code",
-    websiteUrl: "https://nekoapi.ai",
-    apiKeyUrl: "https://nekoapi.ai/token",
-    settingsConfig: {
-      name: "NekoCode",
-      baseUrl: "https://nekoapi.ai",
-      api: "anthropic-messages",
-      apiKey: "",
-      headers: {
-        "User-Agent": "claude-cli/2.1.161 (external, cli)",
-      },
-      models: [
-        piModel("anthropic/claude-opus-5.5", { id: "claude-opus-5-5" }),
-        piModel("anthropic/claude-sonnet-5.5", { id: "claude-sonnet-5-5" }),
-        piModel("anthropic/claude-haiku-5.5", {
-          id: "claude-haiku-5-5",
-        }),
-      ],
-    },
-    category: "aggregator",
-    icon: "nekocode",
-  },
-  {
-    name: "AIComing",
-    providerKey: "cc-switch-aicoming",
-    websiteUrl: "https://aicoming.top",
-    apiKeyUrl: "https://aicoming.top/console#keys",
-    settingsConfig: {
-      name: "AIComing",
-      baseUrl: "https://api.aicoming.top",
-      api: "anthropic-messages",
-      apiKey: "",
-      models: openModelModels(),
-    },
-    category: "aggregator",
-    icon: "aicoming",
-  },
-  {
-    name: "OpenKodo",
-    providerKey: "cc-switch-openkodo",
-    websiteUrl: "https://openkodo.ai",
-    apiKeyUrl: "https://openkodo.ai/dashboard/keys",
-    // 文档 openkodo.ai/docs/api：Chat Completions 走 /v1。只列 Lite 起每档套餐都含的
-    // 型号，窗口与最大输出取 api.openkodo.ai/api/public/models（2026-12-16），Lite 真 Key 实测通过（2026-12-16）
-    // 档位同该接口的 reasoning_efforts；thinking 字段按文档会原样转给上游
-    settingsConfig: {
-      name: "OpenKodo",
-      baseUrl: "https://api.openkodo.ai/v1",
-      api: "openai-completions",
-      apiKey: "",
-      models: [
-        {
-          ...piModel("deepseek/deepseek-flash", {
-            id: "deepseek-v4.1-flash-1214",
-            maxTokens: 65_536,
-            thinkingProfile: "deepseekV4",
-          }),
-          compat: { ...DEEPSEEK_THINKING_COMPAT },
-        },
-        piModel("zai/glm-5.3", {
-          id: "glm-5.3",
-          contextWindow: 1_000_000,
-          thinkingProfile: "lowMediumHighOnly",
-        }),
-        piModel("zai/glm-5.3-flash", {
-          id: "glm-5.3-flash",
-          contextWindow: 1_000_000,
-          thinkingProfile: "lowMediumHighOnly",
-        }),
-      ],
-    },
-    category: "third_party",
-    icon: "openkodo",
-  },
-  {
-    name: "OpenDesign",
-    providerKey: "cc-switch-opendesign",
-    websiteUrl: "https://open-design.ai",
-    apiKeyUrl: "https://open-design.ai/cloud/api-keys",
-    // 型号页 router.open-design.ai/models/<型号>：Chat Completions 走 /v1。只列最低档 Go 就含的
-    // 型号，窗口与最大输出取自型号页（2026-12-18），未经 Key 实测
-    // 思考只写明支持 reasoning_effort，故不发 DeepSeek 的 thinking 字段；M4 没写明档位，不发强度
-    settingsConfig: {
-      name: "OpenDesign",
-      baseUrl: "https://amr-link.open-design.ai/v1",
-      api: "openai-completions",
-      apiKey: "",
-      models: [
-        {
-          ...piModel("deepseek/deepseek-flash", {
-            id: "deepseek-v4.1-flash",
-            name: "DeepSeek V4.1 Flash",
-            maxTokens: 393_216,
-            thinkingProfile: "deepseekV4",
-          }),
-          compat: {
-            ...OPENAI_COMPLETIONS_COMPAT,
-            requiresReasoningContentOnAssistantMessages: true,
-          },
-        },
-        piModel("zai/glm-5.3-flash", {
-          id: "glm-5.3-flash",
-          contextWindow: 1_000_000,
-          thinkingProfile: "lowMediumHighOnly",
-        }),
-        {
-          ...piModel("minimax/minimax-m4", {
-            id: "minimax-m4",
-            input: ["text"],
-            maxTokens: 32_000,
-          }),
-          compat: {
-            ...OPENAI_COMPLETIONS_COMPAT,
-            supportsReasoningEffort: false,
-          },
-        },
-      ],
-    },
-    category: "third_party",
-    icon: "opendesign",
   },
 ];
 

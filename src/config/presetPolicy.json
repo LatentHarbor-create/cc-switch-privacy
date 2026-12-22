@@ -1,0 +1,26 @@
+{
+  "restrictedCategories": ["aggregator", "third_party"],
+  "allowedThirdParty": [
+    "Azure OpenAI",
+    "Baseten",
+    "Codex",
+    "DeepInfra",
+    "Gemini Native",
+    "GitHub Copilot",
+    "Groq",
+    "Hugging Face",
+    "Nebius Token Factory",
+    "Nous Research",
+    "Nvidia",
+    "OpenCode Go",
+    "OpenCode Zen",
+    "OpenRouter",
+    "Together AI",
+    "Vercel AI Gateway",
+    "Vercel Token Pass",
+    "xAI (Grok)",
+    "xAI (Grok) OAuth"
+  ],
+  "alwaysRemoved": [],
+  "trackingParamPattern": "^(utm(_.*)?|aff|ref|rc|ac|track_id|from|source|channel|invite(code)?|promo|ch|campaign_id|ad_group_id|fpr|via)$"
+}

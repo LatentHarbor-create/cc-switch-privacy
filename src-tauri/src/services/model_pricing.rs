@@ -64,7 +64,8 @@ where
 pub struct ModelsDevSyncConfig {
     #[serde(default, deserialize_with = "deserialize_model_catalog_source")]
     pub source: ModelCatalogSource,
-    #[serde(default = "default_true")]
+    /// Privacy build: contacting models.dev is opt-in.
+    #[serde(default)]
     pub auto_sync_enabled: bool,
     #[serde(default = "default_true")]
     pub include_common_models: bool,
@@ -82,7 +83,7 @@ impl Default for ModelsDevSyncConfig {
     fn default() -> Self {
         Self {
             source: ModelCatalogSource::ModelsDev,
-            auto_sync_enabled: true,
+            auto_sync_enabled: false,
             include_common_models: true,
             selected_model_keys: Vec::new(),
             excluded_common_model_keys: Vec::new(),
@@ -315,7 +316,7 @@ fn apply_file_to_database(
     Ok((upserted, deleted))
 }
 
-/// Load user-maintained overrides from `~/.cc-switch/model-pricing.json`.
+/// Load user-maintained overrides from `~/.cc-switch-privacy/model-pricing.json`.
 /// Built-in rows remain database-owned so application updates can repair them;
 /// the file contains only explicit overrides and deletion tombstones.
 pub fn sync_local_model_pricing(db: &Database) -> Result<usize, AppError> {
@@ -729,11 +730,11 @@ mod tests {
 
     #[test]
     #[serial]
-    fn creates_local_file_with_auto_sync_enabled_by_default() {
+    fn creates_local_file_with_auto_sync_disabled_by_default() {
         with_test_home(|db, path| {
             let state = get_models_dev_sync_state(db).expect("sync state");
             assert!(path.exists());
-            assert!(state.config.auto_sync_enabled);
+            assert!(!state.config.auto_sync_enabled);
             assert!(state.config.include_common_models);
             assert_eq!(state.config_path, path.display().to_string());
 

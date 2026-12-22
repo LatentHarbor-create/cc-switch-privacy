@@ -325,10 +325,8 @@ export const codexProviderPresets: CodexProviderPreset[] = [
     family: "kimi",
     planKey: "payg",
     regionKey: "cn",
-    primePartner: true,
-    websiteUrl:
-      "https://platform.kimi.com?track_id=track-7cf2b91dcde043eda6ef9a95951a042c&aff=cc-switch",
-    apiKeyUrl: "https://platform.kimi.com/console/api-keys?aff=cc-switch",
+    websiteUrl: "https://platform.kimi.com",
+    apiKeyUrl: "https://platform.kimi.com/console/api-keys",
     auth: generateThirdPartyAuth(""),
     config: generateThirdPartyConfig(
       "kimi",
@@ -337,7 +335,7 @@ export const codexProviderPresets: CodexProviderPreset[] = [
     ),
     endpointCandidates: ["https://api.moonshot.cn/v1"],
     // 原生 Responses 直连（不需要本地路由接管）：官方 Codex 接入文档
-    //（platform.kimi.com/docs/guide/codex-kimi.md，直接以 CC Switch 为例）
+    //（platform.kimi.com/docs/guide/codex-kimi.md，直接以 CC Switch Privacy 为例）
     // 给出 base_url = https://api.moonshot.cn/v1 + wire_api = "responses"，
     // 并明写开放平台「原生支持 Codex 使用的 Responses API，无需协议转换或本
     // 地代理」；接口参考 platform.kimi.com/docs/api/responses.md（POST
@@ -383,7 +381,6 @@ export const codexProviderPresets: CodexProviderPreset[] = [
       },
     ]),
     category: "cn_official",
-    partnerPromotionKey: "kimi",
     icon: "kimi",
     iconColor: "#6366F1",
   },
@@ -394,9 +391,8 @@ export const codexProviderPresets: CodexProviderPreset[] = [
     family: "kimi",
     planKey: "payg",
     regionKey: "intl",
-    websiteUrl:
-      "https://platform.kimi.ai?track_id=track-674ed6e2af924a5682a87421f7cf753a&aff=cc-switch",
-    apiKeyUrl: "https://platform.kimi.ai/console/api-keys?aff=cc-switch",
+    websiteUrl: "https://platform.kimi.ai",
+    apiKeyUrl: "https://platform.kimi.ai/console/api-keys",
     auth: generateThirdPartyAuth(""),
     config: generateThirdPartyConfig(
       "kimi",
@@ -429,7 +425,6 @@ export const codexProviderPresets: CodexProviderPreset[] = [
       },
     ]),
     category: "cn_official",
-    partnerPromotionKey: "kimi",
     icon: "kimi",
     iconColor: "#6366F1",
   },
@@ -438,9 +433,8 @@ export const codexProviderPresets: CodexProviderPreset[] = [
     family: "kimi",
     planKey: "coding",
     regionKey: "cn",
-    primePartner: true,
-    websiteUrl: "https://www.kimi.com/code/?aff=cc-switch",
-    apiKeyUrl: "https://www.kimi.com/code/?aff=cc-switch",
+    websiteUrl: "https://www.kimi.com/code/",
+    apiKeyUrl: "https://www.kimi.com/code/",
     auth: generateThirdPartyAuth(""),
     config: generateThirdPartyConfig(
       "kimi_coding",
@@ -449,7 +443,7 @@ export const codexProviderPresets: CodexProviderPreset[] = [
     ),
     endpointCandidates: ["https://api.kimi.com/coding/v1"],
     // 原生 Responses 直连（不需要本地路由接管）：官方 Codex 接入文档
-    //（kimi.com/code/docs/third-party-tools/codex.html，以 CC Switch 为例）
+    //（kimi.com/code/docs/third-party-tools/codex.html，以 CC Switch Privacy 为例）
     // 给出 base_url = https://api.kimi.com/coding/v1 且 wire_api「必须填
     // responses」，并明写「Kimi Code 服务端原生支持 OpenAI Responses API
     //（流式/非流式、reasoning、function calling 均可用），无需任何本地路由
@@ -511,8 +505,8 @@ export const codexProviderPresets: CodexProviderPreset[] = [
     family: "kimi",
     planKey: "coding",
     regionKey: "intl",
-    websiteUrl: "https://www.kimi.ai/code?aff=cc-switch",
-    apiKeyUrl: "https://www.kimi.ai/code?aff=cc-switch",
+    websiteUrl: "https://www.kimi.ai/code",
+    apiKeyUrl: "https://www.kimi.ai/code",
     auth: generateThirdPartyAuth(""),
     config: generateThirdPartyConfig(
       "kimi_coding",
@@ -561,696 +555,11 @@ export const codexProviderPresets: CodexProviderPreset[] = [
     iconColor: "#6366F1",
   },
   {
-    name: "PackyCode",
-    websiteUrl: "https://www.packyapi.net",
-    apiKeyUrl: "https://www.packyapi.net/register?aff=cc-switch",
-    category: "third_party",
-    auth: generateThirdPartyAuth(""),
-    config: generateThirdPartyConfig(
-      "packycode",
-      "https://www.packyapi.net/v1",
-      "gpt-6.2-sol",
-    ),
-    endpointCandidates: [
-      "https://www.packyapi.net/v1",
-      "https://www.packyapi.ai/v1",
-      "https://cf.api.fan/v1",
-      "https://slb-v1.api.fan/v1",
-      "https://www.packyapi.com/v1",
-    ],
-    isPartner: true, // 合作伙伴
-    partnerPromotionKey: "packycode", // 促销信息 i18n key
-    icon: "packycode",
-  },
-  {
-    name: "APINebula",
-    websiteUrl: "https://apinebula.cc",
-    apiKeyUrl: "https://apinebula.cc/VjM74M",
-    category: "third_party",
-    auth: generateThirdPartyAuth(""),
-    config: `model_provider = "custom"
-model = "gpt-6.2-sol"
-review_model = "gpt-6.2-sol"
-model_reasoning_effort = "high"
-
-[model_providers.custom]
-name = "APINebula"
-base_url = "https://apinebula.cc/v1"
-wire_api = "responses"
-requires_openai_auth = true`,
-    endpointCandidates: ["https://apinebula.cc/v1", "https://apinebula.ai/v1"],
-    apiFormat: "openai_responses",
-    isPartner: true,
-    partnerPromotionKey: "apinebula",
-    icon: "apinebula",
-  },
-  {
-    name: "AICodeMirror",
-    websiteUrl: "https://www.aicodemirror.net",
-    apiKeyUrl: "https://www.aicodemirror.net/register?invitecode=9915W3",
-    auth: generateThirdPartyAuth(""),
-    config: generateThirdPartyConfig(
-      "aicodemirror",
-      "https://api.aicodemirror.net/v1",
-      "gpt-6.2-sol",
-    ),
-    endpointCandidates: [
-      "https://api.aicodemirror.net/v1",
-      "https://api.claudecode.net.cn/v1",
-      "https://api.aicodemirror.ai/v1",
-    ],
-    isPartner: true,
-    partnerPromotionKey: "aicodemirror",
-    icon: "aicodemirror",
-    iconColor: "#000000",
-  },
-  {
-    name: "PatewayAI",
-    websiteUrl: "https://pateway.ai",
-    apiKeyUrl: "https://pateway.ai/?ch=etzpm8&aff=WB6M6F67#/",
-    category: "third_party",
-    auth: generateThirdPartyAuth(""),
-    config: generateThirdPartyConfig(
-      "patewayai",
-      "https://api.pateway.ai/v1",
-      "gpt-6.2-sol",
-    ),
-    endpointCandidates: ["https://api.pateway.ai/v1"],
-    isPartner: true,
-    partnerPromotionKey: "patewayai",
-    icon: "pateway",
-  },
-  {
-    name: "Modelflare",
-    websiteUrl: "https://modelflare.dev",
-    apiKeyUrl:
-      "https://modelflare.dev/sign-up?utm_medium=referral&utm_source=ccswitch",
-    category: "aggregator",
-    auth: generateThirdPartyAuth(""),
-    // 官方 Codex 文档（docs.modelflare.dev/guides/clients/codex，2026-10-15
-    // 核对）：base 为 /v1、wire_api = "responses"、默认 gpt-5.6-sol；
-    // 目录（modelflare.dev/api/pricing，2026-12-07）已有 gpt-6.2-sol，默认随之上调
-    config: generateThirdPartyConfig(
-      "modelflare",
-      "https://modelflare.dev/v1",
-      "gpt-6.2-sol",
-    ),
-    endpointCandidates: [
-      "https://modelflare.dev/v1",
-      "https://origin.modelflare.dev/v1",
-    ],
-    isPartner: true,
-    partnerPromotionKey: "modelflare",
-    icon: "modelflare",
-  },
-  {
-    name: "hao.ai",
-    websiteUrl: "https://hao.ai",
-    apiKeyUrl: "https://hao.ai/invite/DTBZS3OR",
-    category: "aggregator",
-    auth: generateThirdPartyAuth(""),
-    // 接入文档 hao.ai/docs/integrations/codex/model-provider：/v1 + Responses；
-    // 模型 ID 带 openai/ 前缀（hao.ai/models，2026-10-21）
-    config: generateThirdPartyConfig(
-      "hao_ai",
-      "https://api.hao.ai/v1",
-      "openai/gpt-6.2-sol",
-    ),
-    isPartner: true,
-    partnerPromotionKey: "haoai",
-    icon: "haoai",
-  },
-  {
-    name: "StringAI",
-    websiteUrl: "https://www.string.ink",
-    apiKeyUrl: "https://www.string.ink/register?ref=661AE533A60AF110",
-    category: "aggregator",
-    auth: generateThirdPartyAuth(""),
-    config: generateThirdPartyConfig(
-      "stringai",
-      "https://www.string.ink/v1",
-      "gpt-6.2-sol",
-    ),
-    isPartner: true,
-    partnerPromotionKey: "stringai",
-    icon: "stringai",
-  },
-  {
-    name: "FennoAI",
-    websiteUrl: "https://api.fenno.ai",
-    apiKeyUrl:
-      "https://api.fenno.ai/register?redirect=/purchase?tab=subscription%26group=16&aff=P9MR3D3PLCNL",
-    category: "aggregator",
-    auth: generateThirdPartyAuth(""),
-    config: generateThirdPartyConfig(
-      "fenno",
-      "https://api.fenno.ai",
-      "gpt-6.2-sol",
-    ),
-    endpointCandidates: ["https://api.fenno.ai"],
-    isPartner: true,
-    partnerPromotionKey: "fenno",
-    icon: "fenno",
-  },
-  {
-    name: "RunAPI",
-    websiteUrl: "https://runapi.site",
-    apiKeyUrl: "https://runapi.site/register?aff=iOKB",
-    category: "aggregator",
-    auth: generateThirdPartyAuth(""),
-    config: generateThirdPartyConfig(
-      "runapi",
-      "https://runapi.site/v1",
-      "gpt-6.2-sol",
-    ),
-    endpointCandidates: [
-      "https://runapi.site/v1",
-      "https://runapi.host/v1",
-      "https://runapi.co/v1",
-    ],
-    isPartner: true,
-    partnerPromotionKey: "runapi",
-    icon: "runapi",
-  },
-  {
-    name: "ModelGo",
-    websiteUrl: "https://modelgo.ai",
-    apiKeyUrl:
-      "https://modelgo.ai/?utm_source=cc-switch&utm_medium=sponsorship&utm_content=app&campaign_id=cc-switch&ad_group_id=app",
-    category: "aggregator",
-    auth: generateThirdPartyAuth(""),
-    // 文档 modelgo.ai/docs/agents/codex：base_url 带 /v1、wire_api=responses；
-    // gpt-6.2-sol 的模型页声明支持 Responses（2026-12-16），未用真 Key 验证
-    config: generateThirdPartyConfig(
-      "modelgo",
-      "https://api.modelgo.ai/v1",
-      "gpt-6.2-sol",
-    ),
-    isPartner: true,
-    partnerPromotionKey: "modelgo",
-    icon: "modelgo",
-  },
-  {
-    name: "OpenModel",
-    websiteUrl: "https://www.openmodel.ai",
-    apiKeyUrl: "https://www.openmodel.ai?ref=cc-switch",
-    category: "aggregator",
-    auth: generateThirdPartyAuth(""),
-    config: generateThirdPartyConfig(
-      "openmodel",
-      "https://api.openmodel.ai/v1",
-      "gpt-6.2-sol",
-    ),
-    isPartner: true,
-    partnerPromotionKey: "openmodel",
-    icon: "openmodel",
-  },
-  {
-    name: "GrooRoute Pro",
-    websiteUrl: "https://grooroute.pro",
-    apiKeyUrl: "https://grooroute.pro/sign-up?aff=qqm9",
-    category: "aggregator",
-    auth: generateThirdPartyAuth(""),
-    config: generateThirdPartyConfig(
-      "grooroute_pro",
-      "https://grooroute.pro/v1",
-      "gpt-6.2-sol",
-    ),
-    endpointCandidates: [
-      "https://grooroute.pro/v1",
-      "https://grooroute.xyz/v1",
-    ],
-    isPartner: true,
-    partnerPromotionKey: "grooroute",
-    icon: "grooroute",
-  },
-  {
-    name: "BuyToken",
-    websiteUrl: "https://buytoken.work",
-    apiKeyUrl: "https://buytoken.work/sign-up?aff=cc-switch",
-    category: "aggregator",
-    auth: generateThirdPartyAuth(""),
-    // 须用 Codex 分组的 Key；地址必须带 /v1（buytoken.work/docs，2026-10-23）
-    config: generateThirdPartyConfig(
-      "buytoken",
-      "https://api.buytoken.work/v1",
-      "gpt-6.2-sol",
-    ),
-    isPartner: true,
-    partnerPromotionKey: "buytoken",
-    icon: "buytoken",
-  },
-  {
-    name: "TokenFactory",
-    nameKey: "providerForm.presets.tokenfactory",
-    websiteUrl: "https://tokenfactory.cn",
-    apiKeyUrl: "https://console.tokenfactory.cn/login",
-    category: "aggregator",
-    auth: generateThirdPartyAuth(""),
-    // 官方 Codex 文档（docs.tokenfactory.cn/tools/codex，2026-10-15 核对）：
-    // base 为 /v1、wire_api = "responses"
-    config: generateThirdPartyConfig(
-      "tokenfactory",
-      "https://api.tokenfactory.cn/v1",
-      "glm-5.3",
-    ),
-    endpointCandidates: ["https://api.tokenfactory.cn/v1"],
-    apiFormat: "openai_responses",
-    // 模型 ID、窗口、输入模态取 api.tokenfactory.cn/v1/public/models；档位取
-    // 平台各模型文档（同日）：GLM / Kimi / DeepSeek 为 low/high/max，Qwen3.8
-    // Flash 为 low/medium/xhigh（无 high，故单独给默认档）。首行 = 默认模型
-    modelCatalog: modelCatalog([
-      {
-        model: "glm-5.3",
-        displayName: "GLM-5.3",
-        contextWindow: 1048576,
-        inputModalities: ["text"],
-        reasoningLevels: ["low", "high", "max"],
-      },
-      {
-        model: "kimi-k3",
-        displayName: "Kimi K3",
-        contextWindow: 1048576,
-        inputModalities: ["text", "image"],
-        reasoningLevels: ["low", "high", "max"],
-      },
-      {
-        model: "deepseek-v4.1-flash",
-        displayName: "DeepSeek V4.1 Flash",
-        contextWindow: 1048576,
-        inputModalities: ["text", "image"],
-        reasoningLevels: ["low", "high", "max"],
-      },
-      {
-        model: "glm-5.3-flash",
-        displayName: "GLM-5.3-Flash",
-        contextWindow: 1048576,
-        inputModalities: ["text", "image"],
-        reasoningLevels: ["low", "high", "max"],
-      },
-      {
-        model: "qwen3.8-flash",
-        displayName: "Qwen3.8 Flash",
-        contextWindow: 1000000,
-        inputModalities: ["text", "image"],
-        reasoningLevels: ["low", "medium", "xhigh"],
-        defaultReasoningLevel: "xhigh",
-      },
-    ]),
-    icon: "tokenfactory",
-  },
-  {
-    // FluxA AgentMarket 以合作价转售的百度智能云 TokenPlan：产品页写明
-    // "purchase it through AgentMarket, then use Baidu AI Cloud's endpoint and
-    // API key directly"，端点取其所链的百度国际站 Token Plan Enterprise 文档
-    // （2026-09-16 版）team 专属基址 —— 与国内个人版 qianfan.baidubce.com/
-    // .../personal 是两套部署，勿合并。OpenAI 兼容基址 /v2/tokenplan/team
-    // （文档给的完整端点 .../chat/completions），故 apiFormat=openai_chat 走
-    // 本地路由转换，与国内 Token Plan 预设同款。阵容与窗口按 FluxA 产品页模型表
-    // （glm-5.2 500k ≠ 国内版千帆平台 1M，国际 team 部署口径，勿按国内预设
-    // "修正"）；标注 Coming soon 的 deepseek-v4-pro-0813 不收；
-    // 2026-10-24 产品页已列 glm-5.3 / deepseek-v4.1-flash，新增为前置行（窗口取站点调研值，
-    // 未经 Key 实测），旧型号仍保留。
-    // Kimi K2.6 是定稿赞助文案点名的模型，FluxA 产品页模型表与百度国际站
-    // team 文档都没列它：id / 窗口取 FluxA baidu-ai-cloud 模型目录（categories
-    // 只有 text）与国内 Token Plan 预设（262144）双重印证，非臆造。
-    // 思考档位（codexChatReasoning）国内版有、国际 team 部署未实测，先不声明，
-    // 拿到 key 实测后再补
-    name: "FluxA Token Plan",
-    websiteUrl: "https://agentmarket.fluxapay.xyz/",
-    apiKeyUrl: "https://agentmarket.fluxapay.xyz/marketplace/tokenplans",
-    category: "aggregator",
-    auth: generateThirdPartyAuth(""),
-    config: generateThirdPartyConfig(
-      "fluxa_tokenplan",
-      "https://api.baiduqianfan.ai/v2/tokenplan/team",
-      "deepseek-v4.1-flash",
-    ),
-    endpointCandidates: ["https://api.baiduqianfan.ai/v2/tokenplan/team"],
-    apiFormat: "openai_chat",
-    // 模型表 Capabilities 列只有 Text / Thinking、无视觉项 —— 显式声明纯文本，
-    // 与国内 Token Plan 预设一致（勿依赖全局名单）
-    modelCatalog: modelCatalog([
-      {
-        model: "deepseek-v4.1-flash",
-        displayName: "DeepSeek V4.1 Flash",
-        contextWindow: 1048576,
-        inputModalities: ["text"],
-      },
-      {
-        model: "deepseek-v4-flash-0731",
-        displayName: "DeepSeek V4 Flash 0731",
-        contextWindow: 1048576,
-        inputModalities: ["text"],
-      },
-      {
-        model: "deepseek-v4-flash",
-        displayName: "DeepSeek V4 Flash",
-        contextWindow: 1048576,
-        inputModalities: ["text"],
-      },
-      {
-        model: "deepseek-v3.2",
-        displayName: "DeepSeek V3.2",
-        contextWindow: 131072,
-        inputModalities: ["text"],
-      },
-      {
-        model: "glm-5.3",
-        displayName: "GLM-5.3",
-        contextWindow: 1000000,
-        inputModalities: ["text"],
-      },
-      {
-        model: "glm-5.2",
-        displayName: "GLM-5.2",
-        contextWindow: 500000,
-        inputModalities: ["text"],
-      },
-      {
-        model: "glm-5.1",
-        displayName: "GLM-5.1",
-        contextWindow: 198000,
-        inputModalities: ["text"],
-      },
-      {
-        model: "glm-5",
-        displayName: "GLM-5",
-        contextWindow: 198000,
-        inputModalities: ["text"],
-      },
-      {
-        model: "kimi-k2.6",
-        displayName: "Kimi K2.6",
-        contextWindow: 262144,
-        inputModalities: ["text"],
-      },
-    ]),
-    isPartner: true,
-    partnerPromotionKey: "fluxa",
-    icon: "fluxa",
-  },
-  {
-    name: "SudoCode.chat",
-    family: "sudocode",
-    websiteUrl: "https://sudocode.chat",
-    apiKeyUrl: "https://links.sudocode.chat/cc-switch-app",
-    category: "third_party",
-    auth: generateThirdPartyAuth(""),
-    config: `model_provider = "custom"
-model = "gpt-6.2-sol"
-review_model = "gpt-6.2-sol"
-model_reasoning_effort = "high"
-
-[model_providers.custom]
-name = "SudoCode"
-base_url = "https://api.sudocode.chat/v1"
-wire_api = "responses"
-requires_openai_auth = true`,
-    endpointCandidates: [
-      "https://api.sudocode.chat/v1",
-      "https://api.sudorelay.com/v1",
-    ],
-    apiFormat: "openai_responses",
-    isPartner: true,
-    partnerPromotionKey: "sudocode",
-    icon: "sudocode",
-  },
-  {
-    name: "SudoCode.us",
-    family: "sudocode",
-    websiteUrl: "https://sudocode.us",
-    apiKeyUrl: "https://sudocode.us",
-    category: "third_party",
-    auth: generateThirdPartyAuth(""),
-    config: `model_provider = "custom"
-model = "gpt-6.2-sol"
-review_model = "gpt-6.2-sol"
-model_reasoning_effort = "high"
-model_verbosity = "high"
-
-[model_providers.custom]
-name = "sudocode"
-base_url = "https://sudocode.us/v1"
-wire_api = "responses"
-requires_openai_auth = true`,
-    endpointCandidates: ["https://sudocode.us/v1", "https://sudocode.run/v1"],
-    apiFormat: "openai_responses",
-    isPartner: true,
-    icon: "sudocode-us",
-  },
-  {
-    name: "AIGoCode",
-    websiteUrl: "https://aigocode.net",
-    apiKeyUrl: "https://aigocode.net/invite/CC-SWITCH",
-    category: "third_party",
-    auth: generateThirdPartyAuth(""),
-    config: generateThirdPartyConfig(
-      "aigocode",
-      "https://api.aigocode.dev",
-      "gpt-6.2-sol",
-    ),
-    endpointCandidates: [
-      "https://api.aigocode.dev",
-      "https://api.aigocode.app",
-    ],
-    isPartner: true, // 合作伙伴
-    partnerPromotionKey: "aigocode", // 促销信息 i18n key
-    icon: "aigocode",
-    iconColor: "#5B7FFF",
-  },
-  {
-    name: "Qiniu",
-    nameKey: "providerForm.presets.qiniu",
-    websiteUrl: "https://s.qiniu.com/nMvAvy",
-    apiKeyUrl: "https://s.qiniu.com/nMvAvy",
-    category: "aggregator",
-    auth: generateThirdPartyAuth(""),
-    config: generateThirdPartyConfig(
-      "qiniu",
-      "https://api.qnaigc.com/bypass/openai/v1",
-      "gpt-6.2-sol",
-    ),
-    endpointCandidates: [
-      "https://api.qnaigc.com/bypass/openai/v1",
-      "https://api.modelink.ai/bypass/openai/v1",
-    ],
-    isPartner: true,
-    partnerPromotionKey: "qiniu",
-    icon: "qiniu",
-  },
-  {
-    name: "AICoding",
-    websiteUrl: "https://aicoding.inc",
-    apiKeyUrl: "https://aicoding.inc/i/CCSWITCH",
-    auth: generateThirdPartyAuth(""),
-    config: generateThirdPartyConfig(
-      "aicoding",
-      "https://api.aicoding.inc",
-      "gpt-6.2-sol",
-    ),
-    endpointCandidates: ["https://api.aicoding.inc"],
-    isPartner: true,
-    partnerPromotionKey: "aicoding",
-    icon: "aicoding",
-    iconColor: "#000000",
-  },
-  {
-    name: "SubRouter",
-    websiteUrl: "https://subrouter.ai",
-    apiKeyUrl: "https://subrouter.ai/register?aff=l3ri",
-    category: "aggregator",
-    auth: generateThirdPartyAuth(""),
-    config: generateThirdPartyConfig(
-      "subrouter",
-      "https://subrouter.ai/v1",
-      "gpt-6.2-sol",
-    ),
-    endpointCandidates: ["https://subrouter.ai/v1"],
-    isPartner: true,
-    partnerPromotionKey: "subrouter",
-    icon: "subrouter",
-  },
-  {
-    name: "OspreyAI",
-    websiteUrl: "https://open.ospreyai.cn",
-    apiKeyUrl: "https://open.ospreyai.cn",
-    category: "aggregator",
-    auth: generateThirdPartyAuth(""),
-    // 目录（open.ospreyai.cn/api/pricing，2026-12-07）有 gpt-6.2-sol，令牌选 GPT 分组；
-    // /v1/responses 假 Key 探测 401，未用真 Key 验证
-    config: generateThirdPartyConfig(
-      "ospreyai",
-      "https://open.ospreyai.cn/v1",
-      "gpt-6.2-sol",
-    ),
-    isPartner: true,
-    partnerPromotionKey: "ospreyai",
-    icon: "ospreyai",
-  },
-  {
-    name: "Shengsuanyun",
-    nameKey: "providerForm.presets.shengsuanyun",
-    websiteUrl: "https://www.shengsuanyun.com/?from=CH_4HHXMRYF",
-    apiKeyUrl: "https://www.shengsuanyun.com/?from=CH_4HHXMRYF",
-    auth: generateThirdPartyAuth(""),
-    config: generateThirdPartyConfig(
-      "shengsuanyun",
-      "https://router.shengsuanyun.com/api/v1",
-      "openai/gpt-6.2-sol",
-    ),
-    category: "aggregator",
-    isPartner: true,
-    partnerPromotionKey: "shengsuanyun",
-    icon: "shengsuanyun",
-  },
-  {
-    name: "88API",
-    websiteUrl: "https://88api.net",
-    apiKeyUrl: "https://88api.net/sign-up?aff=HSGY",
-    category: "aggregator",
-    auth: generateThirdPartyAuth(""),
-    config: generateThirdPartyConfig(
-      "88api",
-      "https://api.88api.net/v1",
-      "gpt-6.2-sol",
-    ),
-    endpointCandidates: ["https://api.88api.net/v1", "https://88api.net/v1"],
-    isPartner: true,
-    partnerPromotionKey: "88api",
-    icon: "88api",
-  },
-  {
-    name: "APIKEY.FUN",
-    websiteUrl: "https://apikey.fan",
-    apiKeyUrl: "https://apikey.fan/register?aff=CCSwitch",
-    category: "third_party",
-    auth: generateThirdPartyAuth(""),
-    config: `model_provider = "custom"
-model = "gpt-6.2-sol"
-review_model = "gpt-6.2-sol"
-model_reasoning_effort = "high"
-
-[model_providers.custom]
-name = "APIKEY.FUN"
-base_url = "https://ai.api.tm/v1"
-wire_api = "responses"
-requires_openai_auth = true`,
-    endpointCandidates: ["https://ai.api.tm/v1", "https://slb.api.tm/v1"],
-    apiFormat: "openai_responses",
-    isPartner: true,
-    partnerPromotionKey: "apikeyfun",
-    icon: "apikeyfun",
-  },
-  {
-    name: "9527CODE",
-    websiteUrl: "https://9527code.fun/register?channel=ccs",
-    apiKeyUrl: "https://9527code.fun/register?channel=ccs",
-    category: "aggregator",
-    auth: generateThirdPartyAuth(""),
-    config: generateThirdPartyConfig(
-      "9527code",
-      "https://9527code.fun/v1",
-      "gpt-6.2-sol",
-    ),
-    endpointCandidates: [
-      "https://9527code.fun/v1",
-      "https://9527code.fit/v1",
-      "https://9527.codes/v1",
-      "https://api.9527.codes/v1",
-      "https://cdn.9527.codes/v1",
-    ],
-    isPartner: true,
-    partnerPromotionKey: "9527code",
-    icon: "9527code",
-  },
-  {
-    name: "Code0",
-    websiteUrl: "https://code0.ai",
-    apiKeyUrl: "https://code0.ai/agent/register/B2XHxGjGmRvqgznY",
-    category: "aggregator",
-    auth: generateThirdPartyAuth(""),
-    config: generateThirdPartyConfig(
-      "code0",
-      "https://code0.ai/v1",
-      "gpt-6.2-sol",
-    ),
-    endpointCandidates: ["https://code0.ai/v1"],
-    icon: "code0",
-  },
-  {
-    name: "TeamoRouter",
-    websiteUrl: "https://teamorouter.com",
-    apiKeyUrl:
-      "https://teamorouter.com/?utm_source=cc_switch&utm_medium=referral&utm_campaign=ai_directory",
-    category: "aggregator",
-    auth: generateThirdPartyAuth(""),
-    config: generateThirdPartyConfig(
-      "teamorouter",
-      "https://api.teamorouter.com/v1",
-      "gpt-6.2-sol",
-    ),
-    endpointCandidates: ["https://api.teamorouter.com/v1"],
-    isPartner: true,
-    partnerPromotionKey: "teamorouter",
-    icon: "teamorouter",
-  },
-  {
-    name: "PPIO",
-    websiteUrl: "https://ppio.com",
-    apiKeyUrl: "https://ppio.com/activity/ccswitch",
-    auth: generateThirdPartyAuth(""),
-    config: generateThirdPartyConfig(
-      "ppio",
-      "https://api.ppio.com/openai/v1",
-      "deepseek/deepseek-v4.1-flash",
-    ),
-    endpointCandidates: ["https://api.ppio.com/openai/v1"],
-    apiFormat: "openai_chat",
-    modelCatalog: modelCatalog([
-      {
-        model: "deepseek/deepseek-v4.1-flash",
-        displayName: "DeepSeek V4.1 Flash",
-        contextWindow: 1048576,
-        inputModalities: ["text"],
-      },
-    ]),
-    codexChatReasoning: {
-      supportsThinking: true,
-      supportsEffort: false,
-      thinkingParam: "thinking",
-      effortParam: "none",
-      outputFormat: "reasoning_content",
-    },
-    category: "aggregator",
-    isPartner: true,
-    partnerPromotionKey: "ppio",
-    icon: "ppio",
-    iconColor: "#2874FF",
-  },
-  {
-    name: "ClaudeCN",
-    websiteUrl: "https://claudecn.top",
-    apiKeyUrl: "https://claudecn.ai/register?aff=HEL9",
-    category: "third_party",
-    auth: generateThirdPartyAuth(""),
-    config: generateThirdPartyConfig(
-      "claudecn",
-      "https://claudecn.top/v1",
-      "gpt-6.2-sol",
-    ),
-    isPartner: true,
-    partnerPromotionKey: "claudecn",
-    icon: "claudecn",
-  },
-  {
     name: "火山 Agent Plan",
     family: "volcengine",
     planKey: "agentPlan",
-    websiteUrl:
-      "https://www.volcengine.com/activity/agentplan?ac=MMAP8JTTCAQ2&rc=6J6FV5N2&utm_source=OWO&utm_medium=devrel-1&utm_campaign=hw&utm_term=ccswitch&utm_content=hw",
-    apiKeyUrl:
-      "https://www.volcengine.com/activity/agentplan?ac=MMAP8JTTCAQ2&rc=6J6FV5N2&utm_source=OWO&utm_medium=devrel-1&utm_campaign=hw&utm_term=ccswitch&utm_content=hw",
+    websiteUrl: "https://www.volcengine.com/activity/agentplan",
+    apiKeyUrl: "https://www.volcengine.com/activity/agentplan",
     auth: generateThirdPartyAuth(""),
     config: generateThirdPartyConfig(
       "ark_agentplan",
@@ -1277,8 +586,6 @@ requires_openai_auth = true`,
       },
     ]),
     category: "cn_official",
-    isPartner: true,
-    partnerPromotionKey: "volcengine_agentplan",
     icon: "huoshan",
     iconColor: "#3370FF",
   },
@@ -1286,10 +593,8 @@ requires_openai_auth = true`,
     name: "火山 Coding Plan",
     family: "volcengine",
     planKey: "codingPlan",
-    websiteUrl:
-      "https://www.volcengine.com/activity/codingplan?ac=MMAP8JTTCAQ2&rc=6J6FV5N2&utm_campaign=hw&utm_content=ccswitch&utm_medium=devrel_tool_web&utm_source=OWO&utm_term=ccswitch",
-    apiKeyUrl:
-      "https://www.volcengine.com/activity/codingplan?ac=MMAP8JTTCAQ2&rc=6J6FV5N2&utm_campaign=hw&utm_content=ccswitch&utm_medium=devrel_tool_web&utm_source=OWO&utm_term=ccswitch",
+    websiteUrl: "https://www.volcengine.com/activity/codingplan",
+    apiKeyUrl: "https://www.volcengine.com/activity/codingplan",
     auth: generateThirdPartyAuth(""),
     config: generateThirdPartyConfig(
       "ark_codingplan",
@@ -1314,17 +619,13 @@ requires_openai_auth = true`,
       },
     ]),
     category: "cn_official",
-    isPartner: true,
-    partnerPromotionKey: "volcengine_codingplan",
     icon: "huoshan",
     iconColor: "#3370FF",
   },
   {
     name: "BytePlus",
-    websiteUrl:
-      "https://www.byteplus.com/en/product/modelark?utm_campaign=hw&utm_content=ccswitch&utm_medium=devrel_tool_web&utm_source=OWO&utm_term=ccswitch",
-    apiKeyUrl:
-      "https://www.byteplus.com/en/product/modelark?utm_campaign=hw&utm_content=ccswitch&utm_medium=devrel_tool_web&utm_source=OWO&utm_term=ccswitch",
+    websiteUrl: "https://www.byteplus.com/en/product/modelark",
+    apiKeyUrl: "https://www.byteplus.com/en/product/modelark",
     auth: generateThirdPartyAuth(""),
     config: generateThirdPartyConfig(
       "byteplus",
@@ -1351,8 +652,6 @@ requires_openai_auth = true`,
       },
     ]),
     category: "cn_official",
-    isPartner: true,
-    partnerPromotionKey: "byteplus",
     icon: "byteplus",
     iconColor: "#3370FF",
   },
@@ -1362,9 +661,9 @@ requires_openai_auth = true`,
     planKey: "payg",
     nameKey: "providerForm.presets.doubaoseed",
     websiteUrl:
-      "https://console.volcengine.com/ark/region:ark+cn-beijing/apiKey?apikey=%7B%7D&utm_campaign=hw&utm_content=ccswitch&utm_medium=devrel_tool_web&utm_source=OWO&utm_term=ccswitch",
+      "https://console.volcengine.com/ark/region:ark+cn-beijing/apiKey?apikey=%7B%7D",
     apiKeyUrl:
-      "https://console.volcengine.com/ark/region:ark+cn-beijing/apiKey?apikey=%7B%7D&utm_campaign=hw&utm_content=ccswitch&utm_medium=devrel_tool_web&utm_source=OWO&utm_term=ccswitch",
+      "https://console.volcengine.com/ark/region:ark+cn-beijing/apiKey?apikey=%7B%7D",
     auth: generateThirdPartyAuth(""),
     config: generateThirdPartyConfig(
       "doubaoseed",
@@ -1388,453 +687,8 @@ requires_openai_auth = true`,
       },
     ]),
     category: "cn_official",
-    isPartner: true,
-    partnerPromotionKey: "doubaoseed",
     icon: "doubao",
     iconColor: "#3370FF",
-  },
-  {
-    name: "SiliconFlow",
-    family: "siliconflow",
-    regionKey: "cn",
-    websiteUrl: "https://siliconflow.cn",
-    apiKeyUrl: "https://cloud.siliconflow.cn/i/YflgU2Ve",
-    auth: generateThirdPartyAuth(""),
-    config: generateThirdPartyConfig(
-      "siliconflow",
-      "https://api.siliconflow.cn/v1",
-      "deepseek-ai/DeepSeek-V4-Flash",
-    ),
-    endpointCandidates: ["https://api.siliconflow.cn/v1"],
-    apiFormat: "openai_chat",
-    modelCatalog: modelCatalog([
-      // 国内 M2.5 于 2026-09-11 下线；siliconflow.cn/models 当前可用的
-      // V4 Flash 为 0731 版本。平台 Chat API 只区分 high/max，不能照抄原厂档位：
-      // https://docs.siliconflow.cn/docs/api/chat-completions-post
-      {
-        model: "deepseek-ai/DeepSeek-V4-Flash",
-        displayName: "DeepSeek V4 Flash",
-        contextWindow: 1048576,
-        inputModalities: ["text"],
-        reasoningLevels: ["high", "max"],
-        defaultReasoningLevel: "high",
-      },
-    ]),
-    // 显式覆盖平台旧的 supportsEffort:false 推断，使目录中的两档实际下发。
-    codexChatReasoning: {
-      supportsThinking: true,
-      supportsEffort: true,
-      thinkingParam: "enable_thinking",
-      effortParam: "reasoning_effort",
-      effortValueMode: "deepseek",
-      outputFormat: "reasoning_content",
-    },
-    category: "aggregator",
-    isPartner: true,
-    partnerPromotionKey: "siliconflow",
-    icon: "siliconflow",
-    iconColor: "#6E29F6",
-  },
-  {
-    name: "SiliconFlow en",
-    family: "siliconflow",
-    regionKey: "intl",
-    websiteUrl: "https://siliconflow.com",
-    apiKeyUrl: "https://cloud.siliconflow.cn/i/YflgU2Ve",
-    auth: generateThirdPartyAuth(""),
-    config: generateThirdPartyConfig(
-      "siliconflow_en",
-      "https://api.siliconflow.com/v1",
-      "MiniMaxAI/MiniMax-M3",
-    ),
-    endpointCandidates: ["https://api.siliconflow.com/v1"],
-    apiFormat: "openai_chat",
-    modelCatalog: modelCatalog([
-      // 2026-08-15 盘点：M2.7 在 SiliconFlow 从未上架，.com 站换 M3（官方页
-      // 1M 窗口=1049K tokens；.cn 站无 M3 勿互套）。SiliconFlow 平台开关是
-      // enable_thinking 布尔（后端按平台推断兜底），M3 可关思考 → 两态
-      {
-        model: "MiniMaxAI/MiniMax-M3",
-        displayName: "MiniMax M3",
-        contextWindow: 1048576,
-        reasoningLevels: ["none", "high"],
-      },
-    ]),
-    category: "aggregator",
-    isPartner: true,
-    partnerPromotionKey: "siliconflow",
-    icon: "siliconflow",
-    iconColor: "#000000",
-  },
-  {
-    name: "A6API",
-    websiteUrl: "https://www.a6api.vip",
-    apiKeyUrl: "https://a6api.vip/register?aff=AqNr",
-    category: "aggregator",
-    auth: generateThirdPartyAuth(""),
-    config: generateThirdPartyConfig(
-      "a6api",
-      "https://api.a6api.vip/v1",
-      "gpt-6.2-sol",
-    ),
-    endpointCandidates: ["https://api.a6api.vip/v1"],
-    isPartner: true,
-    partnerPromotionKey: "a6api",
-    icon: "a6api",
-  },
-  {
-    name: "Compshare",
-    family: "compshare",
-    planKey: "payg",
-    nameKey: "providerForm.presets.ucloud",
-    websiteUrl: "https://www.compshare.cn",
-    apiKeyUrl:
-      "https://www.compshare.cn/coding-plan?ytag=GPU_YY_YX_git_cc-switch",
-    auth: generateThirdPartyAuth(""),
-    config: generateThirdPartyConfig(
-      "compshare",
-      "https://api.modelverse.cn/v1",
-      "gpt-6.2-sol",
-    ),
-    endpointCandidates: ["https://api.modelverse.cn/v1"],
-    category: "aggregator",
-    isPartner: true, // 合作伙伴
-    partnerPromotionKey: "ucloud", // 促销信息 i18n key
-    icon: "ucloud",
-    iconColor: "#000000",
-  },
-  {
-    name: "Compshare Coding Plan",
-    family: "compshare",
-    planKey: "codingPlan",
-    nameKey: "providerForm.presets.ucloudCoding",
-    websiteUrl: "https://www.compshare.cn",
-    apiKeyUrl:
-      "https://www.compshare.cn/coding-plan?ytag=GPU_YY_YX_git_cc-switch",
-    auth: generateThirdPartyAuth(""),
-    config: generateThirdPartyConfig(
-      "compshare_coding",
-      "https://cp.compshare.cn/v1",
-      "gpt-6.2-sol",
-    ),
-    endpointCandidates: ["https://cp.compshare.cn/v1"],
-    category: "aggregator",
-    isPartner: true, // 合作伙伴
-    partnerPromotionKey: "ucloud", // 促销信息 i18n key（复用）
-    icon: "ucloud",
-    iconColor: "#000000",
-  },
-  {
-    name: "CCSub",
-    websiteUrl: "https://www.ccsub.net",
-    apiKeyUrl: "https://www.ccsub.net/register?ref=Y6Z8DXEA",
-    category: "aggregator",
-    auth: generateThirdPartyAuth(""),
-    config: generateThirdPartyConfig(
-      "ccsub",
-      "https://www.ccsub.net/v1",
-      "gpt-6.2-sol",
-    ),
-    endpointCandidates: ["https://www.ccsub.net/v1"],
-    isPartner: true,
-    icon: "ccsub",
-  },
-  {
-    name: "SSSAiCode",
-    websiteUrl: "https://sssaicodeapi.com",
-    apiKeyUrl: "https://sssaicodeapi.com/register?ref=DCP0SM",
-    auth: generateThirdPartyAuth(""),
-    config: generateThirdPartyConfig(
-      "sssaicode",
-      "https://node-hk.sssaicodeapi.com/api/v1",
-      "gpt-6.2-sol",
-    ),
-    endpointCandidates: [
-      "https://node-hk.sssaicodeapi.com/api/v1",
-      "https://node-hk.sssaiapi.com/api/v1",
-      "https://node-cf.sssaicodeapi.com/api/v1",
-    ],
-    category: "third_party",
-    isPartner: true, // 合作伙伴
-    partnerPromotionKey: "sssaicode", // 促销信息 i18n key
-    icon: "sssaicode",
-    iconColor: "#000000",
-  },
-  {
-    name: "SoleAPI",
-    websiteUrl: "https://soleapi.com",
-    apiKeyUrl: "https://soleapi.com/r/ccswitch",
-    category: "aggregator",
-    auth: generateThirdPartyAuth(""),
-    config: generateThirdPartyConfig(
-      "soleapi",
-      "https://soleapi.com/v1",
-      "gpt-6.2-sol",
-    ),
-    endpointCandidates: ["https://soleapi.com/v1"],
-    isPartner: true,
-    partnerPromotionKey: "soleapi",
-    icon: "soleapi",
-  },
-  {
-    name: "Micu",
-    websiteUrl: "https://www.micuapi.ai",
-    apiKeyUrl: "https://www.micuapi.ai/register?aff=aOYQ",
-    auth: generateThirdPartyAuth(""),
-    config: generateThirdPartyConfig(
-      "micu",
-      "https://www.micuapi.ai/v1",
-      "gpt-6.2-sol",
-    ),
-    endpointCandidates: ["https://www.micuapi.ai/v1"],
-    category: "third_party",
-    isPartner: true, // 合作伙伴
-    partnerPromotionKey: "micu", // 促销信息 i18n key
-    icon: "micu",
-    iconColor: "#000000",
-  },
-  {
-    name: "RightCode",
-    websiteUrl: "https://www.rightapi.ai",
-    apiKeyUrl: "https://www.rightapi.ai/register?aff=CCSWITCH",
-    auth: generateThirdPartyAuth(""),
-    config: generateThirdPartyConfig(
-      "rightcode",
-      "https://www.rightapi.ai/codex/v1",
-      "gpt-6.2-sol",
-    ),
-    category: "third_party",
-    icon: "rc",
-    iconColor: "#E96B2C",
-  },
-  {
-    name: "Cubence",
-    websiteUrl: "https://cubence.com",
-    apiKeyUrl: "https://cubence.com/signup?code=CCSWITCH&source=ccs",
-    auth: generateThirdPartyAuth(""),
-    config: generateThirdPartyConfig(
-      "cubence",
-      "https://api.cubence.com/v1",
-      "gpt-6.2-sol",
-    ),
-    endpointCandidates: [
-      "https://api.cubence.com/v1",
-      "https://api-cf.cubence.com/v1",
-      "https://api-dmit.cubence.com/v1",
-      "https://api-bwg.cubence.com/v1",
-    ],
-    category: "third_party",
-    isPartner: true, // 合作伙伴
-    partnerPromotionKey: "cubence", // 促销信息 i18n key
-    icon: "cubence",
-    iconColor: "#000000",
-  },
-  {
-    name: "CrazyRouter",
-    websiteUrl: "https://www.crazyrouter.com",
-    apiKeyUrl: "https://www.crazyrouter.com/register?aff=OZcm&ref=cc-switch",
-    auth: generateThirdPartyAuth(""),
-    config: generateThirdPartyConfig(
-      "crazyrouter",
-      "https://cn.crazyrouter.com/v1",
-      "gpt-6.2-sol",
-    ),
-    endpointCandidates: ["https://cn.crazyrouter.com/v1"],
-    isPartner: true,
-    partnerPromotionKey: "crazyrouter",
-    icon: "crazyrouter",
-    iconColor: "#000000",
-  },
-  {
-    name: "DMXAPI",
-    websiteUrl: "https://www.dmxapi.cn",
-    category: "aggregator",
-    auth: generateThirdPartyAuth(""),
-    config: generateThirdPartyConfig(
-      "dmxapi",
-      "https://www.dmxapi.cn/v1",
-      "gpt-6.2-sol",
-    ),
-    endpointCandidates: ["https://www.dmxapi.cn/v1"],
-    icon: "dmxapi",
-  },
-  {
-    name: "XycAi",
-    websiteUrl: "https://xycai.us",
-    apiKeyUrl: "https://xycai.us/register?aff=Uhu9",
-    category: "aggregator",
-    auth: generateThirdPartyAuth(""),
-    config: generateThirdPartyConfig(
-      "xycai",
-      "https://apicdn.xycai.us/v1",
-      "gpt-6.2-sol",
-    ),
-    endpointCandidates: [
-      "https://apicdn.xycai.us/v1",
-      "https://apicdn.xyc.ai/v1",
-    ],
-    isPartner: true,
-    partnerPromotionKey: "xycai",
-    icon: "xycai",
-  },
-  {
-    name: "AllTokens",
-    websiteUrl: "https://alltokens.cc",
-    apiKeyUrl: "https://alltokens.cc/register",
-    category: "aggregator",
-    auth: generateThirdPartyAuth(""),
-    // Sub2API 网关：Key 绑定单个分组，须用 GPT 分组的 Key（分组与模型见
-    // alltokens.cc/api/v1/model-plaza，2026-10-17 核对）
-    config: generateThirdPartyConfig(
-      "alltokens",
-      "https://alltokens.cc/v1",
-      "gpt-6.2-sol",
-    ),
-    isPartner: true,
-    partnerPromotionKey: "alltokens",
-    icon: "alltokens",
-  },
-  {
-    name: "AllTokens SI",
-    websiteUrl: "https://alltokens.si",
-    // 站点关闭了个人注册（/api/status 的 register_enabled=false），只能企业注册
-    apiKeyUrl: "https://alltokens.si/enterprise-register",
-    category: "aggregator",
-    auth: generateThirdPartyAuth(""),
-    // GPT 分组（alltokens.si/api/pricing，2026-10-19）。目录只声明 Chat，但
-    // new-api 的 OpenAI 渠道同样转发 /v1/responses，按 Codex 惯例走 Responses
-    config: generateThirdPartyConfig(
-      "alltokens_si",
-      "https://alltokens.si/v1",
-      "gpt-6.2-sol",
-    ),
-    isPartner: true,
-    partnerPromotionKey: "alltokens_si",
-    icon: "alltokens-si",
-  },
-  {
-    name: "APIONE",
-    websiteUrl: "https://apione.ai",
-    apiKeyUrl: "https://apione.ai/zh?source=ccswitch",
-    category: "aggregator",
-    // 文档 apione.ai/docs/guides/codex.md：base_url=https://api.apione.ai/v1、wire_api=responses；
-    // gpt-6.2-sol 见模型广场 apione.ai/zh/models（2026-11-28），/v1/models 要 Key，未用真 Key 验证
-    auth: generateThirdPartyAuth(""),
-    config: generateThirdPartyConfig(
-      "apione",
-      "https://api.apione.ai/v1",
-      "gpt-6.2-sol",
-    ),
-    apiFormat: "openai_responses",
-    isPartner: true,
-    partnerPromotionKey: "apione",
-    icon: "apione",
-  },
-  {
-    name: "FastAIToken",
-    websiteUrl: "https://www.fastaitoken.com",
-    apiKeyUrl: "https://www.fastaitoken.com/register?promo=CC-SWITCH&utm=ccs",
-    category: "aggregator",
-    // Sub2API 网关：Key 绑定分组，GPT 要用 OpenAI 分组的 Key（docs.fastaitoken.com/docs/api-manual）；
-    // gpt-6.2-sol 见模型广场接口 /api/v1/model-plaza（2026-12-07），未用真 Key 验证
-    auth: generateThirdPartyAuth(""),
-    config: generateThirdPartyConfig(
-      "fastaitoken",
-      "https://www.fastaitoken.com/v1",
-      "gpt-6.2-sol",
-    ),
-    apiFormat: "openai_responses",
-    isPartner: true,
-    partnerPromotionKey: "fastaitoken",
-    icon: "fastaitoken",
-  },
-  // ===== 非赞助商预设：应用内展示按显示名排序，此处文件顺序不影响展示 =====
-  {
-    name: "Tu-zi",
-    nameKey: "providerForm.presets.tuzi",
-    websiteUrl: "https://api.tu-zi.com",
-    apiKeyUrl: "https://api.tu-zi.com/token",
-    category: "aggregator",
-    auth: generateThirdPartyAuth(""),
-    config: generateThirdPartyConfig(
-      "tuzi",
-      "https://api.tu-zi.com/v1",
-      "gpt-6.2-sol",
-    ),
-    endpointCandidates: [
-      "https://api.tu-zi.com/v1",
-      "https://api.ourzhishi.top/v1",
-      "https://api.sydney-ai.com/v1",
-      "https://apicdn.tu-zi.com/v1",
-    ],
-    icon: "tuzi",
-  },
-  {
-    name: "Amux",
-    websiteUrl: "https://amux.ai",
-    apiKeyUrl: "https://amux.ai",
-    category: "aggregator",
-    auth: generateThirdPartyAuth(""),
-    config: generateThirdPartyConfig(
-      "amux",
-      "https://api.amux.ai/v1",
-      "gpt-6.2-sol",
-    ),
-    endpointCandidates: ["https://api.amux.ai/v1"],
-    icon: "amux",
-  },
-  {
-    name: "AtlasCloud",
-    websiteUrl: "https://www.atlascloud.ai/console/coding-plan",
-    apiKeyUrl: "https://www.atlascloud.ai/console/coding-plan",
-    category: "aggregator",
-    auth: generateThirdPartyAuth(""),
-    config: `model_provider = "custom"
-model = "zai-org/glm-5.3"
-
-[model_providers.custom]
-name = "AtlasCloud"
-base_url = "https://api.atlascloud.ai/v1"
-wire_api = "responses"
-requires_openai_auth = true`,
-    endpointCandidates: ["https://api.atlascloud.ai/v1"],
-    apiFormat: "openai_chat",
-    modelCatalog: modelCatalog([
-      // 2026-10-24 公开目录 https://api.atlascloud.ai/v1/models 已有 GLM-5.3，
-      // 默认由 5.2 上调（Coding Plan 是否同步收录 5.3 未经 Key 实测）。
-      {
-        model: "zai-org/glm-5.3",
-        displayName: "GLM 5.3",
-        contextWindow: 1048576,
-        inputModalities: ["text"],
-        reasoningLevels: ["high"],
-      },
-    ]),
-    // 平台未确认该模型的思考开关/effort 契约；单档仅表示思考模式，
-    // 显式覆盖以免后端按 GLM 模型名注入原厂 thinking 字段。
-    codexChatReasoning: {
-      supportsThinking: false,
-      supportsEffort: false,
-      thinkingParam: "none",
-      effortParam: "none",
-      outputFormat: "reasoning_content",
-    },
-    icon: "atlascloud",
-  },
-  {
-    // 平台文档只写了 chat/completions 与 messages；/v1/responses 经探测是
-    // 真实路由（未知路径 404、该路径 401 缺鉴权），GPT 系按原生 Responses 直连。
-    name: "Soshow",
-    websiteUrl: "https://aimarket.so-show.com",
-    apiKeyUrl: "https://aimarket.so-show.com/workbench/access-key",
-    category: "aggregator",
-    auth: generateThirdPartyAuth(""),
-    config: generateThirdPartyConfig(
-      "soshow",
-      "https://maas.so-show.com/v1",
-      "gpt-6.2-sol",
-    ),
-    icon: "soshow",
   },
   {
     name: "Azure OpenAI",
@@ -2251,9 +1105,8 @@ requires_openai_auth = true`,
     name: "千问AI平台",
     family: "qianwen",
     planKey: "payg",
-    websiteUrl: "https://platform.qianwenai.com/?utm_content=g_20000002971",
-    apiKeyUrl:
-      "https://platform.qianwenai.com/home/api-keys?utm_content=g_20000002972",
+    websiteUrl: "https://platform.qianwenai.com/",
+    apiKeyUrl: "https://platform.qianwenai.com/home/api-keys",
     auth: generateThirdPartyAuth(""),
     config: generateThirdPartyConfig(
       "qianwenai",
@@ -2310,10 +1163,8 @@ requires_openai_auth = true`,
     name: "千问AI平台 Token Plan",
     family: "qianwen",
     planKey: "tokenPlan",
-    websiteUrl:
-      "https://platform.qianwenai.com/pricing/token-plan?utm_content=g_20000002977",
-    apiKeyUrl:
-      "https://platform.qianwenai.com/home/api-keys?utm_content=g_20000002978",
+    websiteUrl: "https://platform.qianwenai.com/pricing/token-plan",
+    apiKeyUrl: "https://platform.qianwenai.com/home/api-keys",
     auth: generateThirdPartyAuth(""),
     config: generateThirdPartyConfig(
       "qianwenai_token_plan",
@@ -2367,8 +1218,8 @@ requires_openai_auth = true`,
     name: "QwenCloud",
     family: "qwencloud",
     planKey: "payg",
-    websiteUrl: "https://home.qwencloud.com/?utm_content=g_20000002974",
-    apiKeyUrl: "https://home.qwencloud.com/api-keys?utm_content=g_20000002975",
+    websiteUrl: "https://home.qwencloud.com/",
+    apiKeyUrl: "https://home.qwencloud.com/api-keys",
     auth: generateThirdPartyAuth(""),
     config: generateThirdPartyConfig(
       "qwencloud",
@@ -2473,9 +1324,8 @@ requires_openai_auth = true`,
     name: "QwenCloud Token Plan",
     family: "qwencloud",
     planKey: "tokenPlan",
-    websiteUrl:
-      "https://www.qwencloud.com/pricing/token-plan?utm_content=g_20000002980",
-    apiKeyUrl: "https://home.qwencloud.com/api-keys?utm_content=g_20000002981",
+    websiteUrl: "https://www.qwencloud.com/pricing/token-plan",
+    apiKeyUrl: "https://home.qwencloud.com/api-keys",
     auth: generateThirdPartyAuth(""),
     config: generateThirdPartyConfig(
       "qwencloud_token_plan",
@@ -3188,50 +2038,11 @@ requires_openai_auth = true`,
     iconColor: "#16D6D2",
   },
   {
-    name: "ModelScope",
-    websiteUrl: "https://modelscope.cn",
-    apiKeyUrl: "https://modelscope.cn/my/myaccesstoken",
-    auth: generateThirdPartyAuth(""),
-    config: generateThirdPartyConfig(
-      "modelscope",
-      "https://api-inference.modelscope.cn/v1",
-      "ZhipuAI/GLM-5.2",
-    ),
-    endpointCandidates: ["https://api-inference.modelscope.cn/v1"],
-    apiFormat: "openai_chat",
-    modelCatalog: modelCatalog([
-      {
-        // 2026-08-15 盘点：GLM-5.1 裸 id 不在 ModelScope 免费 API-Inference
-        // 43 条服务清单（只有需自托管阿里云密钥的 :DashScope 变体），换 GLM-5.2
-        //（在清单内、免费"魔搭社区"路由）。档位不填：ModelScope 是否把思考
-        // 字段透传给上游未证实
-        model: "ZhipuAI/GLM-5.2",
-        displayName: "ZhipuAI / GLM-5.2",
-        contextWindow: 200000,
-      },
-    ]),
-    // 平台方言修正（2026-08-15 盘点）：thinking:{type} 是智谱自家端点形态，
-    // ModelScope 平台文档零出现；平台真实开关=顶层 enable_thinking 布尔
-    //（官方模型页 extra_body 范例+百炼 GLM 一手文档双证）。整块必须保留——
-    // 删掉会落到后端 glm 模型名推断、错误方言原地复活
-    codexChatReasoning: {
-      supportsThinking: true,
-      supportsEffort: false,
-      thinkingParam: "enable_thinking",
-      effortParam: "none",
-      outputFormat: "reasoning_content",
-    },
-    category: "aggregator",
-    icon: "modelscope",
-    iconColor: "#624AFF",
-  },
-  {
     name: "StreamLake",
     family: "streamlake",
     regionKey: "cn",
     websiteUrl: "https://www.streamlake.com",
-    apiKeyUrl:
-      "https://console.streamlake.com/console/wanqing/api-key?channel=ccswitch",
+    apiKeyUrl: "https://console.streamlake.com/console/wanqing/api-key",
     auth: generateThirdPartyAuth(""),
     config: generateThirdPartyConfig(
       "streamlake",
@@ -3255,7 +2066,7 @@ requires_openai_auth = true`,
     family: "streamlake",
     regionKey: "intl",
     websiteUrl: "https://console.streamlake.ai",
-    apiKeyUrl: "https://console.streamlake.ai/console/api-key?channel=ccswitch",
+    apiKeyUrl: "https://console.streamlake.ai/console/api-key",
     auth: generateThirdPartyAuth(""),
     config: generateThirdPartyConfig(
       "streamlake_en",
@@ -3661,41 +2472,6 @@ requires_openai_auth = true`,
     },
     category: "aggregator",
     icon: "baseten",
-  },
-  {
-    name: "Novita AI",
-    websiteUrl: "https://novita.ai",
-    apiKeyUrl: "https://novita.ai",
-    auth: generateThirdPartyAuth(""),
-    config: generateThirdPartyConfig(
-      "novita",
-      "https://api.novita.ai/openai/v1",
-      "zai-org/glm-5.3",
-    ),
-    endpointCandidates: ["https://api.novita.ai/openai/v1"],
-    apiFormat: "openai_chat",
-    modelCatalog: modelCatalog([
-      // 官方可用目录（2026-09-10）：https://api.novita.ai/openai/v1/models
-      // GLM-5.3 为 text-only、1M；平台未逐模型确认 enable_thinking/effort。
-      {
-        model: "zai-org/glm-5.3",
-        displayName: "GLM-5.3",
-        contextWindow: 1048576,
-        inputModalities: ["text"],
-        reasoningLevels: ["high"],
-      },
-    ]),
-    // 不沿用旧模型的开关推断；保留显式覆盖，阻止按模型名注入原厂参数。
-    codexChatReasoning: {
-      supportsThinking: false,
-      supportsEffort: false,
-      thinkingParam: "none",
-      effortParam: "none",
-      outputFormat: "reasoning_content",
-    },
-    category: "aggregator",
-    icon: "novita",
-    iconColor: "#000000",
   },
   {
     name: "xAI (Grok)",
@@ -4362,123 +3138,6 @@ requires_openai_auth = true`,
     icon: "nebius",
   },
   {
-    name: "ClinePass",
-    websiteUrl: "https://docs.cline.bot/getting-started/clinepass",
-    apiKeyUrl: "https://app.cline.bot",
-    auth: generateThirdPartyAuth(""),
-    config: generateThirdPartyConfig(
-      "clinepass",
-      "https://api.cline.bot/api/v1",
-      "cline-pass/kimi-k3.1-pro",
-    ),
-    endpointCandidates: ["https://api.cline.bot/api/v1"],
-    // 官方只有 OpenAI Chat 端点（docs.cline.bot/getting-started/clinepass），
-    // 非流式响应包在 {data:{choices}} 里（#5658），转换层已兼容
-    apiFormat: "openai_chat",
-    modelCatalog: modelCatalog([
-      // 阵容取 2026-10-26 官方客户端用的公开列表 api.cline.bot/api/v1/ai/
-      // cline/recommended-models 的 clinePass 段（略去带日期快照与贡献者模型），
-      // 窗口与模态按 models.dev 的 cline-pass 供应商；其中还没有的 Kimi K3.1
-      // Pro 按 models.dev 原厂条目，MiniMax M3.1 Flash 按本仓 Pi 模型目录。
-      // 首行 = 默认模型，须与 config 的 model 一致
-      {
-        model: "cline-pass/kimi-k3.1-pro",
-        displayName: "Kimi K3.1 Pro",
-        contextWindow: 1048576,
-        inputModalities: ["text", "image"],
-        reasoningLevels: ["high"],
-      },
-      {
-        model: "cline-pass/glm-5.3",
-        displayName: "GLM-5.3",
-        contextWindow: 1000000,
-        inputModalities: ["text"],
-        reasoningLevels: ["high"],
-      },
-      {
-        model: "cline-pass/glm-5.3-flash",
-        displayName: "GLM-5.3 Flash",
-        contextWindow: 1000000,
-        inputModalities: ["text", "image"],
-        reasoningLevels: ["high"],
-      },
-      {
-        model: "cline-pass/kimi-k3",
-        displayName: "Kimi K3",
-        contextWindow: 1048576,
-        inputModalities: ["text", "image"],
-        reasoningLevels: ["high"],
-      },
-      {
-        model: "cline-pass/deepseek-v4-pro",
-        displayName: "DeepSeek V4 Pro",
-        contextWindow: 1000000,
-        inputModalities: ["text"],
-        reasoningLevels: ["high"],
-      },
-      {
-        model: "cline-pass/deepseek-v4.1-flash",
-        displayName: "DeepSeek V4.1 Flash",
-        contextWindow: 1000000,
-        inputModalities: ["text", "image"],
-        reasoningLevels: ["high"],
-      },
-      {
-        model: "cline-pass/qwen3.8-max",
-        displayName: "Qwen3.8 Max",
-        contextWindow: 1000000,
-        inputModalities: ["text", "image"],
-        reasoningLevels: ["high"],
-      },
-      {
-        model: "cline-pass/qwen3.7-plus",
-        displayName: "Qwen3.7 Plus",
-        contextWindow: 1000000,
-        inputModalities: ["text", "image"],
-        reasoningLevels: ["high"],
-      },
-      {
-        model: "cline-pass/minimax-m3",
-        displayName: "MiniMax M3",
-        contextWindow: 1048576,
-        inputModalities: ["text", "image"],
-        reasoningLevels: ["high"],
-      },
-      {
-        model: "cline-pass/minimax-m3.1-flash",
-        displayName: "MiniMax M3.1 Flash",
-        contextWindow: 1000000,
-        inputModalities: ["text", "image"],
-        reasoningLevels: ["high"],
-      },
-      {
-        model: "cline-pass/mimo-v2.6-pro",
-        displayName: "MiMo V2.6 Pro",
-        contextWindow: 1048576,
-        inputModalities: ["text", "image"],
-        reasoningLevels: ["high"],
-      },
-      {
-        model: "cline-pass/mimo-v2.6-flash",
-        displayName: "MiMo V2.6 Flash",
-        contextWindow: 1048576,
-        inputModalities: ["text", "image"],
-        reasoningLevels: ["high"],
-      },
-    ]),
-    // Cline API 只文档化了回传 delta.reasoning，没有文档化思考开关 / effort
-    // 参数；显式覆盖，阻止后端按 GLM / Kimi 等模型名注入原厂 thinking 字段
-    codexChatReasoning: {
-      supportsThinking: false,
-      supportsEffort: false,
-      thinkingParam: "none",
-      effortParam: "none",
-      outputFormat: "reasoning",
-    },
-    category: "third_party",
-    icon: "cline",
-  },
-  {
     name: "Groq",
     websiteUrl: "https://groq.com",
     apiKeyUrl: "https://console.groq.com/keys",
@@ -4838,7 +3497,6 @@ requires_openai_auth = true`,
     planKey: "coding",
     websiteUrl: "https://opencode.ai/go",
     apiKeyUrl: "https://opencode.ai/go",
-    partnerPromotionKey: "opencode_go",
     auth: generateThirdPartyAuth(""),
     config: generateThirdPartyConfig(
       "opencode_go",
@@ -4927,111 +3585,6 @@ requires_openai_auth = true`,
     iconColor: "#211E1E",
   },
   {
-    name: "AiHubMix",
-    websiteUrl: "https://aihubmix.com",
-    category: "aggregator",
-    auth: generateThirdPartyAuth(""),
-    config: generateThirdPartyConfig(
-      "aihubmix",
-      "https://aihubmix.com/v1",
-      "gpt-6.2-sol",
-    ),
-    endpointCandidates: [
-      "https://aihubmix.com/v1",
-      "https://api.aihubmix.com/v1",
-    ],
-    icon: "aihubmix",
-    iconColor: "#006FFB",
-  },
-  {
-    name: "Genesis",
-    websiteUrl: "https://genesis.moi.matrixorigin.cn/taas/",
-    apiKeyUrl: "https://uc.moi.matrixorigin.cn/account/credentials?app=genesis",
-    category: "aggregator",
-    // 矩阵起源 TaaS 原生提供 /v1/responses（实测 kimi-k3 返回 200），直连不经
-    // 转换。起步模型 kimi-k3，「获取模型」按账号拉取对话模型（#9269）
-    auth: generateThirdPartyAuth(""),
-    config: generateThirdPartyConfig(
-      "genesis",
-      "https://token.moi.matrixorigin.cn/v1",
-      "kimi-k3",
-    ),
-    apiFormat: "openai_responses",
-    modelCatalog: modelCatalog(["kimi-k3"]),
-    endpointCandidates: ["https://token.moi.matrixorigin.cn/v1"],
-    icon: "genesis",
-  },
-  {
-    name: "CherryIN",
-    websiteUrl: "https://open.cherryin.ai",
-    apiKeyUrl: "https://open.cherryin.ai/console/token",
-    auth: generateThirdPartyAuth(""),
-    config: generateThirdPartyConfig(
-      "cherryin",
-      "https://open.cherryin.net/v1",
-      "openai/gpt-6.2-sol",
-    ),
-    endpointCandidates: ["https://open.cherryin.net/v1"],
-    category: "aggregator",
-    icon: "cherryin",
-  },
-  {
-    name: "RelaxyCode",
-    websiteUrl: "https://www.relaxycode.com",
-    apiKeyUrl: "https://www.relaxycode.com/register",
-    category: "third_party",
-    auth: generateThirdPartyAuth(""),
-    config: generateThirdPartyConfig(
-      "relaxycode",
-      "https://www.relaxycode.com/v1",
-      "gpt-6.2-sol",
-    ),
-    icon: "relaxcode",
-  },
-  {
-    name: "E-FlowCode",
-    websiteUrl: "https://e-flowcode.cc",
-    apiKeyUrl: "https://e-flowcode.cc",
-    auth: {
-      OPENAI_API_KEY: "",
-    },
-    config: `model_provider = "custom"
-model = "gpt-6.2-sol"
-model_reasoning_effort = "high"
-
-[model_providers.custom]
-name = "E-FlowCode"
-base_url = "https://e-flowcode.cc/v1"
-wire_api = "responses"
-requires_openai_auth = true
-model_context_window = 1000000
-model_auto_compact_token_limit = 9000000`,
-    category: "third_party",
-    endpointCandidates: ["https://e-flowcode.cc/v1"],
-    icon: "eflowcode",
-    iconColor: "#000000",
-  },
-  {
-    name: "PIPELLM",
-    websiteUrl: "https://code.pipellm.ai",
-    apiKeyUrl: "https://code.pipellm.ai/login?ref=uvw650za",
-    auth: {
-      OPENAI_API_KEY: "",
-    },
-    config: `model_provider = "custom"
-model = "gpt-6.2-sol"
-model_reasoning_effort = "medium"
-
-[model_providers.custom]
-name = "PIPELLM"
-wire_api = "responses"
-requires_openai_auth = true
-base_url = "https://cc-api.pipellm.ai/v1"`,
-    category: "aggregator",
-    endpointCandidates: ["https://cc-api.pipellm.ai/v1"],
-    icon: "pipellm",
-  },
-  {
     name: "OpenRouter",
     websiteUrl: "https://openrouter.ai",
     apiKeyUrl: "https://openrouter.ai/keys",
@@ -5044,434 +3597,5 @@ base_url = "https://cc-api.pipellm.ai/v1"`,
     category: "aggregator",
     icon: "openrouter",
     iconColor: "#6566F1",
-  },
-  {
-    name: "TheRouter",
-    websiteUrl: "https://therouter.ai",
-    apiKeyUrl: "https://dashboard.therouter.ai",
-    auth: generateThirdPartyAuth(""),
-    config: generateThirdPartyConfig(
-      "therouter",
-      "https://api.therouter.ai/v1",
-      "openai/gpt-6.2-sol",
-    ),
-    endpointCandidates: ["https://api.therouter.ai/v1"],
-    category: "aggregator",
-    icon: "therouter",
-  },
-  {
-    name: "JieKou AI",
-    websiteUrl: "https://jiekou.ai/#model-library",
-    apiKeyUrl: "https://jiekou.ai/settings/key-management",
-    auth: generateThirdPartyAuth(""),
-    config: generateThirdPartyConfig(
-      "jiekou",
-      "https://api.jiekou.ai/openai/v1",
-      "claude-fable-5-1",
-    ),
-    endpointCandidates: ["https://api.jiekou.ai/openai/v1"],
-    apiFormat: "openai_chat",
-    modelCatalog: modelCatalog([
-      {
-        model: "claude-fable-5-1",
-        displayName: "Claude Fable 5.1",
-        contextWindow: 1000000,
-        inputModalities: ["text", "image"],
-      },
-    ]),
-    category: "aggregator",
-    icon: "jiekou",
-    iconColor: "#000000",
-  },
-  {
-    name: "AICodeWith",
-    websiteUrl: "https://aicodewith.ai",
-    apiKeyUrl: "https://aicodewith.ai/login?tab=register",
-    auth: generateThirdPartyAuth(""),
-    // 端点经站长确认为 /v1；官方博客写的 /chatgpt/v1 是文档笔误
-    config: generateThirdPartyConfig(
-      "aicodewith",
-      "https://api.aicodewith.ai/v1",
-      "gpt-6.2-sol",
-    ),
-    endpointCandidates: ["https://api.aicodewith.ai/v1"],
-    category: "aggregator",
-    icon: "aicodewith",
-    iconColor: "#3A3B40",
-  },
-  {
-    name: "Command Code",
-    websiteUrl: "https://commandcode.ai",
-    apiKeyUrl: "https://commandcode.ai/settings/keys",
-    auth: generateThirdPartyAuth(""),
-    config: generateThirdPartyConfig(
-      "command_code",
-      "https://api.commandcode.ai/provider/v1",
-      "deepseek/deepseek-v4.1-flash",
-    ),
-    endpointCandidates: ["https://api.commandcode.ai/provider/v1"],
-    apiFormat: "openai_responses",
-    // Claude models are only available on /provider/v1/messages. Keep the
-    // Codex Responses catalog limited to models accepted by
-    // /provider/v1/responses.
-    modelCatalog: modelCatalog([
-      {
-        model: "deepseek/deepseek-v4.1-flash",
-        displayName: "DeepSeek V4.1 Flash",
-        contextWindow: 1000000,
-      },
-      {
-        model: "z-ai/glm-5.3-flash",
-        displayName: "GLM-5.3 Flash",
-        contextWindow: 1048576,
-      },
-      {
-        model: "Qwen/Qwen3.8-Flash",
-        displayName: "Qwen 3.8 Flash",
-        contextWindow: 1000000,
-      },
-      {
-        model: "moonshotai/Kimi-K3.1-Pro",
-        displayName: "Kimi K3.1 Pro",
-        contextWindow: 1048576,
-      },
-      {
-        model: "zai-org/GLM-5.3",
-        displayName: "GLM-5.3",
-        contextWindow: 1000000,
-      },
-    ]),
-    category: "third_party",
-    icon: "commandcode",
-  },
-  {
-    name: "OpenKodo",
-    websiteUrl: "https://openkodo.ai",
-    apiKeyUrl: "https://openkodo.ai/dashboard/keys",
-    category: "third_party",
-    auth: generateThirdPartyAuth(""),
-    config: generateThirdPartyConfig(
-      "openkodo",
-      "https://api.openkodo.ai/v1",
-      "deepseek-v4.1-flash-1214",
-    ),
-    endpointCandidates: ["https://api.openkodo.ai/v1"],
-    // 官方指南 openkodo.ai/guides/codex：原生 Responses，请求原样转给上游。
-    // 目录只列带 responses 能力标记、且每档套餐都含的型号（GLM / 混元没有该标记，
-    // GPT 仅 Pro）；档位同 DeepSeek 官方 catalog。Lite 真 Key 实测通过（2026-12-16）
-    apiFormat: "openai_responses",
-    modelCatalog: modelCatalog([
-      {
-        model: "deepseek-v4.1-flash-1214",
-        displayName: "DeepSeek V4.1 Flash",
-        inputModalities: ["text", "image"],
-        contextWindow: 1000000,
-        reasoningLevels: ["low", "high", "max"],
-      },
-    ]),
-    icon: "openkodo",
-  },
-  {
-    name: "OpenDesign",
-    websiteUrl: "https://open-design.ai",
-    apiKeyUrl: "https://open-design.ai/cloud/api-keys",
-    category: "third_party",
-    auth: generateThirdPartyAuth(""),
-    config: generateThirdPartyConfig(
-      "opendesign",
-      "https://amr-link.open-design.ai/v1",
-      "deepseek-v4.1-flash",
-    ),
-    endpointCandidates: ["https://amr-link.open-design.ai/v1"],
-    // 型号页 router.open-design.ai/models/<型号> 的 Codex 示例：原生 Responses。只列最低档
-    // Go 就含的型号，档位取自型号页；MiniMax M4 没写明档位，不列。未经 Key 实测（2026-12-18）
-    apiFormat: "openai_responses",
-    modelCatalog: modelCatalog([
-      {
-        model: "deepseek-v4.1-flash",
-        displayName: "DeepSeek V4.1 Flash",
-        inputModalities: ["text", "image"],
-        contextWindow: 1000000,
-        reasoningLevels: ["low", "medium", "high", "max"],
-      },
-      {
-        model: "glm-5.3-flash",
-        displayName: "GLM-5.3 Flash",
-        inputModalities: ["text", "image"],
-        contextWindow: 1000000,
-        reasoningLevels: ["low", "medium", "high"],
-      },
-      {
-        model: "gpt-6-luna",
-        displayName: "GPT-6 Luna",
-        inputModalities: ["text", "image"],
-        contextWindow: 272000,
-        reasoningLevels: ["low", "medium", "high", "xhigh", "max"],
-      },
-    ]),
-    icon: "opendesign",
-  },
-  {
-    name: "模力方舟",
-    websiteUrl: "https://moark.com",
-    apiKeyUrl: "https://moark.com/dashboard/tokens",
-    auth: generateThirdPartyAuth(""),
-    // 官方文档（CC Switch 快速配置）：Codex 走 /v1 的 Responses 原生协议
-    config: generateThirdPartyConfig(
-      "moark",
-      "https://moark.com/v1",
-      "deepseek-v4.1-flash",
-    ),
-    endpointCandidates: ["https://moark.com/v1"],
-    // 显式写出协议，让预设自身信息完整、不必依赖表单推导：表单在预设缺少
-    // apiFormat 时会用 codexApiFormatFromWireApi(extractCodexWireApi(...)) 从上面
-    // 的 wire_api = "responses" 推出 openai_responses 再写进供应商 meta（推导失败
-    // 也兜底成它），所以经表单新增的配置本来就拿到 NativeResponses 目录档案。
-    // 真正会落成 ProxyChat 的是缺少格式信息的存量记录：moark.com 不在 codex.rs 的
-    // CODEX_NATIVE_RESPONSES_HOSTS 兜底名单里，而 ProxyChat 会克隆 Codex 的
-    // gpt-5.5 模板（GPT-5 harness + 自由格式 apply_patch）——该档案的前提是
-    // "代理接管并改写 custom→function"，这条路径没有代理，聚合平台也未必兑现
-    // 官方目录 GRANT 的能力（codex_config.rs 对聚合平台给出的安全方向是中性模板）。
-    // 实测 MoArk 接受 type=="custom" 工具，所以这不是拒收问题。
-    apiFormat: "openai_responses",
-    // 档位口径按 codexReasoningLevelPresets.test.ts：优先取**平台自己声明的**
-    // 枚举（非法 reasoning_effort 触发 400 时厂商返回的明文），平台不声明则退回
-    // 模型厂商官方档位，两者皆无则不写。2026-10-08 用真实 key 对
-    // https://moark.com/v1/responses 实测（非法值各采样 3 次）：
-    // - DeepSeek-V4-Pro / GLM-5.3 的枚举稳定；Kimi-K2.7-Code 3 次里 2 次对非法
-    //   值返回 200，以厂商明文那次为准；
-    // - deepseek-v4-flash-0731 与 qwen3-coder-plus 对非法值也返回 200（平台不
-    //   自证）→ flash 退回 DeepSeek 官方目录的 low/high/max；qwen3-coder-plus
-    //   实测 effort 完全不生效（none 与 ultra 的 reasoning_tokens 同为 0）→ 单档
-    //   none，理由见该条目注释。
-    // 四个支持思考的模型每档都含 high，后端保留模板默认 high，与上面 config 的
-    // model_reasoning_effort = "high" 一致，故无需 defaultReasoningLevel；
-    // qwen3-coder-plus 只有单档 none，默认随之回落 none。
-    // 首行 = 默认模型，须与 config 的 model 一致。
-    modelCatalog: modelCatalog([
-      // 2026-10-24 公开目录（ai.gitee.com/v1/models）起：flash 换 V4.1、Pro 用带
-      // 日期的 0813、qwen3-coder-plus 已不在目录。kimi-k3.1-pro / qwen3.8-max 的档位
-      // 平台未自证，官方档位又与 model_reasoning_effort = "high" 不兼容，先不进 Codex
-      // 目录，Kimi 保留仍在目录、档位已实测的 K2.7 Code；flash 沿用 DeepSeek 官方 low/high/max
-      {
-        model: "deepseek-v4.1-flash",
-        displayName: "DeepSeek V4.1 Flash",
-        contextWindow: 1000000,
-        inputModalities: ["text"],
-        reasoningLevels: ["low", "high", "max"],
-      },
-      {
-        model: "GLM-5.3",
-        displayName: "GLM-5.3",
-        contextWindow: 1048576,
-        inputModalities: ["text"],
-        // MoArk 400 明文：none or low or medium or high or xhigh or max
-        reasoningLevels: ["none", "low", "medium", "high", "xhigh", "max"],
-      },
-      {
-        model: "GLM-5.3-Flash",
-        displayName: "GLM-5.3 Flash",
-        contextWindow: 1000000,
-        inputModalities: ["text", "image"],
-        // 平台未自证，退回智谱官方 Codex 目录的 low/high/max
-        reasoningLevels: ["low", "high", "max"],
-      },
-      {
-        model: "Kimi-K2.7-Code",
-        displayName: "Kimi K2.7 Code",
-        contextWindow: 262144,
-        inputModalities: ["text", "image"],
-        // MoArk 400 明文：'none', 'minimal', 'low', 'medium', 'high', 'xhigh'
-        reasoningLevels: ["none", "minimal", "low", "medium", "high", "xhigh"],
-      },
-    ]),
-    category: "aggregator",
-    icon: "moark",
-  },
-  {
-    name: "SoruxGPT",
-    family: "soruxgpt",
-    planKey: "payg",
-    websiteUrl: "https://ai.soruxgpt.com",
-    apiKeyUrl: "https://ai.soruxgpt.com/console/token",
-    category: "aggregator",
-    auth: generateThirdPartyAuth(""),
-    config: generateThirdPartyConfig(
-      "soruxgpt",
-      "https://ai.soruxgpt.com/v1",
-      "gpt-6.2-sol",
-    ),
-    endpointCandidates: [
-      "https://ai.soruxgpt.com/v1",
-      "https://api-cf.soruxgpt.com/v1",
-      "https://api-host.soruxgpt.com/v1",
-      "https://api-node6.soruxgpt.com/v1",
-      "https://api-node3.soruxgpt.com/v1",
-    ],
-    icon: "soruxgpt",
-  },
-  {
-    name: "SoruxGPT Coding Plan",
-    family: "soruxgpt",
-    planKey: "codingPlan",
-    websiteUrl: "https://app.soruxgpt.com",
-    category: "aggregator",
-    auth: generateThirdPartyAuth(""),
-    config: generateThirdPartyConfig(
-      "soruxgpt_coding",
-      "https://app.soruxgpt.com/api/codex",
-      "gpt-6.2-sol",
-    ),
-    endpointCandidates: [
-      "https://app.soruxgpt.com/api/codex",
-      "https://center.soruxgpt.com/api/codex",
-      "https://u.soruxgpt.com/api/codex",
-    ],
-    icon: "soruxgpt",
-  },
-  {
-    name: "IKunCode",
-    websiteUrl: "https://api.ikuncode.ai",
-    apiKeyUrl: "https://api.ikuncode.ai/console/token",
-    category: "aggregator",
-    auth: generateThirdPartyAuth(""),
-    config: generateThirdPartyConfig(
-      "ikuncode",
-      "https://api.ikuncode.ai/v1",
-      "gpt-6.2-sol",
-    ),
-    endpointCandidates: [
-      "https://api.ikuncode.ai/v1",
-      "https://api.ikuncode.cc/v1",
-    ],
-    icon: "ikuncode",
-  },
-  {
-    name: "RunToken",
-    websiteUrl: "https://www.runtoken.ai",
-    apiKeyUrl: "https://www.runtoken.ai/console/token",
-    category: "aggregator",
-    auth: generateThirdPartyAuth(""),
-    config: generateThirdPartyConfig(
-      "runtoken",
-      "https://www.runtoken.ai/v1",
-      "gpt-6.2-sol",
-    ),
-    endpointCandidates: [
-      "https://www.runtoken.ai/v1",
-      "https://fast.runtoken.ai/v1",
-    ],
-    icon: "runtoken",
-  },
-  {
-    name: "BotCF",
-    websiteUrl: "https://botcf.com",
-    apiKeyUrl: "https://botcf.com/console/token",
-    category: "aggregator",
-    auth: generateThirdPartyAuth(""),
-    config: generateThirdPartyConfig(
-      "botcf",
-      "https://botcf.com/v1",
-      "gpt-6.2-sol",
-    ),
-    icon: "botcf",
-  },
-  {
-    name: "YYLX",
-    nameKey: "providerForm.presets.yylx",
-    websiteUrl: "https://yylx.io",
-    apiKeyUrl: "https://app.yylx.io/keys",
-    category: "aggregator",
-    auth: generateThirdPartyAuth(""),
-    config: generateThirdPartyConfig(
-      "yylx",
-      "https://app.yylx.io/v1",
-      "gpt-6.2-sol",
-    ),
-    endpointCandidates: [
-      "https://app.yylx.io/v1",
-      "https://global.yylx.io/v1",
-      "https://cn.yylx.io/v1",
-    ],
-    icon: "yylx",
-  },
-  {
-    name: "TokenFlux",
-    websiteUrl: "https://tokenflux.com",
-    apiKeyUrl: "https://tokenflux.com/keys",
-    category: "aggregator",
-    auth: generateThirdPartyAuth(""),
-    config: generateThirdPartyConfig(
-      "tokenflux",
-      "https://tokenflux.com/v1",
-      "gpt-6.2-sol",
-    ),
-    endpointCandidates: [
-      "https://tokenflux.com/v1",
-      "https://tokenflux.dev/v1",
-    ],
-    icon: "tokenflux",
-  },
-  {
-    name: "NekoCode",
-    websiteUrl: "https://nekoapi.ai",
-    apiKeyUrl: "https://nekoapi.ai/token",
-    category: "aggregator",
-    auth: generateThirdPartyAuth(""),
-    config: generateThirdPartyConfig(
-      "nekocode",
-      "https://nekoapi.ai/v1",
-      "gpt-6.2-sol",
-    ),
-    icon: "nekocode",
-  },
-  {
-    name: "AIComing",
-    websiteUrl: "https://aicoming.top",
-    apiKeyUrl: "https://aicoming.top/console#keys",
-    category: "aggregator",
-    auth: generateThirdPartyAuth(""),
-    config: generateThirdPartyConfig(
-      "aicoming",
-      "https://api.aicoming.top/v1",
-      "gpt-6.2-sol",
-    ),
-    icon: "aicoming",
-  },
-  {
-    name: "TokenPlus",
-    websiteUrl: "https://www.tokenplus.cn/",
-    apiKeyUrl: "https://www.tokenplus.cn/workspace",
-    category: "aggregator",
-    partnerPromotionKey: "tokenplus",
-    icon: "tokenplus",
-    auth: generateThirdPartyAuth(""),
-    config: `model_provider = "custom"
-model = "deepseek/deepseek-v4.1-flash-1017"
-
-[model_providers.custom]
-name = "tokenplus"
-base_url = "https://api.tokenplus.cn/v1"
-wire_api = "responses"
-requires_openai_auth = true`,
-    apiFormat: "openai_chat",
-    modelCatalog: [
-      {
-        model: "deepseek/deepseek-v4.1-flash-1017",
-        displayName: "DeepSeek V4.1 Flash 1017",
-      },
-      {
-        model: "z-ai/glm-5.3-flash",
-        displayName: "GLM 5.3 Flash",
-      },
-      {
-        model: "moonshot-ai/kimi-k3.1-pro",
-        displayName: "Kimi K3.1 Pro",
-      },
-      {
-        model: "minimax/m3.1-flash",
-        displayName: "MiniMax M3.1 Flash",
-      },
-    ],
   },
 ];

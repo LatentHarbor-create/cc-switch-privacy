@@ -201,7 +201,7 @@ pub async fn get_dsh_desktop_status() -> Result<crate::desktop_app::DesktopAppSt
         .map_err(|e| format!("检测 DeepSeek Harness 桌面应用失败: {e}"))
 }
 
-/// 开着网关、会压过 CC Switch 设置的 Antigravity 系统级配置的路径；没有则为 `None`。
+/// 开着网关、会压过 CC Switch Privacy 设置的 Antigravity 系统级配置的路径；没有则为 `None`。
 /// 只返回路径，文件里的地址和 Key 不出后端。
 #[tauri::command]
 pub async fn get_agy_admin_gateway_path() -> Result<Option<String>, String> {

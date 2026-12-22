@@ -1,12 +1,14 @@
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import type { TFunction } from "i18next";
-import { useQueries } from "@tanstack/react-query";
+import { useQueries, useQueryClient } from "@tanstack/react-query";
 import { toast } from "@/lib/toast";
 import { ChevronRight, Loader2 } from "lucide-react";
 import type { AppId } from "@/lib/api";
 import { proxyApi } from "@/lib/api/proxy";
 import { useProvidersQuery } from "@/lib/query";
+import { useSettingsQuery } from "@/lib/query/queries";
+import { settingsApi } from "@/lib/api/settings";
 import {
   useGlobalProxyConfig,
   useProxyClientHost,
@@ -97,6 +99,8 @@ export function RoutingSection({ onOpenApp }: RoutingSectionProps) {
   const { startProxyServer, stopProxyServer, stopWithRestore, isPending } =
     useProxyStatus();
   const { data: config } = useGlobalProxyConfig();
+  const queryClient = useQueryClient();
+  const { data: settings } = useSettingsQuery();
   const updateConfig = useUpdateGlobalProxyConfig();
   const { data: savedClientHost } = useProxyClientHost();
   const saveClientHostMutation = useSetProxyClientHost();
@@ -182,6 +186,17 @@ export function RoutingSection({ onOpenApp }: RoutingSectionProps) {
       await saveClientHostMutation.mutateAsync(trimmed);
     } catch {
       // useSetProxyClientHost 的 onSuccess / onError 已经弹过 toast
+    }
+  };
+
+  const toggleRemoteClients = async (allowed: boolean) => {
+    try {
+      const current = await settingsApi.get();
+      await settingsApi.save({ ...current, allowRemoteProxyClients: allowed });
+    } catch (error) {
+      toast.error(t("common.error"), { description: String(error) });
+    } finally {
+      await queryClient.invalidateQueries({ queryKey: ["settings"] });
     }
   };
 
@@ -374,6 +389,16 @@ export function RoutingSection({ onOpenApp }: RoutingSectionProps) {
                 </Button>
               </div>
             }
+          />
+          <SettingsSwitchRow
+            label={t("routingSettings.remoteClients")}
+            help={{
+              title: t("routingSettings.remoteClients"),
+              body: t("routingSettings.remoteClientsHelp"),
+            }}
+            checked={settings?.allowRemoteProxyClients ?? false}
+            disabled={!settings}
+            onCheckedChange={(value) => void toggleRemoteClients(value)}
           />
           <SettingsSwitchRow
             label={t("routingSettings.logging")}

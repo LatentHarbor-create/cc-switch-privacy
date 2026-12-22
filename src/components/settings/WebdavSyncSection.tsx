@@ -553,6 +553,10 @@ export function WebdavSyncSection({
       toast.error(t("settings.webdavSync.missingUrl"));
       return;
     }
+    if (!settings.encryptionKey?.trim()) {
+      toast.error(t("settings.webdavSync.encryptionKeyRequired"));
+      return;
+    }
     setActionState("saving");
     awaitingClearedConfigRef.current = false;
     pendingPasswordPreservationRef.current = form.password
@@ -861,6 +865,10 @@ export function WebdavSyncSection({
     const s3Settings = buildS3Settings();
     if (!s3Settings.bucket) {
       toast.error(t("settings.s3Sync.missingBucket"));
+      return;
+    }
+    if (!s3Settings.encryptionKey?.trim()) {
+      toast.error(t("settings.webdavSync.encryptionKeyRequired"));
       return;
     }
     setS3ActionState("saving");

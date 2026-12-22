@@ -57,45 +57,10 @@ const expectedChatPresets = new Map<
     },
   ],
   [
-    "ModelScope",
-    {
-      baseUrl: "https://api-inference.modelscope.cn/v1",
-      contextWindows: { "ZhipuAI/GLM-5.2": 200000 },
-    },
-  ],
-  [
     "BaiLing",
     {
       baseUrl: "https://api.ant-ling.com/v1",
       contextWindows: { "Ling-2.6-1T": 262144 },
-    },
-  ],
-  [
-    "SiliconFlow",
-    {
-      baseUrl: "https://api.siliconflow.cn/v1",
-      contextWindows: { "deepseek-ai/DeepSeek-V4-Flash": 1048576 },
-    },
-  ],
-  [
-    "SiliconFlow en",
-    {
-      baseUrl: "https://api.siliconflow.com/v1",
-      contextWindows: { "MiniMaxAI/MiniMax-M3": 1048576 },
-    },
-  ],
-  [
-    "AtlasCloud",
-    {
-      baseUrl: "https://api.atlascloud.ai/v1",
-      contextWindows: { "zai-org/glm-5.3": 1048576 },
-    },
-  ],
-  [
-    "Novita AI",
-    {
-      baseUrl: "https://api.novita.ai/openai/v1",
-      contextWindows: { "zai-org/glm-5.3": 1048576 },
     },
   ],
   [
