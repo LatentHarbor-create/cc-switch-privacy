@@ -33,7 +33,8 @@ pub(crate) fn json_column<T: serde::de::DeserializeOwned>(
     index: usize,
     entry: &str,
 ) -> rusqlite::Result<T> {
-    let raw: String = row.get(index)?;
+    let raw =
+        crate::secret_store::open_meta(crate::secret_store::open(row.get::<_, String>(index)?));
     serde_json::from_str(&raw).map_err(|error| {
         let column = row.as_ref().column_name(index).unwrap_or("?").to_string();
         rusqlite::Error::FromSqlConversionFailure(

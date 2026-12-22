@@ -1948,8 +1948,10 @@ impl CodexOAuthManager {
                 "Codex 账号存储缺失但内存中仍有账号，请重启应用后重试".to_string(),
             ));
         }
-        let raw: serde_json::Value = serde_json::from_str(&fs::read_to_string(&self.storage_path)?)
-            .map_err(|error| CodexOAuthError::ParseError(error.to_string()))?;
+        let raw: serde_json::Value = serde_json::from_str(&crate::secret_store::open(
+            fs::read_to_string(&self.storage_path)?,
+        ))
+        .map_err(|error| CodexOAuthError::ParseError(error.to_string()))?;
         if !raw
             .get("accounts")
             .is_some_and(serde_json::Value::is_object)
@@ -1979,6 +1981,7 @@ impl CodexOAuthManager {
     }
 
     fn write_store_atomic(&self, content: &str) -> Result<(), CodexOAuthError> {
+        let content = crate::secret_store::seal_file_content(&self.storage_path, content)?;
         if let Some(parent) = self.storage_path.parent() {
             fs::create_dir_all(parent)?;
         }
@@ -2038,7 +2041,7 @@ impl CodexOAuthManager {
             return Ok(());
         }
 
-        let content = std::fs::read_to_string(&self.storage_path)?;
+        let content = crate::secret_store::open(std::fs::read_to_string(&self.storage_path)?);
         let store: CodexOAuthStore = serde_json::from_str(&content)
             .map_err(|e| CodexOAuthError::ParseError(e.to_string()))?;
 
@@ -2090,6 +2093,7 @@ pub fn labels_on_disk(data_dir: &std::path::Path) -> (HashMap<String, String>, O
     let Ok(content) = fs::read_to_string(data_dir.join("codex_oauth_auth.json")) else {
         return (HashMap::new(), None);
     };
+    let content = crate::secret_store::open(content);
     let Ok(store) = serde_json::from_str::<CodexOAuthStore>(&content) else {
         return (HashMap::new(), None);
     };

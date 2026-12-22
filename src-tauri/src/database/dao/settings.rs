@@ -42,9 +42,8 @@ impl Database {
             .map_err(|e| AppError::Database(e.to_string()))?;
 
         if let Some(row) = rows.next().map_err(|e| AppError::Database(e.to_string()))? {
-            Ok(Some(
-                row.get(0).map_err(|e| AppError::Database(e.to_string()))?,
-            ))
+            let value: String = row.get(0).map_err(|e| AppError::Database(e.to_string()))?;
+            Ok(Some(crate::secret_store::open(value)))
         } else {
             Ok(None)
         }
@@ -67,7 +66,7 @@ impl Database {
         let conn = lock_conn!(self.conn);
         conn.execute(
             "INSERT OR REPLACE INTO settings (key, value) VALUES (?1, ?2)",
-            params![key, value],
+            params![key, crate::secret_store::seal_setting(key, value)],
         )
         .map_err(|e| AppError::Database(e.to_string()))?;
         Ok(())

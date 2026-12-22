@@ -31,7 +31,7 @@ use serde_json::Value;
 use crate::error::AppError;
 
 #[cfg(target_os = "linux")]
-mod linux;
+pub(crate) mod linux;
 
 const GO_KEYRING_PREFIX: &str = "go-keyring-base64:";
 pub const STANDALONE_TOKEN_FILENAME: &str = "jetski-standalone-oauth-token";

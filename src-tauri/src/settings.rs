@@ -1077,6 +1077,19 @@ impl AppSettings {
         }
     }
 
+    /// The sync credentials, which are encrypted in settings.json (see `secret_store`).
+    fn map_secrets(&mut self, change: impl Fn(String) -> String) {
+        let mut apply = |value: &mut String| *value = change(std::mem::take(value));
+        if let Some(sync) = &mut self.webdav_sync {
+            apply(&mut sync.password);
+            apply(&mut sync.encryption_key);
+        }
+        if let Some(s3) = &mut self.s3_sync {
+            apply(&mut s3.secret_access_key);
+            apply(&mut s3.encryption_key);
+        }
+    }
+
     fn load_from_file() -> Self {
         let Some(path) = Self::settings_path() else {
             return Self::default();
@@ -1097,6 +1110,7 @@ impl AppSettings {
             }
         }
         let mut settings = loaded.settings;
+        settings.map_secrets(crate::secret_store::open);
         settings.normalize_paths();
         settings.apply_load_migrations();
         settings
@@ -1260,6 +1274,7 @@ fn write_settings_to_path(
 
     let mut normalized = settings.clone();
     normalized.normalize_paths();
+    normalized.map_secrets(crate::secret_store::seal);
     let json = serde_json::to_string_pretty(&normalized)
         .map_err(|e| AppError::JsonSerialize { source: e })?;
     // 临时文件 + rename：写到一半进程被杀（比如 Windows 更新安装器退出旧进程），

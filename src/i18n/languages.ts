@@ -21,7 +21,7 @@ export const LANGUAGES = [
 
 export type Language = (typeof LANGUAGES)[number]["id"];
 
-export const DEFAULT_LANGUAGE: Language = "zh";
+export const DEFAULT_LANGUAGE: Language = "en";
 
 export const isLanguage = (value: unknown): value is Language =>
   LANGUAGES.some((language) => language.id === value);
@@ -40,7 +40,7 @@ export function isTraditionalChineseTag(tag: string): boolean {
 /**
  * 系统区域对应的界面语言：繁中区域用 zh-TW，其余中文用 zh，界面有的语言
  * 按主标签认，认得出但界面没有的语言（法、西等）用英文：英文大多数人能读，
- * 简中几乎不能。区域为空时用默认的 zh。
+ * 简中几乎不能。区域为空时用默认的 en。
  */
 export function languageFromLocale(locale: string): Language {
   const tag = locale.toLowerCase();

@@ -536,6 +536,10 @@ impl Database {
         }
 
         let result = (|| {
+            if version < SCHEMA_VERSION {
+                // Migrations read credential columns; `seal_database` encrypts them again.
+                crate::secret_store::open_database(conn)?;
+            }
             while version < SCHEMA_VERSION {
                 match version {
                     0 => {

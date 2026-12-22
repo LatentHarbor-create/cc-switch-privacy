@@ -205,6 +205,7 @@ pub fn labels_on_disk(data_dir: &std::path::Path) -> (HashMap<String, String>, O
     let Ok(content) = fs::read_to_string(data_dir.join("xai_oauth_auth.json")) else {
         return (HashMap::new(), None);
     };
+    let content = crate::secret_store::open(content);
     let Ok(store) = serde_json::from_str::<XaiOAuthStore>(&content) else {
         return (HashMap::new(), None);
     };
@@ -1046,7 +1047,7 @@ impl XaiOAuthManager {
         if !self.storage_path.exists() {
             return Ok(());
         }
-        let content = fs::read_to_string(&self.storage_path)?;
+        let content = crate::secret_store::open(fs::read_to_string(&self.storage_path)?);
         let store: XaiOAuthStore = serde_json::from_str(&content)
             .map_err(|error| XaiOAuthError::ParseError(error.to_string()))?;
         if let Ok(mut accounts) = self.accounts.try_write() {
@@ -1059,6 +1060,7 @@ impl XaiOAuthManager {
     }
 
     fn write_store_atomic(&self, content: &str) -> Result<(), XaiOAuthError> {
+        let content = crate::secret_store::seal_file_content(&self.storage_path, content)?;
         let parent = self
             .storage_path
             .parent()

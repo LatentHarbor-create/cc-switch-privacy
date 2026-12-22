@@ -19,7 +19,8 @@ const normalizeLanguage = (lang?: string | null): Language => {
   if (!lang) return DEFAULT_LANGUAGE;
   const normalized = normalizeLanguageTag(lang);
   if (isTraditionalChineseTag(normalized)) return "zh-TW";
-  return isLanguage(normalized) ? normalized : DEFAULT_LANGUAGE;
+  if (isLanguage(normalized)) return normalized;
+  return normalized.startsWith("zh-") ? "zh" : DEFAULT_LANGUAGE;
 };
 
 const isSupportedLanguage = (lang?: string | null): boolean => {

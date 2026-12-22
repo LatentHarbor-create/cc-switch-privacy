@@ -1352,7 +1352,15 @@
         "unavailable": "Hizmet veri sağlayamadı"
       }
     },
-    "basedOnUpstream": "{{upstream}} tabanlı (açık kaynak)"
+    "basedOnUpstream": "{{upstream}} tabanlı (açık kaynak)",
+    "secretStorage": {
+      "section": "Gizlilik",
+      "title": "Kayıtlı kimlik bilgileri",
+      "encrypted": "Şifreli",
+      "encryptedHint": "API anahtarları ve hesap belirteçleri, sistem anahtar zincirindeki bir anahtarla şifrelenir. Dışa aktarılan yedekler bunları düz metin olarak içerir.",
+      "plaintext": "Şifreli değil",
+      "plaintextHint": "Sistem anahtar zinciri kullanılamıyor; API anahtarları ve hesap belirteçleri bu bilgisayarda düz metin olarak saklanıyor."
+    }
   },
   "apps": {
     "claude": "Claude",

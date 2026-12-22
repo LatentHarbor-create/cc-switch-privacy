@@ -1,4 +1,5 @@
 import { toast as sonnerToast, type ExternalToast } from "sonner";
+import { translateBackendMessage } from "@/lib/backendMessage";
 
 /**
  * sonner 的 toast，加一层去重：同一句话还在屏幕上时再弹一次，就原地刷新那条（计时重来），
@@ -13,12 +14,22 @@ type Message = Parameters<typeof sonnerToast.success>[0];
 const DEFAULT_DURATION = 2000;
 const active = new Map<string, { id: string | number; until: number }>();
 
+const localize = <T>(value: T): T =>
+  typeof value === "string"
+    ? (translateBackendMessage(value) as typeof value)
+    : value;
+
 function show(
   kind: Kind,
-  message: Message,
-  options?: ExternalToast,
+  rawMessage: Message,
+  rawOptions?: ExternalToast,
   scope?: string,
 ) {
+  const message = localize(rawMessage);
+  const options =
+    typeof rawOptions?.description === "string"
+      ? { ...rawOptions, description: localize(rawOptions.description) }
+      : rawOptions;
   const key =
     typeof message === "string"
       ? scope

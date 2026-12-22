@@ -328,6 +328,7 @@ fn session_schedule(
         )
         .optional()?;
     if let Some((settings, meta)) = recorded {
+        let settings = crate::secret_store::open(settings);
         return Ok(card(provider_id.to_string(), &settings, &meta).schedule);
     }
 
@@ -372,9 +373,6 @@ fn deepseek_cards(
     let mut stmt = conn.prepare_cached(
         "SELECT id, settings_config, COALESCE(meta, '{}') FROM providers
          WHERE app_type = ?1
-           AND (settings_config LIKE '%deepseek%'
-                OR COALESCE(meta, '') LIKE '%deepseek%'
-                OR COALESCE(meta, '') LIKE '%\"peakPricing\":true%')
          ORDER BY id",
     )?;
     let rows = stmt.query_map([app.as_str()], |row| {
@@ -388,6 +386,15 @@ fn deepseek_cards(
     let mut cards = Vec::new();
     for row in rows {
         let (id, settings, meta) = row?;
+        // settings_config may be encrypted, so SQL cannot filter on its content.
+        let settings = crate::secret_store::open(settings);
+        let mentions_deepseek = |text: &str| text.to_ascii_lowercase().contains("deepseek");
+        if !mentions_deepseek(&settings)
+            && !mentions_deepseek(&meta)
+            && !meta.to_ascii_lowercase().contains("\"peakpricing\":true")
+        {
+            continue;
+        }
         if exact_model
             .as_ref()
             .is_some_and(|model| !settings.to_ascii_lowercase().contains(model))

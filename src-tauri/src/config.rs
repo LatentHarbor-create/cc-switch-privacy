@@ -464,6 +464,7 @@ pub fn read_json_file<T: for<'a> Deserialize<'a>>(path: &Path) -> Result<T, AppE
     }
 
     let content = fs::read_to_string(path).map_err(|e| AppError::io(path, e))?;
+    let content = crate::secret_store::open(content);
 
     serde_json::from_str(&content).map_err(|e| AppError::json(path, e))
 }
@@ -542,8 +543,19 @@ pub(crate) fn load_json_or_set_aside<T: serde::de::DeserializeOwned + Default>(
     tag: &str,
 ) -> T {
     let error = match fs::read(path) {
-        Ok(bytes) => match serde_json::from_slice(&bytes) {
-            Ok(value) => return value,
+        Ok(bytes) => match String::from_utf8(bytes) {
+            Ok(text) => {
+                let text = crate::secret_store::open(text);
+                if crate::secret_store::is_sealed(&text) {
+                    // Probably a locked keychain: leave the file for the next start.
+                    log::error!("[{tag}] {} cannot be decrypted", path.display());
+                    return T::default();
+                }
+                match serde_json::from_str(&text) {
+                    Ok(value) => return value,
+                    Err(error) => error.to_string(),
+                }
+            }
             Err(error) => error.to_string(),
         },
         Err(error) if error.kind() == std::io::ErrorKind::NotFound => return T::default(),

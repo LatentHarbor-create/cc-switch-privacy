@@ -21,8 +21,18 @@ Saved accounts and enabled aggregation features may refresh tokens or model list
 
 Data is kept in `~/.cc-switch-privacy`, separate from the official app.
 
-- **API keys and several sign-in tokens are stored in plain text**, as in the official app. Anyone who can read your user folder can read them. Operating system keychain storage is planned.
-- Many command-line tools also need the key in plain text in their own configuration files.
+- API keys, MCP server settings, sync passwords and saved account tokens are encrypted with AES-256-GCM. The key is kept in the system keychain (macOS Keychain, Windows Credential Manager, or Secret Service on Linux). Settings > General shows whether this is active.
+- **Without a usable keychain, they are stored in plain text.** This is common on Linux systems without a desktop session.
+
+Encryption does not cover:
+
+- Programs that run under your own user account; they can ask the keychain for the key.
+- The configuration files of the command-line tools. In direct mode, many tools need the key there in plain text.
+- Backups you export yourself. They are plain text so they can be imported on another computer.
+- Account folders in a tool's own format (Claude Code, Kimi Code), copies kept to restore an interrupted sign-in, and prompts or common settings you write yourself.
+
+Automatic database backups stay encrypted and can only be restored on the computer that made them.
+
 - Usage statistics are read from the tools' local session logs. They are not uploaded.
 
 ## Differences from the official app

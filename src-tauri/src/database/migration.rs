@@ -19,6 +19,7 @@ impl Database {
 
         tx.commit()
             .map_err(|e| AppError::Database(format!("Commit migration failed: {e}")))?;
+        crate::secret_store::seal_database(&conn)?;
         Ok(())
     }
 

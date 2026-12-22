@@ -621,6 +621,7 @@ pub fn labels_on_disk(data_dir: &std::path::Path) -> (HashMap<String, String>, O
     let Ok(content) = fs::read_to_string(data_dir.join("copilot_auth.json")) else {
         return (HashMap::new(), None);
     };
+    let content = crate::secret_store::open(content);
     let Ok(store) = serde_json::from_str::<CopilotAuthStore>(&content) else {
         return (HashMap::new(), None);
     };
@@ -1784,6 +1785,7 @@ impl CopilotAuthManager {
     }
 
     fn write_store_atomic(&self, content: &str) -> Result<(), CopilotAuthError> {
+        let content = crate::secret_store::seal_file_content(&self.storage_path, content)?;
         if let Some(parent) = self.storage_path.parent() {
             fs::create_dir_all(parent)?;
         }
@@ -1961,7 +1963,7 @@ impl CopilotAuthManager {
             return Ok(());
         }
 
-        let content = std::fs::read_to_string(&self.storage_path)?;
+        let content = crate::secret_store::open(std::fs::read_to_string(&self.storage_path)?);
         let store: CopilotAuthStore = serde_json::from_str(&content)
             .map_err(|e| CopilotAuthError::ParseError(e.to_string()))?;
 

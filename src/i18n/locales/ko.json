@@ -1352,7 +1352,15 @@
         "unavailable": "서비스에서 데이터를 제공할 수 없습니다"
       }
     },
-    "basedOnUpstream": "{{upstream}}(오픈 소스) 기반"
+    "basedOnUpstream": "{{upstream}}(오픈 소스) 기반",
+    "secretStorage": {
+      "section": "개인정보 보호",
+      "title": "저장된 자격 증명",
+      "encrypted": "암호화됨",
+      "encryptedHint": "API 키와 계정 토큰은 시스템 키체인의 키로 암호화됩니다. 내보낸 백업에는 평문으로 포함됩니다.",
+      "plaintext": "암호화되지 않음",
+      "plaintextHint": "시스템 키체인을 사용할 수 없어 API 키와 계정 토큰이 이 컴퓨터에 평문으로 저장됩니다."
+    }
   },
   "apps": {
     "claude": "Claude",

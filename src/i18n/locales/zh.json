@@ -1352,7 +1352,15 @@
         "unavailable": "服务无法提供数据"
       }
     },
-    "basedOnUpstream": "基于 {{upstream}}（开源）"
+    "basedOnUpstream": "基于 {{upstream}}（开源）",
+    "secretStorage": {
+      "section": "隐私",
+      "title": "已保存的凭据",
+      "encrypted": "已加密",
+      "encryptedHint": "API 密钥和账号令牌使用系统钥匙串中的密钥加密。导出的备份文件仍是明文。",
+      "plaintext": "未加密",
+      "plaintextHint": "系统钥匙串不可用，因此 API 密钥和账号令牌以明文保存在这台电脑上。"
+    }
   },
   "apps": {
     "claude": "Claude",

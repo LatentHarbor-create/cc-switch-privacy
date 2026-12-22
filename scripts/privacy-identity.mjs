@@ -13,7 +13,8 @@ const check = process.argv.includes("--check");
 const ROOTS = ["src", "tests", "src-tauri/src", "src-tauri/Info.plist"];
 const EXTENSIONS = /\.(ts|tsx|json|html|rs|plist)$/;
 // Upstream's own release history, and tests that inspect this fork's rules.
-const SKIP = [/^src\/config\/privacy\.ts$/, 
+const SKIP = [
+  /^src\/config\/privacy\.ts$/,
   /^src\/whats-new\//,
   /^tests\/privacy\//,
   /^tests\/config\/readme/,

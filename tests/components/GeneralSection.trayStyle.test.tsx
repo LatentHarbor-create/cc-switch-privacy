@@ -16,6 +16,10 @@ vi.mock("@/components/settings/TerminalSettings", () => ({
   TerminalSelect: () => null,
 }));
 
+vi.mock("@/components/settings/SecretStorageRow", () => ({
+  SecretStorageRow: () => null,
+}));
+
 const platform = vi.hoisted(() => ({ linux: false }));
 vi.mock("@/lib/platform", async (importOriginal) => ({
   ...(await importOriginal<typeof import("@/lib/platform")>()),

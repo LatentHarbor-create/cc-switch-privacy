@@ -141,7 +141,7 @@ fn strip_invalid_universal_icons(conn: &Connection) -> Result<usize, AppError> {
         )
         .optional()
         .map_err(db_err)?;
-    let Some(raw) = raw else {
+    let Some(raw) = raw.map(crate::secret_store::open) else {
         return Ok(0);
     };
     let Ok(mut value) = serde_json::from_str::<serde_json::Value>(&raw) else {
@@ -168,7 +168,7 @@ fn strip_invalid_universal_icons(conn: &Connection) -> Result<usize, AppError> {
     if stripped > 0 {
         conn.execute(
             "UPDATE settings SET value = ?1 WHERE key = 'universal_providers'",
-            params![value.to_string()],
+            params![crate::secret_store::seal(value.to_string())],
         )
         .map_err(db_err)?;
     }

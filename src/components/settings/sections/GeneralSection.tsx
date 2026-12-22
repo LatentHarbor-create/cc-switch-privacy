@@ -21,6 +21,7 @@ import {
   type Density,
   type ZoomLevel,
 } from "@/lib/interfacePrefs";
+import { SecretStorageRow } from "@/components/settings/SecretStorageRow";
 import { TerminalSelect } from "@/components/settings/TerminalSettings";
 import {
   setSkipDesktopRestartConfirm,
@@ -255,6 +256,12 @@ export function GeneralSection({
               void onAutoSave({ showProviderSearch: value })
             }
           />
+        </SettingsCard>
+      </SettingsBlock>
+
+      <SettingsBlock title={t("settings.secretStorage.section")}>
+        <SettingsCard>
+          <SecretStorageRow />
         </SettingsCard>
       </SettingsBlock>
 

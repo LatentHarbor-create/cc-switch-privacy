@@ -287,7 +287,7 @@ impl SecretBackend for SystemKeychain {
 /// 经 `/usr/bin/security` 读写：条目由它创建，访问控制里信任的也是它，以后读不会弹授权框
 /// （同 `agy_account::keychain`）。主机名和令牌都已校验过字符集，可以放进引号里。
 #[cfg(target_os = "macos")]
-mod macos {
+pub(crate) mod macos {
     use std::io::Write;
     use std::process::{Command, Stdio};
 
@@ -356,7 +356,7 @@ mod macos {
 
 /// Windows 凭据管理器：普通凭据，目标名 `cc-switch-skill-repo:<主机>`，用户名是主机。
 #[cfg(windows)]
-mod wincred {
+pub(crate) mod wincred {
     use std::ptr;
 
     use anyhow::{anyhow, Result};

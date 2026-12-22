@@ -1352,7 +1352,15 @@
         "unavailable": "服務無法提供資料"
       }
     },
-    "basedOnUpstream": "基於 {{upstream}}（開源）"
+    "basedOnUpstream": "基於 {{upstream}}（開源）",
+    "secretStorage": {
+      "section": "隱私",
+      "title": "已儲存的憑證",
+      "encrypted": "已加密",
+      "encryptedHint": "API 金鑰和帳號權杖使用系統鑰匙圈中的金鑰加密。匯出的備份檔仍是明文。",
+      "plaintext": "未加密",
+      "plaintextHint": "系統鑰匙圈無法使用，因此 API 金鑰和帳號權杖以明文存在這台電腦上。"
+    }
   },
   "apps": {
     "claude": "Claude",

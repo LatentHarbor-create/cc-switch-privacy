@@ -26,7 +26,7 @@ impl Database {
             .ok();
 
         match result {
-            Some(json) => serde_json::from_str(&json)
+            Some(json) => serde_json::from_str(&crate::secret_store::open(json))
                 .map_err(|e| AppError::Database(format!("解析统一供应商数据失败: {e}"))),
             None => Ok(HashMap::new()),
         }
@@ -61,7 +61,7 @@ impl Database {
         providers: &HashMap<String, UniversalProvider>,
     ) -> Result<(), AppError> {
         let conn = lock_conn!(self.conn);
-        let json = to_json_string(providers)?;
+        let json = crate::secret_store::seal(to_json_string(providers)?);
 
         conn.execute(
             "INSERT OR REPLACE INTO settings (key, value) VALUES (?, ?)",

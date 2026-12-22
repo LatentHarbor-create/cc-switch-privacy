@@ -320,6 +320,15 @@ pub async fn remove_skill_repo(
 // 令牌按主机存在本机（钥匙串或 0600 文件），不进数据库、不随同步。读写钥匙串在 macOS
 // 上会起 `security` 子进程，都放到阻塞线程里做。
 
+/// Whether stored credentials are encrypted with a key from the system keychain.
+#[tauri::command]
+pub async fn get_secret_storage_status() -> Result<crate::secret_store::SecretStorageStatus, String>
+{
+    tokio::task::spawn_blocking(crate::secret_store::status)
+        .await
+        .map_err(|e| e.to_string())
+}
+
 /// 设置了访问令牌的主机（不含令牌本身）
 #[tauri::command]
 pub async fn get_skill_repo_tokens(

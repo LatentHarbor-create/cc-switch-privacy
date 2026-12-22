@@ -642,7 +642,7 @@ impl Database {
         conn.execute(
             "INSERT OR REPLACE INTO proxy_live_backup (app_type, original_config, backed_up_at)
              VALUES (?1, ?2, ?3)",
-            rusqlite::params![app_type, config_json, now],
+            rusqlite::params![app_type, crate::secret_store::seal(config_json), now],
         )
         .map_err(|e| AppError::Database(e.to_string()))?;
 
@@ -669,7 +669,7 @@ impl Database {
             |row| {
                 Ok(LiveBackup {
                     app_type: row.get(0)?,
-                    original_config: row.get(1)?,
+                    original_config: crate::secret_store::open(row.get::<_, String>(1)?),
                     backed_up_at: row.get(2)?,
                 })
             },

@@ -1352,7 +1352,15 @@
         "unavailable": "サービスからデータを取得できません"
       }
     },
-    "basedOnUpstream": "{{upstream}}（オープンソース）ベース"
+    "basedOnUpstream": "{{upstream}}（オープンソース）ベース",
+    "secretStorage": {
+      "section": "プライバシー",
+      "title": "保存済みの認証情報",
+      "encrypted": "暗号化済み",
+      "encryptedHint": "API キーとアカウントトークンは、システムのキーチェーンにある鍵で暗号化されています。エクスポートしたバックアップには平文で含まれます。",
+      "plaintext": "未暗号化",
+      "plaintextHint": "システムのキーチェーンを利用できないため、API キーとアカウントトークンはこのコンピューターに平文で保存されています。"
+    }
   },
   "apps": {
     "claude": "Claude",

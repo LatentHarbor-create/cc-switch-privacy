@@ -63,6 +63,7 @@ mod proxy;
 mod qoder_accounts;
 pub mod qoder_config;
 pub mod qoder_models;
+mod secret_store;
 mod services;
 mod session_manager;
 mod settings;
@@ -1853,6 +1854,7 @@ pub fn run() {
             commands::get_skill_repos,
             commands::add_skill_repo,
             commands::remove_skill_repo,
+            commands::get_secret_storage_status,
             commands::get_skill_repo_tokens,
             commands::set_skill_repo_token,
             commands::delete_skill_repo_token,

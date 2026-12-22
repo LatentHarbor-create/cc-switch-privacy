@@ -1352,7 +1352,15 @@
         "unavailable": "Der Dienst konnte keine Daten liefern"
       }
     },
-    "basedOnUpstream": "Basiert auf {{upstream}} (Open Source)"
+    "basedOnUpstream": "Basiert auf {{upstream}} (Open Source)",
+    "secretStorage": {
+      "section": "Datenschutz",
+      "title": "Gespeicherte Zugangsdaten",
+      "encrypted": "Verschlüsselt",
+      "encryptedHint": "API-Schlüssel und Konto-Tokens sind mit einem Schlüssel aus dem Schlüsselbund des Systems verschlüsselt. Exportierte Backups enthalten sie im Klartext.",
+      "plaintext": "Nicht verschlüsselt",
+      "plaintextHint": "Der Schlüsselbund des Systems ist nicht verfügbar. API-Schlüssel und Konto-Tokens werden auf diesem Computer im Klartext gespeichert."
+    }
   },
   "apps": {
     "claude": "Claude",

@@ -1352,7 +1352,15 @@
         "unavailable": "Service could not provide data"
       }
     },
-    "basedOnUpstream": "Based on {{upstream}} (open source)"
+    "basedOnUpstream": "Based on {{upstream}} (open source)",
+    "secretStorage": {
+      "section": "Privacy",
+      "title": "Saved credentials",
+      "encrypted": "Encrypted",
+      "encryptedHint": "API keys and account tokens are encrypted with a key from the system keychain. Exported backups contain them in plain text.",
+      "plaintext": "Not encrypted",
+      "plaintextHint": "The system keychain is unavailable, so API keys and account tokens are stored in plain text on this computer."
+    }
   },
   "apps": {
     "claude": "Claude",

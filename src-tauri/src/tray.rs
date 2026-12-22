@@ -166,7 +166,7 @@ pub struct TrayTexts {
 /// （`settings.language` 尚未写入）时托盘语言与界面语言一致：
 /// 繁中系统（zh-TW/HK/MO/Hant）→ `zh-TW`，其余 zh → `zh`，
 /// 日文 → `ja`，韩文 → `ko`，土耳其文 → `tr`，俄文 → `ru`，德文 → `de`，英文 → `en`，其他语言回退到 `en`，
-/// 区域为空时回退到 `zh`（与前端默认一致）。
+/// 区域为空时也回退到 `en`（与前端默认一致）。
 fn map_locale_to_tray_language(locale: &str) -> &'static str {
     let locale = locale.to_lowercase();
     if locale == "zh" {
@@ -193,8 +193,6 @@ fn map_locale_to_tray_language(locale: &str) -> &'static str {
         "ru"
     } else if locale == "de" || locale.starts_with("de-") {
         "de"
-    } else if locale.is_empty() {
-        "zh"
     } else {
         "en"
     }

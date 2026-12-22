@@ -326,6 +326,21 @@ impl Database {
         if let Err(e) = db.ensure_incremental_auto_vacuum() {
             log::warn!("Failed to ensure incremental auto-vacuum: {e}");
         }
+        {
+            let conn = lock_conn!(db.conn);
+            // Overwrite freed pages, so replaced plaintext does not linger in the file.
+            if let Err(e) = conn.execute_batch("PRAGMA secure_delete = ON;") {
+                log::warn!("PRAGMA secure_delete failed: {e}");
+            }
+            match crate::secret_store::seal_database(&conn) {
+                Ok(0) => {}
+                Ok(count) => {
+                    log::info!("Encrypted {count} stored credentials");
+                    let _ = conn.execute_batch("PRAGMA wal_checkpoint(TRUNCATE);");
+                }
+                Err(e) => log::warn!("Failed to encrypt stored credentials: {e}"),
+            }
+        }
         db.ensure_model_pricing_seeded()?;
         if let Err(e) = crate::services::model_pricing::sync_local_model_pricing(&db) {
             log::warn!("Failed to sync local model pricing file: {e}");

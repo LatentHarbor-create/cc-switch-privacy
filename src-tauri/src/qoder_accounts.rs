@@ -245,7 +245,7 @@ impl AccountStore {
         let Some(source) = optional_text(path)? else {
             return Ok(Self::default());
         };
-        serde_json::from_str(&source)
+        serde_json::from_str(&crate::secret_store::open(source))
             .map_err(|_| "Qoder account catalog is invalid; the existing file was preserved".into())
     }
     pub(crate) fn save(&self) -> Result<(), String> {
@@ -253,7 +253,7 @@ impl AccountStore {
     }
     fn save_to(&self, path: &Path) -> Result<(), String> {
         let bytes = serde_json::to_vec_pretty(self).map_err(|e| e.to_string())?;
-        atomic_write_private(path, &bytes).map_err(|e| e.to_string())
+        crate::secret_store::write_private(path, &bytes).map_err(|e| e.to_string())
     }
     pub(crate) fn save_reauthentication(
         &self,

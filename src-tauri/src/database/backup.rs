@@ -179,6 +179,7 @@ impl Database {
         destination: &mut Connection,
         context: &str,
     ) -> Result<(), AppError> {
+        crate::secret_store::seal_database(source)?;
         let page_size: i64 = destination.query_row("PRAGMA page_size", [], |row| row.get(0))?;
         let source_page_size: i64 = source.query_row("PRAGMA page_size", [], |row| row.get(0))?;
         if source_page_size != page_size {
@@ -200,12 +201,23 @@ impl Database {
     /// 导出为 SQLite 兼容的 SQL 文本（内存字符串，完整导出）
     pub fn export_sql_string(&self) -> Result<String, AppError> {
         let snapshot = self.snapshot_to_memory()?;
+        // The key stays in this computer's keychain, so an export that can be imported
+        // elsewhere has to contain the credentials in plain text.
+        crate::secret_store::open_database(&snapshot)?;
         Self::dump_sql(&snapshot, &[])
     }
 
     /// Export SQL for sync (WebDAV), skipping local-only tables' data
     pub fn export_sql_string_for_sync(&self) -> Result<String, AppError> {
         let snapshot = self.snapshot_to_memory()?;
+        crate::secret_store::open_database(&snapshot)?;
+        if crate::secret_store::has_unreadable(&snapshot)? {
+            return Err(AppError::localized(
+                "secret_store.unreadable",
+                "有凭据无法用本机钥匙串解密，已取消同步，以免覆盖云端的可用数据。请重新填写相关密钥后再试。",
+                "Some credentials cannot be decrypted with this computer's keychain. Sync was cancelled so it does not replace usable cloud data. Enter the affected keys again and retry.",
+            ));
+        }
         Self::dump_sql(&snapshot, SYNC_SKIP_TABLES)
     }
 

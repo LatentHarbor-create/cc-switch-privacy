@@ -10,7 +10,8 @@ This is an unofficial fork. It is not affiliated with or endorsed by the CC Swit
 
 - No telemetry, and no automatic update, price or quota requests by default. See [PRIVACY.md](PRIVACY.md).
 - No sponsored relays, affiliate links or tracking parameters. Presets cover model vendors, cloud platforms, local runtimes and a short list of large international platforms such as OpenRouter.
-- Cloud sync is always encrypted.
+- Saved API keys are encrypted with a key from the system keychain, and cloud sync is always encrypted.
+- Backend error messages are shown in English in every non-Chinese interface.
 - The local proxy is closed to other devices unless you open it.
 - Its own app ID, data folder (`~/.cc-switch-privacy`) and link scheme (`ccswitchprivacy://`).
 
@@ -39,10 +40,11 @@ git merge <tag>
 # For conflicts in src/config/*Presets.ts and src/i18n/locales, take upstream's side.
 node scripts/privacy-presets.mjs
 node scripts/privacy-identity.mjs
+node scripts/backend-messages.mjs   # add missing translations to src/i18n/backendMessages.json
 pnpm typecheck && pnpm test:unit
 ```
 
-Taking upstream's side of a locale file also drops this fork's own strings (`basedOnUpstream`, `encryptionKey*`, `remoteClients*`); restore them. The list of allowed platforms is in `src/config/presetPolicy.json`.
+Taking upstream's side of a locale file also drops this fork's own strings (`basedOnUpstream`, `encryptionKey*`, `remoteClients*`, `secretStorage`); restore them. The list of allowed platforms is in `src/config/presetPolicy.json`.
 
 ## License
 

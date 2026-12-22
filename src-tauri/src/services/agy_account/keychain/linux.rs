@@ -60,7 +60,7 @@ fn ensure_unlocked(item: &Item<'_>, allow_unlock: bool) -> Result<(), Error> {
     Ok(())
 }
 
-pub(super) fn read(
+pub(crate) fn read(
     service: &str,
     account: &str,
     allow_unlock: bool,
@@ -99,7 +99,7 @@ pub(super) fn read(
         .transpose()
 }
 
-pub(super) fn write(service: &str, account: &str, value: &str) -> Result<(), AppError> {
+pub(crate) fn write(service: &str, account: &str, value: &str) -> Result<(), AppError> {
     let write_secret = || {
         let secrets = SecretService::connect(EncryptionType::Dh)?;
         let collections = candidate_collections(&secrets)?;

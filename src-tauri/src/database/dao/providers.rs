@@ -98,7 +98,8 @@ impl Database {
             let mut meta: serde_json::Value =
                 serde_json::from_str(&meta_text).map_err(parse_error)?;
             let mut settings: serde_json::Value =
-                serde_json::from_str(&settings_text).map_err(parse_error)?;
+                serde_json::from_str(&crate::secret_store::open(settings_text))
+                    .map_err(parse_error)?;
             let mut provider = Provider::with_id(id.clone(), String::new(), settings.clone(), None);
             provider.category = category;
             provider.meta = Some(serde_json::from_value(meta.clone()).map_err(parse_error)?);
@@ -121,7 +122,7 @@ impl Database {
                  WHERE app_type = 'codex' AND id = ?4",
                 params![
                     meta.to_string(),
-                    settings.to_string(),
+                    crate::secret_store::seal(settings.to_string()),
                     provider.category,
                     id
                 ],
@@ -423,8 +424,10 @@ impl Database {
 
         let mut meta_clone = provider.meta.clone().unwrap_or_default();
         let endpoints = std::mem::take(&mut meta_clone.custom_endpoints);
-        let mut meta_json = serde_json::to_string(&meta_clone)
-            .map_err(|e| AppError::Database(format!("Failed to serialize meta: {e}")))?;
+        let mut meta_json = crate::secret_store::seal_meta(
+            serde_json::to_string(&meta_clone)
+                .map_err(|e| AppError::Database(format!("Failed to serialize meta: {e}")))?,
+        );
 
         let existing: Option<(bool, bool, String)> = tx
             .query_row(
@@ -483,9 +486,11 @@ impl Database {
                        OR in_failover_queue IS NOT ?12)",
                 params![
                     provider.name,
-                    serde_json::to_string(&provider.settings_config).map_err(|e| {
-                        AppError::Database(format!("Failed to serialize settings_config: {e}"))
-                    })?,
+                    crate::secret_store::seal(
+                        serde_json::to_string(&provider.settings_config).map_err(|e| {
+                            AppError::Database(format!("Failed to serialize settings_config: {e}"))
+                        })?
+                    ),
                     provider.website_url,
                     provider.category,
                     provider.created_at,
@@ -511,8 +516,8 @@ impl Database {
                     provider.id,
                     app_type,
                     provider.name,
-                    serde_json::to_string(&provider.settings_config)
-                        .map_err(|e| AppError::Database(format!("Failed to serialize settings_config: {e}")))?,
+                    crate::secret_store::seal(serde_json::to_string(&provider.settings_config)
+                        .map_err(|e| AppError::Database(format!("Failed to serialize settings_config: {e}")))?),
                     provider.website_url,
                     provider.category,
                     provider.created_at,
@@ -589,9 +594,11 @@ impl Database {
                 provider.id,
                 app_type,
                 provider.name,
-                serde_json::to_string(&provider.settings_config).map_err(
-                    |e| AppError::Database(format!("Failed to serialize settings_config: {e}"))
-                )?,
+                crate::secret_store::seal(
+                    serde_json::to_string(&provider.settings_config).map_err(|e| {
+                        AppError::Database(format!("Failed to serialize settings_config: {e}"))
+                    })?
+                ),
                 provider.website_url,
                 provider.category,
                 provider.created_at,
@@ -599,8 +606,11 @@ impl Database {
                 provider.notes,
                 provider.icon,
                 provider.icon_color,
-                serde_json::to_string(&meta)
-                    .map_err(|e| AppError::Database(format!("Failed to serialize meta: {e}")))?,
+                crate::secret_store::seal_meta(
+                    serde_json::to_string(&meta).map_err(|e| AppError::Database(format!(
+                        "Failed to serialize meta: {e}"
+                    )))?,
+                ),
                 is_current,
                 in_failover_queue,
             ],
@@ -666,9 +676,9 @@ impl Database {
         conn.execute(
             "UPDATE providers SET settings_config = ?1 WHERE id = ?2 AND app_type = ?3",
             params![
-                serde_json::to_string(settings_config).map_err(|e| AppError::Database(format!(
-                    "Failed to serialize settings_config: {e}"
-                )))?,
+                crate::secret_store::seal(serde_json::to_string(settings_config).map_err(|e| {
+                    AppError::Database(format!("Failed to serialize settings_config: {e}"))
+                })?),
                 provider_id,
                 app_type
             ],
@@ -853,15 +863,16 @@ impl Database {
                 Err(e) => return Err(AppError::Database(e.to_string())),
             };
 
-        let settings_config = serde_json::from_str(&settings_config_str).map_err(|e| {
-            AppError::Database(format!(
-                "Failed to parse {category} provider settings_config (provider_id={id}): {e}"
-            ))
-        })?;
+        let settings_config = serde_json::from_str(&crate::secret_store::open(settings_config_str))
+            .map_err(|e| {
+                AppError::Database(format!(
+                    "Failed to parse {category} provider settings_config (provider_id={id}): {e}"
+                ))
+            })?;
         let meta: crate::provider::ProviderMeta = if meta_str.trim().is_empty() {
             crate::provider::ProviderMeta::default()
         } else {
-            serde_json::from_str(&meta_str).map_err(|e| {
+            serde_json::from_str(&crate::secret_store::open_meta(meta_str)).map_err(|e| {
                 AppError::Database(format!(
                     "Failed to parse {category} provider meta (provider_id={id}): {e}"
                 ))

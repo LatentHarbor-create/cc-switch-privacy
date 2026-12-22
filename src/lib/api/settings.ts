@@ -312,6 +312,11 @@ export const settingsApi = {
     }
   },
 
+  /** Whether stored credentials are encrypted with a system keychain key */
+  async getSecretStorageStatus(): Promise<{ encrypted: boolean }> {
+    return await invoke("get_secret_storage_status");
+  },
+
   async openExternal(url: string): Promise<void> {
     try {
       const u = new URL(url);
