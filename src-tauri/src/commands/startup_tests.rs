@@ -154,7 +154,9 @@ fn startup_database_commands_yield_during_session_sync_contention() {
         cache_read_cost_per_million: "0".into(),
         cache_creation_cost_per_million: "0".into(),
     };
-    let sync = query!(get_models_dev_sync_config);
+    let mut sync = query!(get_models_dev_sync_config);
+    // Off by default in this fork; a background result is only recorded when it is on.
+    sync.config.auto_sync_enabled = true;
     let source = sync.config.source;
     query!(save_models_dev_sync_config, sync.config);
     assert_eq!(

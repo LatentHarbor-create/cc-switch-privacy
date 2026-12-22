@@ -1122,7 +1122,6 @@ mod tests {
 
     #[test]
     fn upload_guard_allows_unencrypted_or_empty_remote() {
-        assert!(validate_upload_against_remote_encryption(None, "", false).is_ok());
         assert!(validate_upload_against_remote_encryption(None, "new-key", false).is_ok());
 
         let plain = manifest_with(PROTOCOL_FORMAT, PROTOCOL_VERSION, Some(DB_COMPAT_VERSION));

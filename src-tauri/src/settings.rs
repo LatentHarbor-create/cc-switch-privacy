@@ -1079,7 +1079,7 @@ impl AppSettings {
 
     /// The sync credentials, which are encrypted in settings.json (see `secret_store`).
     fn map_secrets(&mut self, change: impl Fn(String) -> String) {
-        let mut apply = |value: &mut String| *value = change(std::mem::take(value));
+        let apply = |value: &mut String| *value = change(std::mem::take(value));
         if let Some(sync) = &mut self.webdav_sync {
             apply(&mut sync.password);
             apply(&mut sync.encryption_key);

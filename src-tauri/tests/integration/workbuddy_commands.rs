@@ -42,7 +42,7 @@ fn workbuddy_providers_are_written_to_models_json_and_removed_cleanly() {
     let state = create_test_state().unwrap();
     let dir = ensure_test_home().join(".workbuddy");
     fs::create_dir_all(&dir).unwrap();
-    // WorkBuddy's own entries (no CC Switch marker) and the allow-list must survive.
+    // WorkBuddy's own entries (no CC Switch Privacy marker) and the allow-list must survive.
     fs::write(
         dir.join("models.json"),
         r#"{"models":[{"id":"mine","url":"https://x.test/v1/chat/completions"}],"availableModels":["mine"]}"#,
@@ -542,7 +542,7 @@ fn workbuddy_list_computes_added_state_per_edition_and_delete_cleans_both_editio
     assert!(ai_doc["models"].as_array().unwrap().is_empty());
 }
 
-/// models.json 里属于某张卡的条目（按 CC Switch 的归属标记）。文件不存在时为空。
+/// models.json 里属于某张卡的条目（按 CC Switch Privacy 的归属标记）。文件不存在时为空。
 fn entries_owned_by(path: &std::path::Path, id: &str) -> Vec<Value> {
     let Ok(text) = fs::read_to_string(path) else {
         return Vec::new();

@@ -664,6 +664,18 @@ mod tests {
         drop(env);
     }
 
+    /// Off by default in this fork; background results are only recorded when it is on.
+    fn enable_auto_sync(db: &Database) {
+        save_models_dev_sync_config(
+            db,
+            ModelsDevSyncConfig {
+                auto_sync_enabled: true,
+                ..Default::default()
+            },
+        )
+        .expect("enable auto sync");
+    }
+
     fn sample_pricing() -> ModelPricingInfo {
         ModelPricingInfo {
             model_id: "custom-model".to_string(),
@@ -679,6 +691,7 @@ mod tests {
     #[serial]
     fn failed_sql_commit_restores_pricing_file_for_update_and_delete() {
         with_test_home(|db, path| {
+            enable_auto_sync(db);
             update_model_pricing(db, sample_pricing()).unwrap();
             let original = fs::read(path).unwrap();
             #[cfg(unix)]
@@ -844,6 +857,7 @@ mod tests {
     #[serial]
     fn models_dev_batch_sync_overwrites_existing_manual_pricing() {
         with_test_home(|db, path| {
+            enable_auto_sync(db);
             let mut manual = sample_pricing();
             manual.input_cost_per_million = "9".to_string();
             manual.output_cost_per_million = "18".to_string();
@@ -886,6 +900,7 @@ mod tests {
     #[serial]
     fn batch_update_and_delete_are_persisted_to_local_file() {
         with_test_home(|db, path| {
+            enable_auto_sync(db);
             assert_eq!(
                 record_models_dev_sync_result(
                     db,
@@ -1083,6 +1098,7 @@ mod tests {
         with_test_home(|db, path| {
             let config = ModelsDevSyncConfig {
                 source: ModelCatalogSource::ModelInfoDev,
+                auto_sync_enabled: true,
                 ..Default::default()
             };
             save_models_dev_sync_config(db, config.clone()).unwrap();

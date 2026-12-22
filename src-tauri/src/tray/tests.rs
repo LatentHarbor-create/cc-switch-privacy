@@ -365,7 +365,7 @@ fn locale_maps_japanese_and_english() {
 
 #[test]
 fn locale_unknown_falls_back_to_en() {
-    // 与前端 getInitialLanguage 保持一致：认不出的语言用英文，区域为空才用默认的 zh。
+    // 与前端 getInitialLanguage 保持一致：认不出的语言、区域为空都用英文。
     for locale in ["it-IT", "fr", "es-ES"] {
         assert_eq!(
             map_locale_to_tray_language(locale),
@@ -373,7 +373,7 @@ fn locale_unknown_falls_back_to_en() {
             "expected {locale} -> en"
         );
     }
-    assert_eq!(map_locale_to_tray_language(""), "zh");
+    assert_eq!(map_locale_to_tray_language(""), "en");
 }
 
 #[test]
@@ -1987,7 +1987,7 @@ fn children_of(menu: &[TrayEntry], app: &AppType) -> Vec<TrayEntry> {
 }
 
 #[test]
-fn top_level_order_is_open_apps_lightweight_website_quit() {
+fn top_level_order_is_open_apps_lightweight_quit() {
     let apps = [
         snapshot(
             AppType::Claude,
@@ -2007,7 +2007,6 @@ fn top_level_order_is_open_apps_lightweight_website_quit() {
             "---",
             "轻量模式",
             "---",
-            "打开官方网站",
             "退出 CC Switch Privacy",
         ]
     );
