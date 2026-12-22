@@ -70,7 +70,7 @@ describe("NewLayoutDialog", () => {
     );
   });
 
-  it("opens this version's release notes and closes", async () => {
+  it("opens the upstream release notes and closes", async () => {
     renderDialog();
     fireEvent.click(
       await screen.findByRole("button", {
@@ -79,7 +79,7 @@ describe("NewLayoutDialog", () => {
     );
     await waitFor(() =>
       expect(mocks.openExternal).toHaveBeenCalledWith(
-        "https://github.com/farion1231/cc-switch/releases/tag/v4.0.0",
+        "https://github.com/farion1231/cc-switch/releases",
       ),
     );
     await waitFor(() =>

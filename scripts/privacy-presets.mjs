@@ -111,7 +111,12 @@ function stripPresets(file, source, removed) {
     }
     if (
       ts.isPropertyAssignment(node) &&
-      PARTNER_PROPS.has(nameOf(node.name) ?? "")
+      PARTNER_PROPS.has(nameOf(node.name) ?? "") &&
+      // Some keys are not promotion: the app uses them to detect a login type.
+      !(
+        ts.isStringLiteral(node.initializer) &&
+        policy.functionalPromotionKeys.includes(node.initializer.text)
+      )
     ) {
       edits.push(removal(source, node));
       return;

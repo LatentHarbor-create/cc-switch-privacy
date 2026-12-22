@@ -22,5 +22,6 @@
     "xAI (Grok) OAuth"
   ],
   "alwaysRemoved": [],
+  "functionalPromotionKeys": ["google-official"],
   "trackingParamPattern": "^(utm(_.*)?|aff|ref|rc|ac|track_id|from|source|channel|invite(code)?|promo|ch|campaign_id|ad_group_id|fpr|via)$"
 }

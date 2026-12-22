@@ -227,16 +227,13 @@ describe("preset helpers", () => {
         .find((section) => section.group === "thirdparty")
         ?.items.map((item) => item.row.key);
 
-    // FastAIToken 登记了正权重，排在第三方平台最后
-    expect(thirdpartyRows()).toEqual(["gamma", "zeta", "fastaitoken"]);
-    expect(
-      getVisiblePresetEntries(withWeighted, { query: "", t }).at(-1)?.id,
-    ).toBe("fastaitoken");
+    // No platform has a paid position: rows are alphabetical
+    expect(thirdpartyRows()).toEqual(["fastaitoken", "gamma", "zeta"]);
 
     // 负权重排在前面
     PRESET_SORT_WEIGHTS.Zeta = -100;
     try {
-      expect(thirdpartyRows()).toEqual(["zeta", "gamma", "fastaitoken"]);
+      expect(thirdpartyRows()).toEqual(["zeta", "fastaitoken", "gamma"]);
     } finally {
       delete PRESET_SORT_WEIGHTS.Zeta;
     }
@@ -360,11 +357,6 @@ describe("preset families", () => {
     expect(layoutOf(claude, "zhipu")).toEqual({
       kind: "single",
       dimension: "region",
-    });
-    // 两维都没写：用域名区分
-    expect(layoutOf(claude, "sudocode")).toEqual({
-      kind: "single",
-      dimension: null,
     });
     expect(presetVersionLayout(tencentPartial)).toEqual({ kind: "list" });
   });

@@ -3,9 +3,6 @@ import {
   detectBalanceProvider,
   injectBalanceUsageScript,
 } from "./balanceProviders";
-import { providerPresets } from "./claudeProviderPresets";
-import { codexProviderPresets } from "./codexProviderPresets";
-import { claudeDesktopProviderPresets } from "./claudeDesktopProviderPresets";
 
 type TestProvider = {
   settingsConfig?: Record<string, any>;
@@ -51,36 +48,6 @@ describe("detectBalanceProvider (88API)", () => {
 });
 
 describe("injectBalanceUsageScript", () => {
-  it("enables the balance query when the 88API preset is added to Claude Code", () => {
-    const preset = providerPresets.find((p) => p.name === "88API");
-    expect(preset).toBeDefined();
-    expectBalanceEnabled(
-      injectBalanceUsageScript("claude", {
-        settingsConfig: preset!.settingsConfig as Record<string, any>,
-      }),
-    );
-  });
-
-  it("enables the balance query when the 88API preset is added to Codex", () => {
-    const preset = codexProviderPresets.find((p) => p.name === "88API");
-    expect(preset).toBeDefined();
-    expectBalanceEnabled(
-      injectBalanceUsageScript("codex", {
-        settingsConfig: { auth: preset!.auth, config: preset!.config },
-      }),
-    );
-  });
-
-  it("enables the balance query when the 88API preset is added to Claude Desktop", () => {
-    const preset = claudeDesktopProviderPresets.find((p) => p.name === "88API");
-    expect(preset).toBeDefined();
-    expectBalanceEnabled(
-      injectBalanceUsageScript("claude-desktop", {
-        settingsConfig: { env: { ANTHROPIC_BASE_URL: preset!.baseUrl } },
-      }),
-    );
-  });
-
   it("enables the balance query for an 88api.ai address", () => {
     expectBalanceEnabled(
       injectBalanceUsageScript("claude", {

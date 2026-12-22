@@ -3,8 +3,7 @@ name: CI
 on:
   pull_request:
     branches: [main]
-  push:
-    branches: [main]
+  # Fork: no push trigger while the repository is private, so a push never spends minutes.
   workflow_dispatch:
 
 concurrency:

@@ -1,0 +1,48 @@
+# Manual only: private repositories spend the account's Actions minutes.
+# Linux is billed at 1x; the timeout caps a run at 45 minutes.
+name: Rust (Linux, manual)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: rust-linux
+  cancel-in-progress: true
+
+jobs:
+  rust:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 45
+    env:
+      CARGO_PROFILE_DEV_DEBUG: 0
+      RUSTFLAGS: -C linker=clang -C link-arg=-fuse-ld=lld
+    steps:
+      - uses: actions/checkout@v6
+      - name: Install system dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            build-essential clang lld pkg-config libssl-dev libgtk-3-dev \
+            librsvg2-dev libayatana-appindicator3-dev \
+            libwebkit2gtk-4.1-dev libsoup-3.0-dev
+      # rust-toolchain.toml pins the compiler; rustup installs it on first use.
+      - name: Check formatting
+        run: |
+          rustup component add rustfmt clippy
+          cargo fmt --check --manifest-path src-tauri/Cargo.toml
+      - uses: Swatinem/rust-cache@6323deb102c322ba6fcbdcafc7e3dddab59af2b6 # v2.9.2
+        with:
+          workspaces: src-tauri -> target
+          cache-on-failure: true
+      - uses: taiki-e/install-action@e407f7bafb71fd004bc5c2da3032e5470cbb6ef0 # v2.87.24
+        with:
+          tool: cargo-nextest
+      - run: mkdir -p dist
+      - name: Tests
+        run: cargo nextest run --manifest-path src-tauri/Cargo.toml --profile ci --no-fail-fast
+      - name: Clippy
+        if: always()
+        run: cargo clippy --manifest-path src-tauri/Cargo.toml --all-targets -- -D warnings

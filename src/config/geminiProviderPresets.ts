@@ -55,6 +55,7 @@ export const geminiProviderPresets: GeminiProviderPreset[] = [
     // Gemini CLI 已于 2026-06-18 对个人账号停服，OAuth 只剩 Code Assist 企业版能用；agy 的官方登录不受影响
     description: "Google 官方 OAuth（Gemini CLI 仅限 Code Assist 企业版）",
     category: "official",
+    partnerPromotionKey: "google-official",
     theme: {
       icon: "gemini",
       backgroundColor: "#4285F4",

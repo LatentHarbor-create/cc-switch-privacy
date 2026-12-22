@@ -103,6 +103,7 @@ const baseConfig: WebDavSyncSettings = {
   remoteRoot: "cc-switch-sync",
   profile: "default",
   autoSync: false,
+  encryptionKey: "test-passphrase",
   status: {},
 };
 
@@ -116,6 +117,7 @@ const baseS3Config: S3SyncSettings = {
   remoteRoot: "cc-switch-sync",
   profile: "default",
   autoSync: false,
+  encryptionKey: "test-passphrase",
   status: {},
 };
 
@@ -778,6 +780,7 @@ describe("WebdavSyncSection", () => {
       secretAccessKey: "secret",
       remoteRoot: "cc-switch-sync",
       profile: "default",
+      encryptionKey: "test-passphrase",
       status: {},
     };
 
@@ -867,13 +870,33 @@ describe("WebdavSyncSection", () => {
   });
 
   describe("Cloud Data Encryption Key", () => {
+    it("refuses to save WebDAV or S3 settings without an encryption key", async () => {
+      const webdav = renderSection({ ...baseConfig, encryptionKey: "" });
+      fireEvent.change(
+        screen.getByPlaceholderText(
+          "settings.webdavSync.encryptionKeyPlaceholder",
+        ),
+        { target: { value: "  " } },
+      );
+      fireEvent.click(
+        screen.getByRole("button", { name: "settings.webdavSync.save" }),
+      );
+      await waitFor(() =>
+        expect(toastErrorMock).toHaveBeenCalledWith(
+          "settings.webdavSync.encryptionKeyRequired",
+        ),
+      );
+      webdav.unmount();
+      expect(settingsApiMock.webdavSyncSaveSettings).not.toHaveBeenCalled();
+    });
+
     it("saves and clears the WebDAV encryption key", async () => {
       renderSection(baseConfig);
 
       const input = screen.getByPlaceholderText(
         "settings.webdavSync.encryptionKeyPlaceholder",
       ) as HTMLInputElement;
-      expect(input.value).toBe("");
+      expect(input.value).toBe("test-passphrase");
 
       fireEvent.change(input, { target: { value: "my-cloud-passphrase" } });
       fireEvent.click(
@@ -894,7 +917,7 @@ describe("WebdavSyncSection", () => {
       const input = screen.getByPlaceholderText(
         "settings.webdavSync.encryptionKeyPlaceholder",
       ) as HTMLInputElement;
-      expect(input.value).toBe("");
+      expect(input.value).toBe("test-passphrase");
 
       fireEvent.change(input, { target: { value: "s3-passphrase" } });
       fireEvent.click(

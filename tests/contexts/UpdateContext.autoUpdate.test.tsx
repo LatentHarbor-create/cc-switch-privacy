@@ -89,7 +89,7 @@ describe("UpdateProvider auto update", () => {
     expect(mocks.downloadAppUpdate).toHaveBeenCalledTimes(1);
   });
 
-  it("does not download when the toggle is off", async () => {
+  it("contacts no update server at startup when the toggle is off", async () => {
     mocks.checkForUpdate.mockResolvedValue(available("4.1.0"));
 
     render(
@@ -98,10 +98,9 @@ describe("UpdateProvider auto update", () => {
       </UpdateProvider>,
     );
 
-    await waitFor(
-      () => expect(screen.getByTestId("probe")).toHaveTextContent("true:4.1.0"),
-      { timeout: 3000 },
-    );
+    // The startup check would run after one second.
+    await new Promise((resolve) => setTimeout(resolve, 1500));
+    expect(mocks.checkForUpdate).not.toHaveBeenCalled();
     expect(mocks.downloadAppUpdate).not.toHaveBeenCalled();
   });
 

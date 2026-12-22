@@ -63,10 +63,20 @@ describe("preset policy", () => {
           expect(policy.allowedThirdParty).toContain(preset.name);
         expect(preset.isPartner, preset.name).toBeFalsy();
         expect(preset.primePartner, preset.name).toBeFalsy();
-        expect(preset.partnerPromotionKey, preset.name).toBeUndefined();
+        if (preset.partnerPromotionKey)
+          expect(policy.functionalPromotionKeys).toContain(
+            preset.partnerPromotionKey,
+          );
       }
     },
   );
+
+  it("keeps the key that marks the official Google login", () => {
+    expect(
+      geminiProviderPresets.find((preset) => preset.name === "Google Official")
+        ?.partnerPromotionKey,
+    ).toBe("google-official");
+  });
 
   it("carries no tracking parameters in any preset file", () => {
     const tracking = new RegExp(policy.trackingParamPattern, "i");
