@@ -990,8 +990,8 @@
   "路径不存在": "The path does not exist",
   "打开更新页面失败: {}": "Could not open the download page: {}",
   "无法连接 GitHub: {}": "Could not reach GitHub: {}",
-  "还没有发布任何版本": "No release has been published yet",
   "GitHub 返回 HTTP {}": "GitHub returned HTTP {}",
   "无法读取发布信息: {}": "Could not read the release: {}",
-  "发布信息里没有版本号": "The release has no version number"
+  "发布信息里没有版本号": "The release has no version number",
+  "GitHub 暂时限制了这个网络的查询，请稍后再试": "GitHub is limiting requests from this network for now. Try again later"
 }

@@ -1,5 +1,6 @@
 import { execFileSync } from "node:child_process";
-import { readFileSync, readdirSync } from "node:fs";
+import { mkdtempSync, readFileSync, readdirSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import policy from "@/config/presetPolicy.json";
@@ -106,6 +107,39 @@ describe("cleanup scripts leave nothing to do", () => {
       );
     },
   );
+});
+
+describe("release", () => {
+  const { version } = JSON.parse(read("package.json"));
+
+  it("uses one version everywhere", () => {
+    expect(JSON.parse(read("src-tauri/tauri.conf.json")).version).toBe(version);
+    expect(read("src-tauri/Cargo.toml")).toMatch(
+      new RegExp(`^version = "${version}"`, "m"),
+    );
+    expect(read("src-tauri/Cargo.lock").replace(/\r\n/g, "\n")).toContain(
+      `name = "cc-switch"\nversion = "${version}"`,
+    );
+  });
+
+  it("describes this version in the file the update check reads", () => {
+    const dir = mkdtempSync(path.join(tmpdir(), "release-files-"));
+    try {
+      const latest = path.join(dir, "latest.json");
+      execFileSync(process.execPath, [
+        path.join(ROOT, "scripts/release-files.mjs"),
+        latest,
+        path.join(dir, "changes.md"),
+      ]);
+      const file = JSON.parse(readFileSync(latest, "utf8"));
+      expect(file.version).toBe(version);
+      expect(file.notes).toMatch(/\w/);
+      expect(file.notes).not.toContain("## ");
+      expect(Date.parse(file.pub_date)).not.toBeNaN();
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  });
 });
 
 describe("network surface", () => {

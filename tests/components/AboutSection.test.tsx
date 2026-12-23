@@ -2,6 +2,7 @@ import { fireEvent, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { AboutSection } from "@/components/settings/AboutSection";
+import { toast } from "@/lib/toast";
 
 const update = vi.hoisted(() => ({
   hasUpdate: false,
@@ -109,6 +110,19 @@ describe("AboutSection update button", () => {
     // This fork has no signing key, so it never installs an update by itself.
     expect(api.openPortableUpdateDownload).toHaveBeenCalledWith("9.9.9");
     expect(api.installUpdateAndRestart).not.toHaveBeenCalled();
+  });
+
+  it("offers the release page when the check fails", async () => {
+    update.checkUpdate.mockRejectedValueOnce(new Error("HTTP 403"));
+    await renderAbout();
+    await userEvent.click(
+      screen.getByRole("button", { name: "settings.checkForUpdates" }),
+    );
+    const [, options] = vi.mocked(toast.error).mock.calls.at(-1)!;
+    (options!.action as unknown as { onClick: () => void }).onClick();
+    expect(api.openExternal).toHaveBeenCalledWith(
+      "https://github.com/LatentHarbor-create/cc-switch-privacy/releases",
+    );
   });
 
   it("disables the button while checking for updates", async () => {

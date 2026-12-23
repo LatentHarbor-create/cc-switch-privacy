@@ -23,6 +23,7 @@ import ccswitchLogo from "@/assets/icons/logo.svg";
 import {
   APP_UPDATES_CONFIGURED,
   PROJECT_URL,
+  RELEASES_URL,
   UPSTREAM_NAME,
   UPSTREAM_URL,
 } from "@/config/privacy";
@@ -174,6 +175,11 @@ export function AboutSection({
       toast.error(t("settings.checkUpdateFailed"), {
         description: extractErrorMessage(error) || undefined,
         closeButton: true,
+        duration: 10_000,
+        action: {
+          label: t("dbUpgrade.openReleases"),
+          onClick: () => void settingsApi.openExternal(RELEASES_URL),
+        },
       });
     }
   }, [

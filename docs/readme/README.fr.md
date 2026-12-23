@@ -16,7 +16,7 @@ Comparaison avec CC Switch 4.0.60, la version sur laquelle ce fork est basé.
 
 ### Confidentialité
 
-| Élément | CC Switch 4.0.60 | CC Switch Privacy 0.1.0 | Pourquoi |
+| Élément | CC Switch 4.0.60 | CC Switch Privacy | Pourquoi |
 |---|---|---|---|
 | **Télémétrie** | Aucune | Aucune | Déjà satisfaisant ; inchangé |
 | **Connexions au démarrage** | Recherche de mises à jour, synchronisation des prix des modèles | Aucune sur une nouvelle installation | Ouvrir une application ne doit pas révéler que vous l'utilisez |
@@ -29,7 +29,7 @@ Comparaison avec CC Switch 4.0.60, la version sur laquelle ce fork est basé.
 
 ### Sans publicité
 
-| Élément | CC Switch 4.0.60 | CC Switch Privacy 0.1.0 | Pourquoi |
+| Élément | CC Switch 4.0.60 | CC Switch Privacy | Pourquoi |
 |---|---|---|---|
 | **Préréglages marqués partenaires** | 51 | 0 | Le choix d'un fournisseur ne doit pas contenir de publicité |
 | **Préréglages pour Claude Code** | 151 | 72 | Petits relais retirés ; éditeurs de modèles, clouds et grandes plateformes comme OpenRouter conservés |
@@ -37,7 +37,7 @@ Comparaison avec CC Switch 4.0.60, la version sur laquelle ce fork est basé.
 
 ### International
 
-| Élément | CC Switch 4.0.60 | CC Switch Privacy 0.1.0 | Pourquoi |
+| Élément | CC Switch 4.0.60 | CC Switch Privacy | Pourquoi |
 |---|---|---|---|
 | **Langues de l'interface** | 8 | 12 | Ajout de l'espagnol, du français, du portugais du Brésil et du chinois de Hong Kong ; chinois de Taïwan révisé |
 | **Messages d'erreur internes** | Surtout en chinois simplifié | En anglais, ou en chinois traditionnel pour Taïwan et Hong Kong | Une erreur n'est utile que si on la comprend |

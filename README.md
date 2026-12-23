@@ -26,7 +26,7 @@ Compared with CC Switch 4.0.60, the version this fork is based on. Once you sign
 
 ### Privacy
 
-| Item | CC Switch 4.0.60 | CC Switch Privacy 0.1.0 | Why |
+| Item | CC Switch 4.0.60 | CC Switch Privacy | Why |
 |---|---|---|---|
 | **Telemetry** | None | None | Already good; kept that way |
 | **Connections at startup** | Checks for app updates; syncs model prices | None on a new installation | Opening an app should not tell anyone that you use it |
@@ -39,7 +39,7 @@ Compared with CC Switch 4.0.60, the version this fork is based on. Once you sign
 
 ### No advertising
 
-| Item | CC Switch 4.0.60 | CC Switch Privacy 0.1.0 | Why |
+| Item | CC Switch 4.0.60 | CC Switch Privacy | Why |
 |---|---|---|---|
 | **Presets marked as partners** | 51 | 0 | Your choice of provider should not carry advertising |
 | **Presets for Claude Code** | 151 | 72 | Small relays removed; model vendors, clouds and large platforms such as OpenRouter kept |
@@ -47,7 +47,7 @@ Compared with CC Switch 4.0.60, the version this fork is based on. Once you sign
 
 ### International
 
-| Item | CC Switch 4.0.60 | CC Switch Privacy 0.1.0 | Why |
+| Item | CC Switch 4.0.60 | CC Switch Privacy | Why |
 |---|---|---|---|
 | **Interface languages** | 8 | 12 | Added Spanish, French, Brazilian Portuguese and Hong Kong Chinese; Taiwan wording revised |
 | **Error messages from the core** | Mostly Simplified Chinese | English, or Traditional Chinese for Taiwan and Hong Kong | Errors must be readable to be useful |
@@ -91,7 +91,7 @@ Taking upstream's side of a locale file also drops this fork's own strings (`bas
 
 ## Release
 
-Set the version in `package.json`, `src-tauri/Cargo.toml`, `src-tauri/Cargo.lock` and `src-tauri/tauri.conf.json`, then start the "Release" workflow by hand. It builds the zip, checks that it starts without any connection and creates a draft release.
+Add a section to `CHANGELOG.md` and set the version in `package.json`, `src-tauri/Cargo.toml`, `src-tauri/Cargo.lock` and `src-tauri/tauri.conf.json`, then start the "Release" workflow by hand. It builds the zip, checks that it starts without any connection and creates a draft release.
 
 ## License
 

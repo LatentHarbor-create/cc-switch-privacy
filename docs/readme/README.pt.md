@@ -16,7 +16,7 @@ Comparação com o CC Switch 4.0.60, a versão em que este fork se baseia.
 
 ### Privacidade
 
-| Item | CC Switch 4.0.60 | CC Switch Privacy 0.1.0 | Motivo |
+| Item | CC Switch 4.0.60 | CC Switch Privacy | Motivo |
 |---|---|---|---|
 | **Telemetria** | Nenhuma | Nenhuma | Já era bom; mantido |
 | **Conexões ao iniciar** | Procura atualizações e sincroniza preços de modelos | Nenhuma em uma instalação nova | Abrir um aplicativo não deve revelar que você o usa |
@@ -29,7 +29,7 @@ Comparação com o CC Switch 4.0.60, a versão em que este fork se baseia.
 
 ### Sem publicidade
 
-| Item | CC Switch 4.0.60 | CC Switch Privacy 0.1.0 | Motivo |
+| Item | CC Switch 4.0.60 | CC Switch Privacy | Motivo |
 |---|---|---|---|
 | **Predefinições marcadas como parceiras** | 51 | 0 | A escolha do provedor não deve trazer publicidade |
 | **Predefinições para o Claude Code** | 151 | 72 | Intermediários pequenos removidos; fabricantes, nuvens e grandes plataformas como o OpenRouter mantidos |
@@ -37,7 +37,7 @@ Comparação com o CC Switch 4.0.60, a versão em que este fork se baseia.
 
 ### Internacional
 
-| Item | CC Switch 4.0.60 | CC Switch Privacy 0.1.0 | Motivo |
+| Item | CC Switch 4.0.60 | CC Switch Privacy | Motivo |
 |---|---|---|---|
 | **Idiomas da interface** | 8 | 12 | Adicionados espanhol, francês, português do Brasil e chinês de Hong Kong; o de Taiwan foi revisado |
 | **Mensagens de erro internas** | Na maioria em chinês simplificado | Em inglês, ou chinês tradicional para Taiwan e Hong Kong | Um erro só ajuda se for compreendido |

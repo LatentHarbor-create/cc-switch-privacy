@@ -16,7 +16,7 @@ Claude Code, Codex, Gemini CLI 등 AI 코딩 도구의 공급자, MCP 서버, �
 
 ### 개인정보 보호
 
-| 항목 | CC Switch 4.0.60 | CC Switch Privacy 0.1.0 | 이유 |
+| 항목 | CC Switch 4.0.60 | CC Switch Privacy | 이유 |
 |---|---|---|---|
 | **원격 분석** | 없음 | 없음 | 원래 좋았으므로 그대로 유지 |
 | **시작할 때의 연결** | 앱 업데이트 확인, 모델 가격 동기화 | 새로 설치한 경우 없음 | 앱을 여는 것만으로 사용 사실이 알려져서는 안 됨 |
@@ -29,7 +29,7 @@ Claude Code, Codex, Gemini CLI 등 AI 코딩 도구의 공급자, MCP 서버, �
 
 ### 광고 없음
 
-| 항목 | CC Switch 4.0.60 | CC Switch Privacy 0.1.0 | 이유 |
+| 항목 | CC Switch 4.0.60 | CC Switch Privacy | 이유 |
 |---|---|---|---|
 | **파트너로 표시된 프리셋** | 51 | 0 | 공급자 선택에 광고가 섞여서는 안 됨 |
 | **Claude Code용 프리셋** | 151 | 72 | 소규모 중계 서비스 제거, 모델 개발사·클라우드·OpenRouter 같은 대형 플랫폼은 유지 |
@@ -37,7 +37,7 @@ Claude Code, Codex, Gemini CLI 등 AI 코딩 도구의 공급자, MCP 서버, �
 
 ### 국제화
 
-| 항목 | CC Switch 4.0.60 | CC Switch Privacy 0.1.0 | 이유 |
+| 항목 | CC Switch 4.0.60 | CC Switch Privacy | 이유 |
 |---|---|---|---|
 | **인터페이스 언어** | 8 | 12 | 스페인어, 프랑스어, 브라질 포르투갈어, 홍콩 중국어 추가, 대만 표현 개선 |
 | **내부 오류 메시지** | 대부분 중국어 간체 | 영어, 대만·홍콩은 중국어 번체 | 읽을 수 없는 오류는 도움이 되지 않음 |

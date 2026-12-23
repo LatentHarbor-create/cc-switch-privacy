@@ -16,7 +16,7 @@ Bu çatalın temel aldığı CC Switch 4.0.60 sürümüyle karşılaştırma.
 
 ### Gizlilik
 
-| Konu | CC Switch 4.0.60 | CC Switch Privacy 0.1.0 | Neden |
+| Konu | CC Switch 4.0.60 | CC Switch Privacy | Neden |
 |---|---|---|---|
 | **Telemetri** | Yok | Yok | Zaten iyiydi; öyle kaldı |
 | **Açılıştaki bağlantılar** | Güncelleme denetimi, model fiyatı eşitleme | Yeni kurulumda yok | Uygulamayı açmak, onu kullandığınızı kimseye bildirmemeli |
@@ -29,7 +29,7 @@ Bu çatalın temel aldığı CC Switch 4.0.60 sürümüyle karşılaştırma.
 
 ### Reklamsız
 
-| Konu | CC Switch 4.0.60 | CC Switch Privacy 0.1.0 | Neden |
+| Konu | CC Switch 4.0.60 | CC Switch Privacy | Neden |
 |---|---|---|---|
 | **Ortak olarak işaretli ön ayarlar** | 51 | 0 | Sağlayıcı seçiminde reklam olmamalı |
 | **Claude Code ön ayarları** | 151 | 72 | Küçük aracılar çıkarıldı; model üreticileri, bulutlar ve OpenRouter gibi büyük platformlar kaldı |
@@ -37,7 +37,7 @@ Bu çatalın temel aldığı CC Switch 4.0.60 sürümüyle karşılaştırma.
 
 ### Uluslararası
 
-| Konu | CC Switch 4.0.60 | CC Switch Privacy 0.1.0 | Neden |
+| Konu | CC Switch 4.0.60 | CC Switch Privacy | Neden |
 |---|---|---|---|
 | **Arayüz dilleri** | 8 | 12 | İspanyolca, Fransızca, Brezilya Portekizcesi ve Hong Kong Çincesi eklendi; Tayvan metni düzeltildi |
 | **İç hata iletileri** | Çoğunlukla Basitleştirilmiş Çince | İngilizce; Tayvan ve Hong Kong için Geleneksel Çince | Anlaşılmayan bir hata işe yaramaz |

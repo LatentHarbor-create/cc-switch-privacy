@@ -82,8 +82,12 @@ pub async fn copy_text_to_clipboard(text: String) -> Result<bool, String> {
 
 /// Releases of this project. The app never looks on its own: the About page calls
 /// [`check_app_release`] when the user clicks "Check for updates".
-const RELEASES_API: &str =
-    "https://api.github.com/repos/LatentHarbor-create/cc-switch-privacy/releases/latest";
+///
+/// A plain file that the release workflow attaches to every release (scripts/release-files.mjs).
+/// GitHub's API would work too, but it allows only 60 anonymous requests an hour per IP address,
+/// which people behind a VPN or a shared connection often find used up.
+const LATEST_RELEASE: &str =
+    "https://github.com/LatentHarbor-create/cc-switch-privacy/releases/latest/download/latest.json";
 const RELEASES_PAGE: &str = "https://github.com/LatentHarbor-create/cc-switch-privacy/releases";
 
 #[derive(Debug, PartialEq, serde::Serialize)]
@@ -98,16 +102,15 @@ pub struct AppRelease {
 #[tauri::command]
 pub async fn check_app_release(handle: AppHandle) -> Result<Option<AppRelease>, String> {
     let response = crate::proxy::http_client::get()
-        .get(RELEASES_API)
-        .header("Accept", "application/vnd.github+json")
+        .get(LATEST_RELEASE)
         .header("User-Agent", "cc-switch-privacy")
         .timeout(std::time::Duration::from_secs(20))
         .send()
         .await
         .map_err(|e| format!("无法连接 GitHub: {}", e.without_url()))?;
     let status = response.status();
-    if status == reqwest::StatusCode::NOT_FOUND {
-        return Err("还没有发布任何版本".to_string());
+    if matches!(status.as_u16(), 403 | 429) {
+        return Err("GitHub 暂时限制了这个网络的查询，请稍后再试".to_string());
     }
     if !status.is_success() {
         return Err(format!("GitHub 返回 HTTP {status}"));
@@ -126,14 +129,14 @@ fn newer_release(release: &serde_json::Value, current: &str) -> Result<Option<Ap
             .and_then(|value| value.as_str())
             .map(str::to_string)
     };
-    let version = text("tag_name")
-        .and_then(|tag| release_version(&tag).map(str::to_string))
+    let version = text("version")
+        .and_then(|version| release_version(&version).map(str::to_string))
         .ok_or("发布信息里没有版本号")?;
     match tool_version::compare_semver(current, &version) {
         Some(std::cmp::Ordering::Less) => Ok(Some(AppRelease {
             version,
-            notes: text("body").filter(|notes| !notes.trim().is_empty()),
-            published_at: text("published_at"),
+            notes: text("notes").filter(|notes| !notes.trim().is_empty()),
+            published_at: text("pub_date"),
         })),
         Some(_) => Ok(None),
         None => Err("发布信息里没有版本号".to_string()),
@@ -3705,8 +3708,8 @@ mod tests {
     }
 
     #[test]
-    fn newer_release_compares_versions_and_rejects_odd_tags() {
-        let release = |tag: &str| serde_json::json!({ "tag_name": tag, "body": "Notes", "published_at": "2026-12-24" });
+    fn newer_release_compares_versions_and_rejects_odd_ones() {
+        let release = |version: &str| serde_json::json!({ "version": version, "notes": "Notes", "pub_date": "2026-12-24" });
         assert_eq!(
             newer_release(&release("v0.2.0"), "0.1.0").unwrap(),
             Some(AppRelease {

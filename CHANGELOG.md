@@ -2,6 +2,11 @@
 
 This file lists the changes of this fork. For the code it is based on, see the [CC Switch changelog](https://github.com/farion1231/cc-switch/blob/main/CHANGELOG.md).
 
+## 0.1.1
+
+- "Check for updates" reads a file attached to the release instead of GitHub's API, so it no longer fails behind a VPN or on a shared connection (HTTP 403). It still runs only when you click it.
+- If the check fails, the message has a button that opens the release page.
+
 ## 0.1.0
 
 First release, based on CC Switch 4.0.60. Portable version for Windows.

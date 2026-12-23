@@ -13,7 +13,7 @@ CC Switch Privacy has no telemetry, analytics, crash reporting or project-run se
 | icanhazip.com, ipify.org, ipwho.is | You run the IP check | Manual |
 | GitHub, npm, PyPI and other tool sources | You click "Check for updates" on the Apps page, or install and update tools, skills and plugins | On use; the startup check is off |
 | Your WebDAV or S3 server | You set up cloud sync | Off |
-| api.github.com | You click "Check for updates" in Settings > About. The request contains no identifier | Manual |
+| github.com and its download host githubusercontent.com | You click "Check for updates" in Settings > About. The request contains no identifier | Manual |
 | Microsoft | Windows only: the WebView2 runtime that draws the window can contact Microsoft on its own | Blocked, see below |
 
 A new installation makes no connection at startup. Saved accounts and enabled aggregation features may refresh tokens or model lists in the background. The interface itself cannot load remote images or call remote hosts; the Tauri content security policy blocks both.

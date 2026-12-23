@@ -16,7 +16,7 @@ Comparación con CC Switch 4.0.60, la versión en la que se basa esta bifurcaci�
 
 ### Privacidad
 
-| Elemento | CC Switch 4.0.60 | CC Switch Privacy 0.1.0 | Motivo |
+| Elemento | CC Switch 4.0.60 | CC Switch Privacy | Motivo |
 |---|---|---|---|
 | **Telemetría** | Ninguna | Ninguna | Ya estaba bien; se mantiene así |
 | **Conexiones al iniciar** | Busca actualizaciones y sincroniza precios de modelos | Ninguna en una instalación nueva | Abrir una aplicación no debería revelar que la usas |
@@ -29,7 +29,7 @@ Comparación con CC Switch 4.0.60, la versión en la que se basa esta bifurcaci�
 
 ### Sin publicidad
 
-| Elemento | CC Switch 4.0.60 | CC Switch Privacy 0.1.0 | Motivo |
+| Elemento | CC Switch 4.0.60 | CC Switch Privacy | Motivo |
 |---|---|---|---|
 | **Ajustes predefinidos marcados como socios** | 51 | 0 | Elegir proveedor no debería incluir publicidad |
 | **Ajustes predefinidos para Claude Code** | 151 | 72 | Sin intermediarios pequeños; siguen los fabricantes, las nubes y plataformas grandes como OpenRouter |
@@ -37,7 +37,7 @@ Comparación con CC Switch 4.0.60, la versión en la que se basa esta bifurcaci�
 
 ### Internacional
 
-| Elemento | CC Switch 4.0.60 | CC Switch Privacy 0.1.0 | Motivo |
+| Elemento | CC Switch 4.0.60 | CC Switch Privacy | Motivo |
 |---|---|---|---|
 | **Idiomas de la interfaz** | 8 | 12 | Se añaden español, francés, portugués de Brasil y chino de Hong Kong; se revisa el de Taiwán |
 | **Mensajes de error internos** | En su mayoría en chino simplificado | En inglés, o en chino tradicional para Taiwán y Hong Kong | Un error solo sirve si se entiende |
