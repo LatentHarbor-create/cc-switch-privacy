@@ -52,7 +52,7 @@ Compared with CC Switch 4.0.60, the version this fork is based on. Once you sign
 | **Chinese cloud storage in cloud sync** | Jianguoyun, Alibaba Cloud OSS, Tencent Cloud COS, Huawei Cloud OBS | **All four deleted.** Nextcloud, Synology, AWS S3, Cloudflare R2, MinIO and custom servers remain | Your settings and keys should not be steered to storage in China |
 | **Interface languages** | 8 | 12 | Added Spanish, French, Brazilian Portuguese and Hong Kong Chinese; Taiwan wording revised |
 | **Error messages from the core** | Mostly Simplified Chinese | English, or Traditional Chinese for Taiwan and Hong Kong | Errors must be readable to be useful |
-| **Services in mainland China** | Listed first | Hidden behind one switch: Volcengine, Baidu Qianfan, Tencent, iFlytek, and the mainland sites of Kimi, Zhipu and MiniMax | Most users abroad cannot use them |
+| **Services in mainland China** | Listed first | Hidden behind one switch, among others: Alibaba Cloud Bailian (Qwen), StepFun, LongCat, Volcengine, Baidu Qianfan, Tencent, iFlytek, and the mainland sites of Kimi, Zhipu and MiniMax | Most users abroad cannot use them |
 | **Tools shown at first** | All 19, including WorkBuddy, CodeBuddy, Qoder, Kimi Code and ZCode | 7 widely used ones; the rest are off until you turn them on | Show what most users abroad need |
 | **WorkBuddy and Qoder edition** | China edition in a Chinese interface | International edition in every language | Language does not tell where you live |
 

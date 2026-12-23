@@ -42,7 +42,7 @@ Bu çatalın temel aldığı CC Switch 4.0.60 sürümüyle karşılaştırma.
 | **Bulut eşitlemedeki Çin depolama hizmetleri** | Jianguoyun, Alibaba Cloud OSS, Tencent Cloud COS, Huawei Cloud OBS | **Dördü de silindi.** Nextcloud, Synology, AWS S3, Cloudflare R2, MinIO ve özel sunucular kaldı | Ayarlarınız ve anahtarlarınız Çin'deki depolamaya yönlendirilmemeli |
 | **Arayüz dilleri** | 8 | 12 | İspanyolca, Fransızca, Brezilya Portekizcesi ve Hong Kong Çincesi eklendi; Tayvan metni düzeltildi |
 | **İç hata iletileri** | Çoğunlukla Basitleştirilmiş Çince | İngilizce; Tayvan ve Hong Kong için Geleneksel Çince | Anlaşılmayan bir hata işe yaramaz |
-| **Çin anakarasındaki hizmetler** | En başta listelenir | Tek bir anahtarla gizli: Volcengine, Baidu Qianfan, Tencent, iFlytek ile Kimi, Zhipu ve MiniMax'in anakara siteleri | Yurt dışındaki çoğu kullanıcı bunları kullanamaz |
+| **Çin anakarasındaki hizmetler** | En başta listelenir | Tek bir anahtarla gizli, başlıcaları: Alibaba Cloud Bailian (Qwen), StepFun, LongCat, Volcengine, Baidu Qianfan, Tencent, iFlytek ile Kimi, Zhipu ve MiniMax'in anakara siteleri | Yurt dışındaki çoğu kullanıcı bunları kullanamaz |
 | **Başta gösterilen araçlar** | WorkBuddy, CodeBuddy, Qoder, Kimi Code ve ZCode dahil 19 aracın tümü | Yaygın 7 araç; kalanlar siz açana kadar kapalı | Çin dışındaki çoğu kullanıcının gerek duyduğunu göstermek |
 | **WorkBuddy ve Qoder sürümü** | Arayüz Çinceyse Çin sürümü | Her dilde uluslararası sürüm | Dil, nerede yaşadığınızı göstermez |
 

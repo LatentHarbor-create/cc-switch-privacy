@@ -42,7 +42,7 @@ Comparación con CC Switch 4.0.60, la versión en la que se basa esta bifurcaci�
 | **Almacenamiento chino en la sincronización** | Jianguoyun, Alibaba Cloud OSS, Tencent Cloud COS, Huawei Cloud OBS | **Los cuatro eliminados.** Quedan Nextcloud, Synology, AWS S3, Cloudflare R2, MinIO y servidores propios | Tus ajustes y claves no deben dirigirse a un almacenamiento en China |
 | **Idiomas de la interfaz** | 8 | 12 | Se añaden español, francés, portugués de Brasil y chino de Hong Kong; se revisa el de Taiwán |
 | **Mensajes de error internos** | En su mayoría en chino simplificado | En inglés, o en chino tradicional para Taiwán y Hong Kong | Un error solo sirve si se entiende |
-| **Servicios de China continental** | Aparecen primero | Ocultos tras un interruptor: Volcengine, Baidu Qianfan, Tencent, iFlytek y los sitios continentales de Kimi, Zhipu y MiniMax | La mayoría de usuarios de fuera no puede usarlos |
+| **Servicios de China continental** | Aparecen primero | Ocultos tras un interruptor, entre otros: Alibaba Cloud Bailian (Qwen), StepFun, LongCat, Volcengine, Baidu Qianfan, Tencent, iFlytek y los sitios continentales de Kimi, Zhipu y MiniMax | La mayoría de usuarios de fuera no puede usarlos |
 | **Herramientas visibles al principio** | Las 19, incluidas WorkBuddy, CodeBuddy, Qoder, Kimi Code y ZCode | 7 muy usadas; el resto, desactivadas hasta que las actives | Mostrar lo que necesita la mayoría fuera de China |
 | **Edición de WorkBuddy y Qoder** | La china si la interfaz está en chino | La internacional en todos los idiomas | El idioma no indica dónde vives |
 

@@ -42,7 +42,7 @@ Claude Code, Codex, Gemini CLI 등 AI 코딩 도구의 공급자, MCP 서버, �
 | **클라우드 동기화의 중국 저장소** | Jianguoyun, Alibaba Cloud OSS, Tencent Cloud COS, Huawei Cloud OBS | **네 가지 모두 삭제.** Nextcloud, Synology, AWS S3, Cloudflare R2, MinIO, 사용자 지정 서버는 유지 | 설정과 키가 중국 저장소로 유도되지 않도록 |
 | **인터페이스 언어** | 8 | 12 | 스페인어, 프랑스어, 브라질 포르투갈어, 홍콩 중국어 추가, 대만 표현 개선 |
 | **내부 오류 메시지** | 대부분 중국어 간체 | 영어, 대만·홍콩은 중국어 번체 | 읽을 수 없는 오류는 도움이 되지 않음 |
-| **중국 본토 서비스** | 맨 앞에 표시 | 스위치 하나로 숨김: Volcengine, Baidu Qianfan, Tencent, iFlytek 및 Kimi·Zhipu·MiniMax의 중국 본토 사이트 | 해외 사용자 대부분은 이용할 수 없음 |
+| **중국 본토 서비스** | 맨 앞에 표시 | 스위치 하나로 숨김(주요 서비스): Alibaba Cloud Bailian(Qwen), StepFun, LongCat, Volcengine, Baidu Qianfan, Tencent, iFlytek 및 Kimi·Zhipu·MiniMax의 중국 본토 사이트 | 해외 사용자 대부분은 이용할 수 없음 |
 | **처음 표시되는 도구** | WorkBuddy, CodeBuddy, Qoder, Kimi Code, ZCode를 포함한 19개 전체 | 널리 쓰이는 7개, 나머지는 켜기 전까지 꺼짐 | 해외 사용자 대부분에게 필요한 것만 표시 |
 | **WorkBuddy와 Qoder 에디션** | 중국어 인터페이스에서는 중국판 | 모든 언어에서 국제판 | 언어로 거주지를 알 수는 없음 |
 
