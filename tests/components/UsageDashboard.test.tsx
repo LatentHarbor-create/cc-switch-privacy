@@ -13,6 +13,7 @@ import { writeInstalledAppsCache } from "@/hooks/useAppDisplayOrder";
 import type { AppId } from "@/lib/api/types";
 import type { VisibleApps } from "@/types";
 import { KNOWN_APP_TYPES, type UsageRangeSelection } from "@/types/usage";
+import { DEFAULT_ON_APPS } from "@/config/appConfig";
 import { setSettings } from "../msw/state";
 import { createTestQueryClient } from "../utils/testQueryClient";
 
@@ -159,7 +160,7 @@ const renderDashboard = (props: ComponentProps<typeof UsageDashboard> = {}) => {
   return {
     ...render(
       <QueryClientProvider client={queryClient}>
-        <UsageDashboard {...props} />
+        <UsageDashboard sessionAutoSyncEnabled {...props} />
       </QueryClientProvider>,
     ),
     queryClient,
@@ -351,7 +352,7 @@ describe("UsageDashboard", () => {
 
     // Two products, two filters: the chip must query appType "omp" and must
     // not be confused with Pi's.
-    await user.click(screen.getByRole("button", { name: "Oh My Pi" }));
+    await user.click(await screen.findByRole("button", { name: "Oh My Pi" }));
 
     await waitFor(() =>
       expect(useProviderStatsMock).toHaveBeenLastCalledWith(
@@ -452,8 +453,10 @@ describe("UsageDashboard", () => {
     });
     renderDashboard();
 
-    const expectedAll = APP_IDS.filter((id) =>
-      (KNOWN_APP_TYPES as readonly string[]).includes(id),
+    const expectedAll = APP_IDS.filter(
+      (id) =>
+        DEFAULT_ON_APPS.includes(id) &&
+        (KNOWN_APP_TYPES as readonly string[]).includes(id),
     ).map((id) => APP_DISPLAY_NAME[id]);
     expect(appFilterNames()).toEqual(expectedAll);
 
@@ -609,7 +612,10 @@ describe("UsageDashboard", () => {
         name: "usage.appFilter.label",
       });
       const thumb = () => group.querySelector("span[aria-hidden='true']");
-      const defaultAgyLeft = (KNOWN_APP_TYPES.indexOf("agy") + 1) * 32;
+      const shownByDefault = KNOWN_APP_TYPES.filter((id) =>
+        (DEFAULT_ON_APPS as readonly string[]).includes(id),
+      );
+      const defaultAgyLeft = (shownByDefault.indexOf("agy") + 1) * 32;
       // settings 未回来前 agy 处于默认顺序位置；
       // settings 回来后 agy 移到紧跟「全部」的第 1 个（1 * 32 = 32px），滑块需同步更新
       expect(thumb()).toHaveStyle({ left: `${defaultAgyLeft}px` });
@@ -802,6 +808,7 @@ describe("UsageDashboard", () => {
       "Pi",
       ...APP_IDS.filter(
         (id) =>
+          DEFAULT_ON_APPS.includes(id) &&
           (KNOWN_APP_TYPES as readonly string[]).includes(id) &&
           id !== "codex" &&
           id !== "pi",

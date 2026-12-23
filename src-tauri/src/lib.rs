@@ -900,6 +900,7 @@ pub fn run() {
             for app_type in
                 crate::app_config::AppType::all()
                     .filter(crate::services::provider::imports_default_config)
+                    .filter(startup_reads_app)
             {
                 if !crate::services::provider::should_import_default_config_on_startup(
                     &app_state,
@@ -933,8 +934,10 @@ pub fn run() {
                 }
             }
 
-            if let Err(error) = crate::services::provider::initialize_dsh_profiles(&app_state) {
-                log::warn!("Initializing DeepSeek Harness profiles failed: {error}");
+            if startup_reads_app(&AppType::Dsh) {
+                if let Err(error) = crate::services::provider::initialize_dsh_profiles(&app_state) {
+                    log::warn!("Initializing DeepSeek Harness profiles failed: {error}");
+                }
             }
 
             match app_state.db.init_default_official_providers() {
@@ -1035,7 +1038,10 @@ pub fn run() {
 
             // 尚未手动选过 WorkBuddy 版本且本机只安装了其中一版时，自动固定为该版本，
             // 避免非中文界面的老用户升级后按默认语言规则被切到另一版。
-            if let Some(edition) = crate::workbuddy_config::init_edition_from_installed() {
+            if let Some(edition) = startup_reads_app(&AppType::WorkBuddy)
+                .then(crate::workbuddy_config::init_edition_from_installed)
+                .flatten()
+            {
                 log::info!(
                     "✓ Detected installed WorkBuddy edition: {}",
                     edition.display_name()
@@ -1052,42 +1058,54 @@ pub fn run() {
             //
             // 底层 read_*_config 在文件不存在时返回默认空配置，因此新装且无
             // live 文件的用户走 Ok(0) 路径，不会产生错误日志噪音。
-            match crate::services::provider::import_opencode_providers_from_live(&app_state) {
+            match import_if_shown(&AppType::OpenCode, || {
+                crate::services::provider::import_opencode_providers_from_live(&app_state)
+            }) {
                 Ok(count) if count > 0 => {
                     log::info!("✓ Synced {count} OpenCode provider(s) from live config");
                 }
                 Ok(_) => log::debug!("○ No OpenCode provider changes from live config"),
                 Err(e) => log::warn!("✗ Failed to import OpenCode providers: {e}"),
             }
-            match crate::services::provider::import_openclaw_providers_from_live(&app_state) {
+            match import_if_shown(&AppType::OpenClaw, || {
+                crate::services::provider::import_openclaw_providers_from_live(&app_state)
+            }) {
                 Ok(count) if count > 0 => {
                     log::info!("✓ Synced {count} OpenClaw provider(s) from live config");
                 }
                 Ok(_) => log::debug!("○ No OpenClaw provider changes from live config"),
                 Err(e) => log::warn!("✗ Failed to import OpenClaw providers: {e}"),
             }
-            match crate::services::provider::import_hermes_providers_from_live(&app_state) {
+            match import_if_shown(&AppType::Hermes, || {
+                crate::services::provider::import_hermes_providers_from_live(&app_state)
+            }) {
                 Ok(count) if count > 0 => {
                     log::info!("✓ Synced {count} Hermes provider(s) from live config");
                 }
                 Ok(_) => log::debug!("○ No Hermes provider changes from live config"),
                 Err(e) => log::warn!("✗ Failed to import Hermes providers: {e}"),
             }
-            match crate::services::provider::import_pi_providers_from_live(&app_state) {
+            match import_if_shown(&AppType::Pi, || {
+                crate::services::provider::import_pi_providers_from_live(&app_state)
+            }) {
                 Ok(count) if count > 0 => {
                     log::info!("✓ Synced {count} Pi provider(s) from native config");
                 }
                 Ok(_) => log::debug!("○ No Pi provider changes from native config"),
                 Err(e) => log::warn!("✗ Failed to import Pi providers: {e}"),
             }
-            match crate::services::provider::import_omp_providers_from_live(&app_state) {
+            match import_if_shown(&AppType::Omp, || {
+                crate::services::provider::import_omp_providers_from_live(&app_state)
+            }) {
                 Ok(count) if count > 0 => {
                     log::info!("✓ Synced {count} Oh My Pi provider(s) from native config");
                 }
                 Ok(_) => log::debug!("○ No Oh My Pi provider changes from native config"),
                 Err(e) => log::warn!("✗ Failed to import Oh My Pi providers: {e}"),
             }
-            match crate::services::provider::import_zcode_providers_from_live(&app_state) {
+            match import_if_shown(&AppType::ZCode, || {
+                crate::services::provider::import_zcode_providers_from_live(&app_state)
+            }) {
                 Ok(count) if count > 0 => {
                     log::info!("✓ Synced {count} ZCode provider(s) from live config");
                 }
@@ -1097,7 +1115,7 @@ pub fn run() {
 
             // 2. OMO 配置导入（当数据库中无 OMO provider 时，从本地文件导入）
             {
-                let has_omo = app_state
+                let has_omo = !startup_reads_app(&AppType::OpenCode) || app_state
                     .db
                     .get_all_providers(&AppType::OpenCode)
                     .map(|providers| providers.values().any(|p| p.category.as_deref() == Some("omo")))
@@ -1120,7 +1138,7 @@ pub fn run() {
 
             // 2.3 OMO Slim config import (when no omo-slim provider in DB, import from local)
             {
-                let has_omo_slim = app_state
+                let has_omo_slim = !startup_reads_app(&AppType::OpenCode) || app_state
                     .db
                     .get_all_providers(&AppType::OpenCode)
                     .map(|providers| {
@@ -1160,6 +1178,9 @@ pub fn run() {
                     (crate::app_config::AppType::OpenCode, "OpenCode"),
                     (crate::app_config::AppType::Hermes, "Hermes"),
                 ] {
+                    if !startup_reads_app(&app) {
+                        continue;
+                    }
                     match crate::services::mcp::McpService::import_from_app(&app_state, &app) {
                         Ok(count) if count > 0 => {
                             log::info!("✓ Imported {count} MCP server(s) from {label}");
@@ -1187,6 +1208,9 @@ pub fn run() {
                     crate::app_config::AppType::WorkBuddy,
                     crate::app_config::AppType::Codebuddy,
                 ] {
+                    if !startup_reads_app(&app) {
+                        continue;
+                    }
                     match crate::services::prompt::PromptService::import_from_file_on_first_launch(
                         &app_state,
                         app.clone(),
@@ -1703,6 +1727,7 @@ pub fn run() {
             commands::download_app_update,
             commands::check_app_update_available,
             commands::check_for_updates,
+            commands::check_app_release,
             commands::open_portable_update_download,
             commands::is_portable_mode,
             commands::copy_text_to_clipboard,
@@ -2264,12 +2289,32 @@ pub(crate) fn remove_tray_icon_before_exit(app_handle: &tauri::AppHandle) {
     }
 }
 
+/// Privacy fork: a tool that is turned off on the Apps page is not read at startup.
+/// Its page can still import the configuration when the user asks for it.
+fn startup_reads_app(app: &AppType) -> bool {
+    crate::settings::get_settings()
+        .visible_apps
+        .unwrap_or_default()
+        .is_visible(app)
+}
+
+fn import_if_shown(
+    app: &AppType,
+    import: impl FnOnce() -> Result<usize, AppError>,
+) -> Result<usize, AppError> {
+    if startup_reads_app(app) {
+        import()
+    } else {
+        Ok(0)
+    }
+}
+
 fn initialize_common_config_snippets(state: &store::AppState) {
     // Auto-extract common config snippets from clean live files when snippet is missing.
     // This must run before proxy mode is re-attached on startup, otherwise we'd read
     // proxy-placeholder configs instead of the user's actual live settings. A client
     // still attached from an update restart (no detach on the way out) is skipped too.
-    for app_type in crate::app_config::AppType::all() {
+    for app_type in crate::app_config::AppType::all().filter(startup_reads_app) {
         if !state
             .db
             .should_auto_extract_config_snippet(&app_type)

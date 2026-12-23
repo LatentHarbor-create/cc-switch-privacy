@@ -74,9 +74,10 @@ fn platform_supports_self_install() -> bool {
     true
 }
 
-/// This build has no release channel yet. Upstream's endpoints and signing key are removed on
-/// purpose: using them would replace this app with the official upstream app. Set this to true
-/// together with `plugins.updater` in tauri.conf.json and `src/config/privacy.ts`.
+/// This build cannot install updates itself: that needs a signing key. Upstream's endpoints and key
+/// are removed on purpose: using them would replace this app with the official upstream app. New
+/// versions are downloaded by hand from GitHub (see `check_app_release`). Set this to true together
+/// with `plugins.updater` in tauri.conf.json and `src/config/privacy.ts`.
 pub const UPDATES_CONFIGURED: bool = false;
 
 pub fn auto_install_supported() -> bool {

@@ -199,7 +199,7 @@ export interface UsageTrendTokenTickFormatter {
  * 会把纵轴撑宽；这两段改写成 5千万、2千亿。
  */
 function cjkThousandUnits(locale: string): Array<[number, string]> | null {
-  if (locale === "zh-TW") {
+  if (locale === "zh-TW" || locale === "zh-HK") {
     return [
       [1e11, "千億"],
       [1e7, "千萬"],

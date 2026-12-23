@@ -1,6 +1,7 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { AuthCenterPanel } from "@/components/settings/AuthCenterPanel";
+import { ALL_APPS_VISIBLE } from "../utils/upstreamDefaults";
 import type { Settings } from "@/types";
 import { APP_IDS } from "@/config/appSpecs";
 
@@ -10,7 +11,12 @@ const mocks = vi.hoisted(() => ({
 }));
 
 vi.mock("@/lib/query", () => ({
-  useSettingsQuery: () => ({ data: mocks.settings }),
+  useSettingsQuery: () => ({
+    data: {
+      ...mocks.settings,
+      visibleApps: { ...ALL_APPS_VISIBLE, ...mocks.settings?.visibleApps },
+    },
+  }),
 }));
 vi.mock("@/lib/authBinding", () => ({
   canSwitchAgyAccount: () => mocks.canSwitchAgy,

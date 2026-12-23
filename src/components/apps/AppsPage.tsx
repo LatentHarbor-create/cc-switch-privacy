@@ -54,6 +54,7 @@ import type {
 } from "@/lib/api/settings";
 import type { VisibleApps } from "@/types";
 import { DEFAULT_VISIBLE_APPS, orderAppIds } from "@/config/appConfig";
+import { useMainlandServicesShown } from "@/lib/mainlandServices";
 import {
   getDesktopAppStatus,
   isToolPresent,
@@ -212,6 +213,8 @@ export function AppsPage() {
     loadDirectories: false,
     loadMetadata: false,
   });
+  // The edition switch only appears with mainland services on, or to leave a mainland edition
+  const showMainland = useMainlandServicesShown();
   // Qoder CLI 的国际版 / 国内版是同一个应用，这里只显示设置里选的那个版本
   const edition = qoderEdition(settings, i18n.language);
   const qoderTool = qoderToolId(edition);
@@ -231,7 +234,7 @@ export function AppsPage() {
       setSavingEdition(false);
     }
   };
-  const qoderEditionSubRow = (
+  const qoderEditionSubRow = (showMainland || edition === "cn") && (
     <div className="ms-9 mt-2">
       <SegmentedControl
         size="sm"
@@ -268,7 +271,7 @@ export function AppsPage() {
       setSavingWorkBuddyEdition(false);
     }
   };
-  const workbuddyEditionSubRow = (
+  const workbuddyEditionSubRow = (showMainland || wbEdition === "cn") && (
     <div className="ms-9 mt-2">
       <SegmentedControl
         size="sm"
@@ -497,9 +500,9 @@ export function AppsPage() {
     ? settledUpdatableCount.current
     : tools.updatableCount;
 
-  const lastChecked = tools.lastCheckedAt
+  const lastChecked = tools.lastOnlineCheckAt
     ? t("appsPage.lastChecked", {
-        time: formatCheckedAt(tools.lastCheckedAt, i18n.language),
+        time: formatCheckedAt(tools.lastOnlineCheckAt, i18n.language),
       })
     : t("appsPage.neverChecked");
 

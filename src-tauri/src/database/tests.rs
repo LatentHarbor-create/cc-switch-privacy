@@ -155,7 +155,7 @@ fn normalize_default(default: &Option<String>) -> Option<String> {
 fn deleted_default_skill_repo_is_not_restored() {
     let db = Database::memory().expect("create memory db");
 
-    assert_eq!(db.init_default_skill_repos().expect("initialize repos"), 4);
+    assert_eq!(db.init_default_skill_repos().expect("initialize repos"), 1);
     for repo in db.get_skill_repos().expect("get initialized repos") {
         db.delete_skill_repo(&repo.owner, &repo.name)
             .expect("delete repo");

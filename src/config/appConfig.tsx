@@ -17,8 +17,22 @@ export interface AppConfig {
   badgeClass: string;
 }
 
+/**
+ * Privacy fork: only the widely used international tools are shown until the user turns on more.
+ * Keep in step with `VisibleApps::default` in the backend; an app that is off is not read either.
+ */
+export const DEFAULT_ON_APPS: readonly AppId[] = [
+  "claude",
+  "claude-desktop",
+  "codex",
+  "gemini",
+  "grokbuild",
+  "pi",
+  "agy",
+];
+
 export const DEFAULT_VISIBLE_APPS = Object.fromEntries(
-  APP_IDS.map((app) => [app, true]),
+  APP_IDS.map((app) => [app, DEFAULT_ON_APPS.includes(app)]),
 ) as VisibleApps;
 
 /**

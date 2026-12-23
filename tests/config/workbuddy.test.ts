@@ -6,24 +6,19 @@ import {
 } from "@/config/workbuddy";
 
 describe("WorkBuddy edition selection", () => {
-  it.each(["zh", "zh-CN", "zh-TW", "zh-Hant"])(
-    "defaults %s to China",
+  it.each(["zh", "zh-CN", "zh-TW", "zh-HK", "en", "ja"])(
+    "defaults %s to international",
     (language) => {
-      expect(workbuddyEdition(undefined, language)).toBe("cn");
+      expect(workbuddyEdition(undefined, language)).toBe("global");
+      expect(workbuddyEdition({}, language)).toBe("global");
     },
   );
 
-  it.each(["en", "ja", "tr"])("defaults %s to international", (language) => {
-    expect(workbuddyEdition(undefined, language)).toBe("global");
-  });
-
-  it("keeps a manual choice when the language changes", () => {
-    expect(
-      workbuddyEdition({ workbuddyEdition: "global", language: "zh" }),
-    ).toBe("global");
-    expect(workbuddyEdition({ workbuddyEdition: "cn", language: "en" })).toBe(
-      "cn",
+  it("keeps a manual choice", () => {
+    expect(workbuddyEdition({ workbuddyEdition: "global" }, "zh")).toBe(
+      "global",
     );
+    expect(workbuddyEdition({ workbuddyEdition: "cn" }, "en")).toBe("cn");
   });
 
   it("maps each edition to its display name and data dir", () => {

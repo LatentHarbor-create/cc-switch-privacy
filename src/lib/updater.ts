@@ -1,5 +1,6 @@
 import { APP_UPDATES_CONFIGURED } from "@/config/privacy";
 import { getVersion } from "@tauri-apps/api/app";
+import { invoke } from "@tauri-apps/api/core";
 
 export type UpdateChannel = "stable" | "beta";
 
@@ -44,12 +45,33 @@ export async function getCurrentVersion(): Promise<string> {
   }
 }
 
+/** The newest GitHub release of this project; only asked for by the user. */
+async function checkGithubRelease(): Promise<
+  { status: "up-to-date" } | { status: "available"; info: UpdateInfo }
+> {
+  const release = await invoke<{
+    version: string;
+    notes?: string | null;
+    publishedAt?: string | null;
+  } | null>("check_app_release");
+  if (!release) return { status: "up-to-date" };
+  return {
+    status: "available",
+    info: {
+      currentVersion: await getCurrentVersion(),
+      availableVersion: release.version,
+      notes: release.notes ?? undefined,
+      pubDate: release.publishedAt ?? undefined,
+    },
+  };
+}
+
 export async function checkForUpdate(
   opts: CheckOptions = {},
 ): Promise<
   { status: "up-to-date" } | { status: "available"; info: UpdateInfo }
 > {
-  if (!APP_UPDATES_CONFIGURED) return { status: "up-to-date" };
+  if (!APP_UPDATES_CONFIGURED) return checkGithubRelease();
 
   // 动态引入，避免在未安装插件时导致打包期问题
   const { check } = await import("@tauri-apps/plugin-updater");

@@ -22,13 +22,10 @@ export interface CodingPlanProviderEntry {
     | "zhipu"
     | "zhipu_team"
     | "minimax"
-    | "zenmux"
     | "volcengine"
     | "opencode_go"
-    | "command_code"
     | "ollama_cloud"
-    | "mimo"
-    | "openkodo";
+    | "mimo";
   /** UsageScriptModal 下拉显示用 */
   label: string;
   /** base_url 匹配规则；null 表示不参与自动检测，只能由用户手动选择 */
@@ -46,7 +43,7 @@ export const CODING_PLAN_PROVIDERS: readonly CodingPlanProviderEntry[] = [
   },
   {
     id: "zhipu",
-    label: "Zhipu GLM (智谱)",
+    label: "Zhipu GLM",
     pattern: urlHostPattern(String.raw`(?:bigmodel\.cn|api\.z\.ai)`),
   },
   {
@@ -54,7 +51,7 @@ export const CODING_PLAN_PROVIDERS: readonly CodingPlanProviderEntry[] = [
     // 无法靠 base_url 自动区分——靠显式 codingPlanProvider === "zhipu_team" 路由，
     // 只能由用户手动选择。
     id: "zhipu_team",
-    label: "Zhipu GLM Team (智谱团队)",
+    label: "Zhipu GLM Team",
     pattern: null,
   },
   {
@@ -65,16 +62,11 @@ export const CODING_PLAN_PROVIDERS: readonly CodingPlanProviderEntry[] = [
     ),
   },
   {
-    id: "zenmux",
-    label: "ZenMux",
-    pattern: urlHostPattern(String.raw`zenmux\.ai`),
-  },
-  {
     // 火山方舟 Agent Plan / Coding Plan。base_url 形如
     // ark.cn-beijing.volces.com/api/plan[/v3]（Agent Plan）或
     // /api/coding[/v3]（Coding Plan）。
     id: "volcengine",
-    label: "火山方舟 (Volcengine)",
+    label: "Volcengine Ark",
     pattern: urlHostPattern(String.raw`volces\.com`, "/api/(?:plan|coding)"),
   },
   {
@@ -90,16 +82,6 @@ export const CODING_PLAN_PROVIDERS: readonly CodingPlanProviderEntry[] = [
     pattern: urlHostPattern(String.raw`opencode\.ai`, "/(?:zen|inference)/go"),
   },
   {
-    // Command Code 的余额与窗口接口由官方 CLI 使用，当前未公开文档化。
-    // Claude 使用 /provider，Codex 使用 /provider/v1。
-    id: "command_code",
-    label: "Command Code",
-    pattern: urlHostPattern(
-      String.raw`api\.commandcode\.ai`,
-      "/provider(?:[/?#]|\\s*$)",
-    ),
-  },
-  {
     // Ollama Cloud（GET https://ollama.com/api/balance，Bearer Key）。
     // 本地 localhost:11434 不命中。
     id: "ollama_cloud",
@@ -112,13 +94,6 @@ export const CODING_PLAN_PROVIDERS: readonly CodingPlanProviderEntry[] = [
     id: "mimo",
     label: "Xiaomi MiMo Token Plan",
     pattern: urlHostPattern(String.raw`token-plan-cn\.xiaomimimo\.com`),
-  },
-  {
-    // OpenKodo（GET https://api.openkodo.ai/api/plugin/usage，Bearer 推理 Key）。
-    // 旧域名 api.openkodo.dev 仍在服务，同一套账号。
-    id: "openkodo",
-    label: "OpenKodo",
-    pattern: urlHostPattern(String.raw`api\.openkodo\.(?:ai|dev)`),
   },
 ] as const;
 
@@ -207,8 +182,6 @@ export function extractBaseUrlForUsageDetection(
  * - 仅在 `meta.usage_script` 完全缺失时注入，不覆盖用户/UsageScriptModal 已有配置
  * - 所有 app 一视同仁：套餐额度只按 Key（智谱另看 host）查固定端点，与
  *   客户端协议、base_url 路径无关；凭据提取与后端 `resolve_usage_credentials` 对齐
- * - ZenMux 例外，仍只在 Claude 注入：它的查询直接 GET 用户填的 base_url，
- *   其他 app 的推理地址未验证能返回额度
  * - code 置空：Rust 端走专用 `coding_plan::get_coding_plan_quota`，不执行 JS 脚本
  */
 export function injectCodingPlanUsageScript<
@@ -225,7 +198,6 @@ export function injectCodingPlanUsageScript<
   );
   const codingPlanProvider = detectCodingPlanProvider(baseUrl);
   if (!codingPlanProvider) return provider;
-  if (codingPlanProvider === "zenmux" && appId !== "claude") return provider;
 
   return {
     ...provider,

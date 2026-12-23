@@ -553,6 +553,8 @@
       "quotaPaceDisplayHelp": "Escolha onde mostrar os indicadores de ritmo (Folgado, OK, Rápido, Muito rápido) e as marcas de tempo nas barras de cota.",
       "sidebarAndHeader": "Barra lateral e cabeçalho",
       "visibleApps": "Aplicativos exibidos na barra lateral",
+      "showMainlandServices": "Mostrar serviços da China continental",
+      "showMainlandServicesHelp": "Adiciona predefinições de provedores, opções de login e edições de aplicativos que funcionam na China continental, como Volcengine, Kimi (China) e a edição chinesa do WorkBuddy. Oculto por padrão. Os provedores e as contas que você já adicionou não são afetados.",
       "goToApps": "Abrir Aplicativos",
       "updates": "Novas versões dos seus aplicativos",
       "checkToolUpdates": "Procurar novas versões dos seus aplicativos ao iniciar",
@@ -659,8 +661,8 @@
         },
         "levelDesc": {
           "error": "Só erros críticos",
-          "warn": "Erros + avisos",
-          "info": "Informações gerais de operação (padrão)",
+          "warn": "Erros + avisos (padrão)",
+          "info": "Informações gerais de operação",
           "debug": "Informações detalhadas, incluindo fluxo SSE e solicitações/respostas",
           "trace": "Todos os logs, com o máximo de detalhe"
         }
@@ -838,8 +840,6 @@
       "missingUrl": "Informe a URL do servidor WebDAV",
       "presets": {
         "label": "Provedor",
-        "jianguoyun": "Jianguoyun",
-        "jianguoyunHint": "Gere uma “senha de aplicativo” nas configurações de segurança do Jianguoyun. Não use sua senha de login.",
         "nextcloud": "Nextcloud",
         "nextcloudHint": "Substitua your-server pelo seu domínio do Nextcloud e USERNAME pelo seu nome de usuário.",
         "synology": "Synology NAS",
@@ -909,12 +909,6 @@
         "minioHint": "Requer endpoint personalizado, ex.: http://minio.local:9000. A região pode ser 'us-east-1'.",
         "r2": "Cloudflare R2",
         "r2Hint": "Endpoint: https://<account_id>.r2.cloudflarestorage.com. Região: 'auto'.",
-        "oss": "Alibaba Cloud OSS",
-        "ossHint": "Endpoint: https://oss-<region>.aliyuncs.com. Região: cn-hangzhou, cn-shanghai etc.",
-        "cos": "Tencent Cloud COS",
-        "cosHint": "Endpoint: https://cos.<region>.myqcloud.com. Região: ap-guangzhou, ap-beijing etc.",
-        "obs": "Huawei OBS",
-        "obsHint": "Endpoint: https://obs.<region>.myhuaweicloud.com. Região: cn-north-4, cn-east-3 etc.",
         "custom": "Compatível com S3 (personalizado)",
         "customHint": "Qualquer serviço compatível com S3. Requer endpoint personalizado."
       },
@@ -1003,7 +997,8 @@
     },
     "autoReload": "Dados atualizados",
     "languageOptionChinese": "简体中文",
-    "languageOptionTraditionalChinese": "繁體中文",
+    "languageOptionTraditionalChinese": "繁體中文（台灣）",
+    "languageOptionHongKongChinese": "繁體中文（香港）",
     "languageOptionEnglish": "English",
     "languageOptionJapanese": "日本語",
     "languageOptionTurkish": "Türkçe",
@@ -1979,17 +1974,10 @@
     "providerKeyStatusLoading": "O estado do identificador do provedor ainda está carregando. Tente em instantes.",
     "getApiKey": "Obter chave de API",
     "presets": {
-      "ucloud": "Compshare",
-      "ucloudCoding": "Compshare Coding Plan",
-      "shengsuanyun": "Shengsuanyun",
-      "qiniu": "Qiniu",
       "doubaoseed": "Volcengine Doubao",
       "openrouter": "OpenRouter",
       "deepseek": "DeepSeek",
-      "together": "Together AI",
-      "tuzi": "Tu-zi",
-      "yylx": "YYLX",
-      "tokenfactory": "TokenFactory"
+      "together": "Together AI"
     },
     "parameterConfig": "Parâmetros - {{name}} *",
     "mainModel": "Modelo principal (opcional)",
@@ -2016,7 +2004,10 @@
       "apiKeyRequired": "Informe uma chave de API",
       "modelIdRequired": "Informe um ID de modelo",
       "modelIdDuplicate": "ID de modelo duplicado: {{model}}",
-      "contextWindowRequired": "Informe a janela de contexto"
+      "contextWindowRequired": "Informe a janela de contexto",
+      "websiteUrlInvalid": "Digite um endereço web válido",
+      "configRequired": "Digite a configuração",
+      "configInvalid": "A configuração não é um JSON válido: {{error}}"
     },
     "configJsonError": "Erro de formato no JSON de configuração; verifique a sintaxe",
     "configTomlError": "Erro de formato em config.toml; verifique a sintaxe",

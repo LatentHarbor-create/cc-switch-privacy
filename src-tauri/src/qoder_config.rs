@@ -34,30 +34,15 @@ impl QoderEdition {
     }
 }
 
-/// 设备上选中的版本；没选过时按界面语言（中文用国内版），与前端 `qoderEdition` 一致。
+/// 设备上选中的版本；没选过时用国际版，与前端 `qoderEdition` 一致。
 pub fn current_edition() -> QoderEdition {
     edition_for(&crate::settings::get_settings())
 }
 
-/// 设置里没选版本时，中文界面默认国内版，其余默认国际版。没设过界面语言（首次安装）时
-/// 按系统区域判断，和前端 `getInitialLanguage`、托盘一致；否则中文系统的界面显示国内版，
-/// 后端却读写国际版的目录。
+/// Privacy fork: the international edition is the default in every interface language; the China
+/// edition is only used after the user picks it.
 pub fn edition_for(settings: &crate::settings::AppSettings) -> QoderEdition {
-    settings.qoder_edition.unwrap_or_else(|| {
-        let language = settings
-            .language
-            .clone()
-            .unwrap_or_else(|| crate::tray::detect_system_tray_language().to_string());
-        default_edition_for_language(&language)
-    })
-}
-
-fn default_edition_for_language(language: &str) -> QoderEdition {
-    if language.to_ascii_lowercase().starts_with("zh") {
-        QoderEdition::Cn
-    } else {
-        QoderEdition::Global
-    }
+    settings.qoder_edition.unwrap_or(QoderEdition::Global)
 }
 
 pub(crate) fn settings_write_lock(edition: QoderEdition) -> &'static Mutex<()> {
@@ -202,19 +187,16 @@ mod tests {
     use super::*;
 
     #[test]
-    fn qoder_edition_defaults_follow_the_interface_language() {
-        let mut settings = crate::settings::AppSettings {
-            language: Some("zh-TW".into()),
-            ..Default::default()
-        };
-        assert_eq!(edition_for(&settings), QoderEdition::Cn);
-        settings.language = Some("en".into());
-        assert_eq!(edition_for(&settings), QoderEdition::Global);
-        settings.qoder_edition = Some(QoderEdition::Cn);
-        assert_eq!(edition_for(&settings), QoderEdition::Cn);
-        // 没设过界面语言时按系统区域（和前端、托盘一致）
-        assert_eq!(default_edition_for_language("zh"), QoderEdition::Cn);
-        assert_eq!(default_edition_for_language("ja"), QoderEdition::Global);
+    fn qoder_edition_defaults_to_international_in_every_language() {
+        for language in [None, Some("zh"), Some("zh-CN"), Some("zh-TW"), Some("en")] {
+            let mut settings = crate::settings::AppSettings {
+                language: language.map(str::to_string),
+                ..Default::default()
+            };
+            assert_eq!(edition_for(&settings), QoderEdition::Global, "{language:?}");
+            settings.qoder_edition = Some(QoderEdition::Cn);
+            assert_eq!(edition_for(&settings), QoderEdition::Cn, "{language:?}");
+        }
     }
 
     #[test]

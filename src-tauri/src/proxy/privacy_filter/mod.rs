@@ -24,6 +24,7 @@
 //! 整文件重写还会把占位符写回用户的真实文件。工具结果可由 `tool_results` 子开关单独打开。
 
 mod pii;
+mod pii_intl;
 mod secrets;
 
 use secrets::SecretDetector;
@@ -81,6 +82,15 @@ const PLACEHOLDERS_ZH_TW: Placeholders = Placeholders {
     secret: "[金鑰]",
 };
 
+const PLACEHOLDERS_ZH_HK: Placeholders = Placeholders {
+    email: "[電郵]",
+    phone: "[電話]",
+    id_card: "[身份證]",
+    bank_card: "[銀行卡]",
+    ip: "[IP]",
+    secret: "[密鑰]",
+};
+
 const PLACEHOLDERS_EN: Placeholders = Placeholders {
     email: "[EMAIL]",
     phone: "[PHONE]",
@@ -114,6 +124,7 @@ impl Placeholders {
         match language {
             "zh" => &PLACEHOLDERS_ZH,
             "zh-TW" => &PLACEHOLDERS_ZH_TW,
+            "zh-HK" => &PLACEHOLDERS_ZH_HK,
             "ja" => &PLACEHOLDERS_JA,
             "tr" => &PLACEHOLDERS_TR,
             _ => &PLACEHOLDERS_EN,

@@ -48,18 +48,12 @@ const CODING_PLAN_URLS: &[&str] = &[
     "https://api.minimax.io/anthropic",
     "https://api.minimax.cn/v1",
     "https://api.minimax.cn.example.com/v1",
-    "https://zenmux.ai/api/anthropic",
     "https://ark.cn-beijing.volces.com/api/plan/v3",
     "https://ark.cn-beijing.volces.com/api/coding",
     "https://ark.cn-beijing.volces.com/api/v3",
     "https://opencode.ai/zen/go/v1",
     "https://opencode.ai/inference/go/anthropic",
     "https://opencode.ai/zen/v1",
-    "https://api.commandcode.ai/provider",
-    "https://api.commandcode.ai/provider/v1",
-    // /providers continues past the /provider path boundary, so detection
-    // must return null (same rule as the frontend regex).
-    "https://api.commandcode.ai/providers",
     "https://ollama.com",
     "https://ollama.com/v1",
     // Local Ollama has no plan quota; a look-alike host or ollama.com in a
@@ -71,12 +65,6 @@ const CODING_PLAN_URLS: &[&str] = &[
     "https://token-plan-cn.xiaomimimo.com/v1",
     // MiMo pay-as-you-go uses a different key and is a balance provider, not a plan.
     "https://api.xiaomimimo.com/anthropic",
-    "https://api.openkodo.ai",
-    "https://api.openkodo.ai/v1",
-    // The pre-rename host still serves the same accounts.
-    "https://api.openkodo.dev/v1",
-    "https://openkodo.ai",
-    "https://relay.example.com/api.openkodo.ai/v1",
     "https://api.openai.com/v1",
     // Hosts are matched on label boundaries (port and trailing dot allowed);
     // a plan host inside a relay's path or query, or a look-alike suffix, is not.
@@ -85,9 +73,7 @@ const CODING_PLAN_URLS: &[&str] = &[
     "https://relay.example.com/api.kimi.com/coding/v1",
     "https://relay.example.com/v1?upstream=https://open.bigmodel.cn",
     "https://api.z.ai.relay.example.com/api/anthropic",
-    "https://zenmux.example.com/api",
     "https://relay.example.com/ark.cn-beijing.volces.com/api/plan/v3",
-    "https://relay.example.com/api.commandcode.ai/provider",
     // A schemeless URL carrying a plan URL in its query is the relay, not the plan.
     "relay.example.com/v1?upstream=https://api.kimi.com/coding",
     "api.kimi.com/v1?next=https://relay.example.com/coding",
@@ -105,16 +91,6 @@ const BALANCE_URLS: &[&str] = &[
     "https://api.novita.ai/openai",
     "https://api.xiaomimimo.com/anthropic",
     "https://api.xiaomimimo.com/v1",
-    // 88API answers on 88api.ai and on its mainland China domain 88api.net,
-    // over HTTPS only.
-    "https://api.88api.ai",
-    "https://api.88api.net/v1",
-    "https://88api.net./v1",
-    "HTTPS://API.88API.NET:443/v1",
-    "http://api.88api.net/v1",
-    "https://88api.net.example.com/v1",
-    "https://example.com/88api.net/v1",
-    "api.88api.net/v1",
     // The MiMo Token Plan host takes a tp- key that cannot read the account balance.
     "https://token-plan-cn.xiaomimimo.com/v1",
     "HTTPS://API.DEEPSEEK.COM:443/v1",

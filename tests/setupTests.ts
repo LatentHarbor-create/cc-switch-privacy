@@ -1,15 +1,20 @@
 import "@testing-library/jest-dom";
-import { afterAll, afterEach, beforeAll, vi } from "vitest";
+import { afterAll, afterEach, beforeAll, beforeEach, vi } from "vitest";
 import { cleanup } from "@testing-library/react";
 import i18n from "i18next";
 import { initReactI18next } from "react-i18next";
 import { server } from "./msw/server";
 import { resetProviderState } from "./msw/state";
 import "./msw/tauriMocks";
+import { setMainlandServicesShown } from "@/lib/mainlandServices";
 
 // A request without a handler fails the test that made it, instead of only
 // logging while the component quietly takes its error path.
 const unhandledRequests: string[] = [];
+
+// The upstream tests expect every preset and edition. The hidden default is
+// covered by tests/privacy/mainlandServices.test.tsx.
+beforeEach(() => setMainlandServicesShown(true));
 
 beforeAll(async () => {
   server.listen({

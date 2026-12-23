@@ -159,7 +159,7 @@ describe("UsageDashboard (smoke)", () => {
     });
     render(
       <QueryClientProvider client={client}>
-        <UsageDashboard refreshIntervalMs={5000} />
+        <UsageDashboard sessionAutoSyncEnabled refreshIntervalMs={5000} />
       </QueryClientProvider>,
     );
     await act(() => vi.advanceTimersByTimeAsync(10));
@@ -180,7 +180,7 @@ describe("UsageDashboard (smoke)", () => {
     });
     render(
       <QueryClientProvider client={client}>
-        <UsageDashboard refreshIntervalMs={5000} />
+        <UsageDashboard sessionAutoSyncEnabled refreshIntervalMs={5000} />
       </QueryClientProvider>,
     );
     await act(() => vi.advanceTimersByTimeAsync(10));

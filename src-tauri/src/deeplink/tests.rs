@@ -571,22 +571,12 @@ fn deeplink_coding_plan_auto_detection_rules() {
             .enabled
     );
 
-    // 非套餐地址与非 Claude 下的 ZenMux 保持关闭
+    // 非套餐地址保持关闭
     assert!(imported_usage_script(
         AppType::Claude,
         &plan_request("claude", "https://api.example.com/v1"),
     )
     .is_none());
-    assert!(imported_usage_script(
-        AppType::Codex,
-        &plan_request("codex", "https://zenmux.ai/api/v1"),
-    )
-    .is_none());
-    assert!(imported_usage_script(
-        AppType::Claude,
-        &plan_request("claude", "https://zenmux.ai/api/anthropic"),
-    )
-    .is_some());
 }
 
 // =============================================================================

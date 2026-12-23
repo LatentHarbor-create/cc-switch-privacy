@@ -1,0 +1,105 @@
+# Manual only. Builds the portable Windows version of the commit it is started on,
+# checks that it starts without any network connection, and puts it in a draft
+# release. Nobody can see or download a draft until it is published by hand.
+name: Release (Windows portable, manual)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: windows-2025
+    timeout-minutes: 60
+    outputs:
+      version: ${{ steps.package.outputs.version }}
+    steps:
+      - uses: actions/checkout@v6
+      - name: Exclude build folders from Windows Defender
+        continue-on-error: true
+        shell: pwsh
+        run: Add-MpPreference -ExclusionPath "${{ github.workspace }}", "$env:USERPROFILE\.cargo"
+      - uses: Swatinem/rust-cache@6323deb102c322ba6fcbdcafc7e3dddab59af2b6 # v2.9.2
+        with:
+          workspaces: src-tauri -> target
+      - name: Install frontend dependencies
+        shell: pwsh
+        run: |
+          npm install --global pnpm@10.12.3
+          pnpm install --frozen-lockfile
+      - name: Build the app
+        run: pnpm tauri build --no-bundle
+
+      # The name is also built by portable_zip_url in src-tauri/src/commands/misc.rs.
+      - name: Package
+        id: package
+        shell: pwsh
+        run: |
+          $version = (Get-Content package.json -Raw | ConvertFrom-Json).version
+          $name = "CC-Switch-Privacy-v$version-Windows-Portable"
+          $dir = New-Item -ItemType Directory -Force "portable"
+          Copy-Item src-tauri/target/release/cc-switch.exe, LICENSE $dir
+          Set-Content "$dir/portable.ini" "# CC Switch Privacy portable build marker", "portable=true" -Encoding utf8
+          New-Item -ItemType Directory -Force assets | Out-Null
+          Compress-Archive -Path "$dir/*" -DestinationPath "assets/$name.zip"
+          $hash = (Get-FileHash "assets/$name.zip" -Algorithm SHA256).Hash.ToLower()
+          Set-Content "assets/$name.zip.sha256" "$hash  $name.zip" -Encoding ascii
+          "version=$version" >> $env:GITHUB_OUTPUT
+
+      - name: Start the packaged app and record its connections
+        shell: pwsh
+        run: |
+          Expand-Archive (Get-Item assets/*.zip) -DestinationPath unpacked
+          ./scripts/check-windows-startup.ps1 -Exe unpacked/cc-switch.exe
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: startup-check
+          path: startup-check
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        with:
+          name: assets
+          path: assets
+          if-no-files-found: error
+          retention-days: 7
+
+  draft:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      id-token: write
+      attestations: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      TAG: v${{ needs.build.outputs.version }}
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/download-artifact@v4
+        with:
+          name: assets
+          path: assets
+      # Lets anyone check that the zip was built here from this source:
+      #   gh attestation verify <zip> -R LatentHarbor-create/cc-switch-privacy
+      # GitHub offers this to private repositories only on paid plans.
+      - uses: actions/attest-build-provenance@v4
+        if: ${{ !github.event.repository.private }}
+        with:
+          subject-path: assets/*.zip
+      - name: Create the draft
+        run: |
+          {
+            cat .github/release-notes.md
+            printf '\n**SHA-256**\n\n```\n%s\n```\n' "$(cat assets/*.sha256)"
+          } > notes.md
+          gh release create "$TAG" assets/* --draft --target "$GITHUB_SHA" \
+            --title "CC Switch Privacy $TAG" --notes-file notes.md

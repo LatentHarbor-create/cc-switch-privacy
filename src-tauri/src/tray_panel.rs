@@ -321,7 +321,7 @@ impl PanelTexts {
                 pace_fast: "時間経過 {elapsed}%（ペースより {diff}% 超過・急消費）",
                 pace_on_pace: "時間経過 {elapsed}%（ペース通り）",
             },
-            "zh-TW" => Self {
+            "zh-TW" | "zh-HK" => Self {
                 switch_provider: "切換供應商",
                 search_placeholder: "搜尋供應商…",
                 in_use: "使用中",
@@ -331,7 +331,7 @@ impl PanelTexts {
                 settings: "設定",
                 lightweight_mode: "輕量模式",
                 open_panel: "開啟快捷面板",
-                config_tab: "配置",
+                config_tab: "組態",
                 usage_tab: "用量",
                 resets_in: "{when}後重置",
                 duration_days: "{n}天",

@@ -49,8 +49,11 @@ pub enum WorkBuddyEdition {
     Cn,
 }
 
-/// 主页面显示的应用配置。缺省值与前端 `DEFAULT_VISIBLE_APPS` 一致（全部显示），
-/// 否则应用页开关显示为开、托盘却不列这个应用
+/// 主页面显示的应用配置。缺省值与前端 `DEFAULT_VISIBLE_APPS` 一致，
+/// 否则应用页开关显示为开、托盘却不列这个应用。
+///
+/// Privacy fork: only the widely used international tools are on by default. An app that is off
+/// is also not read at startup (see `startup_reads_app` in lib.rs).
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct VisibleApps {
@@ -69,33 +72,33 @@ pub struct VisibleApps {
     pub gemini: bool,
     #[serde(default = "default_true")]
     pub grokbuild: bool,
-    #[serde(default = "default_true")]
+    #[serde(default)]
     pub opencode: bool,
-    #[serde(default = "default_true")]
+    #[serde(default)]
     pub openclaw: bool,
-    #[serde(default = "default_true")]
+    #[serde(default)]
     pub hermes: bool,
     #[serde(default = "default_true")]
     pub pi: bool,
-    #[serde(default = "default_true")]
+    #[serde(default)]
     pub omp: bool,
-    #[serde(default = "default_true")]
+    #[serde(default)]
     pub mcode: bool,
-    #[serde(default = "default_true")]
+    #[serde(default)]
     pub kimi: bool,
-    #[serde(default = "default_true")]
+    #[serde(default)]
     pub dsh: bool,
     #[serde(default = "default_true")]
     pub agy: bool,
-    #[serde(default = "default_true")]
+    #[serde(default)]
     pub copilot: bool,
-    #[serde(default = "default_true")]
+    #[serde(default)]
     pub workbuddy: bool,
-    #[serde(default = "default_true")]
+    #[serde(default)]
     pub codebuddy: bool,
-    #[serde(default = "default_true")]
+    #[serde(default)]
     pub zcode: bool,
-    #[serde(default = "default_true")]
+    #[serde(default)]
     pub qoder: bool,
 }
 
@@ -107,20 +110,20 @@ impl Default for VisibleApps {
             codex: true,
             gemini: true,
             grokbuild: true,
-            opencode: true,
-            openclaw: true,
-            hermes: true,
+            opencode: false,
+            openclaw: false,
+            hermes: false,
             pi: true,
-            mcode: true,
-            kimi: true,
-            dsh: true,
+            mcode: false,
+            kimi: false,
+            dsh: false,
             agy: true,
-            omp: true,
-            copilot: true,
-            workbuddy: true,
-            codebuddy: true,
-            zcode: true,
-            qoder: true,
+            omp: false,
+            copilot: false,
+            workbuddy: false,
+            codebuddy: false,
+            zcode: false,
+            qoder: false,
         }
     }
 }
@@ -548,7 +551,7 @@ pub struct UsageDisplaySettings {
 /// 界面支持的语言，顺序同设置页下拉。前端 `src/i18n/languages.ts` 的 `LANGUAGES`
 /// 由 `tray::tests::languages_match_shared_fixture` 生成的 `tests/config/languages.json` 比对。
 pub(crate) const LANGUAGES: &[&str] = &[
-    "zh", "zh-TW", "en", "de", "es", "fr", "ja", "ko", "pt", "ru", "tr",
+    "en", "es", "fr", "pt", "ru", "de", "ja", "tr", "ko", "zh-TW", "zh-HK", "zh",
 ];
 
 /// 应用设置结构
@@ -728,6 +731,10 @@ pub struct AppSettings {
     pub allow_remote_proxy_clients: bool,
 
     // ===== 主页面显示的应用 =====
+    /// Show presets, sign-in options and app editions that run in mainland China
+    /// (interface only, off by default)
+    #[serde(default)]
+    pub show_mainland_services: bool,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub visible_apps: Option<VisibleApps>,
     /// 应用页和侧栏的应用顺序（应用 ID）。缺的应用由前端按默认顺序插回，不认识的忽略
@@ -888,7 +895,8 @@ fn default_minimize_to_tray_on_close() -> bool {
 }
 
 fn default_session_auto_sync_enabled() -> bool {
-    true
+    // Privacy fork: reading the local conversation logs in the background is opt-in.
+    false
 }
 
 fn default_session_content_search_enabled() -> bool {
@@ -913,7 +921,7 @@ impl Default for AppSettings {
             usage_confirmed: None,
             usage_dashboard_refresh_interval_ms: None,
             usage_display: None,
-            session_auto_sync_enabled: true,
+            session_auto_sync_enabled: false,
             session_content_search_enabled: false,
             enable_failover_toggle: false,
             show_profile_switcher: false,
@@ -943,6 +951,7 @@ impl Default for AppSettings {
             quota_pace_display: None,
             official_quota_manual_only: true,
             allow_remote_proxy_clients: false,
+            show_mainland_services: false,
             visible_apps: None,
             app_order: None,
             preferred_cli_paths: Default::default(),
@@ -2331,12 +2340,37 @@ mod tests {
     }
 
     #[test]
-    fn visible_apps_defaults_show_every_app_like_the_frontend() {
-        // 前端 `DEFAULT_VISIBLE_APPS` 全部为 true；没保存过 / 旧设置缺字段时托盘要跟应用页开关一致
+    fn visible_apps_defaults_match_the_frontend() {
+        // 前端 `DEFAULT_VISIBLE_APPS` 是同一份名单；没保存过 / 旧设置缺字段时托盘要跟应用页开关一致
         let missing: VisibleApps =
             serde_json::from_value(serde_json::json!({})).expect("visible apps");
         assert_eq!(missing, VisibleApps::default());
-        assert!(AppType::all().all(|app| missing.is_visible(&app)));
+        let mut shown: Vec<_> = AppType::all()
+            .filter(|app| missing.is_visible(app))
+            .map(|app| app.as_str().to_string())
+            .collect();
+        shown.sort();
+        assert_eq!(
+            shown,
+            [
+                "agy",
+                "claude",
+                "claude-desktop",
+                "codex",
+                "gemini",
+                "grokbuild",
+                "pi"
+            ]
+        );
+    }
+
+    #[test]
+    fn background_conversation_scan_is_opt_in() {
+        assert!(!AppSettings::default().session_auto_sync_enabled);
+        let missing: AppSettings = serde_json::from_str("{}").unwrap();
+        assert!(!missing.session_auto_sync_enabled);
+        let on: AppSettings = serde_json::from_str(r#"{"sessionAutoSyncEnabled":true}"#).unwrap();
+        assert!(on.session_auto_sync_enabled);
     }
 
     #[test]

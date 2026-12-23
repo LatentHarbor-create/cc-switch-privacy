@@ -139,6 +139,7 @@ import { invalidatePiProviderCaches, usePiCurrentState } from "@/lib/query/pi";
 import { refreshAdditiveLiveState } from "@/lib/query/additiveLiveState";
 import OpenClawHealthBanner from "@/components/openclaw/OpenClawHealthBanner";
 import { DEFAULT_VISIBLE_APPS, orderAppIds } from "@/config/appConfig";
+import { setMainlandServicesShown } from "@/lib/mainlandServices";
 import { qoderEdition, qoderToolId } from "@/config/qoder";
 import { DesktopAppRestartHost } from "@/components/shell/DesktopAppRestartHost";
 import { EditProviderHost } from "@/components/providers/EditProviderHost";
@@ -327,11 +328,14 @@ function App() {
     );
   };
 
+  // Not before the settings arrive: the defaults hide apps the user may have turned
+  // on, and the app that was open last would be forgotten.
+  const settingsLoaded = settingsData !== undefined;
   useEffect(() => {
-    if (!visibleApps[activeApp]) {
+    if (settingsLoaded && !visibleApps[activeApp]) {
       setActiveApp(getFirstVisibleApp());
     }
-  }, [visibleApps, activeApp]);
+  }, [settingsLoaded, visibleApps, activeApp]);
 
   // 启动后把其他可见应用的供应商列表预取进缓存：第一次切过去直接有数据，不先画骨架
   const providersPrefetchedRef = useRef(false);
@@ -344,6 +348,12 @@ function App() {
       }
     }
   }, [settingsData, visibleApps, activeApp, queryClient]);
+
+  // "Show mainland China services" (off by default)
+  useEffect(() => {
+    if (settingsData)
+      setMainlandServicesShown(settingsData.showMainlandServices === true);
+  }, [settingsData]);
 
   // 「启动时检查应用更新」（默认关）：打开了才在后台查一次，查到新版本侧栏「应用」上出现圆点
   const checkToolUpdatesOnStartup =

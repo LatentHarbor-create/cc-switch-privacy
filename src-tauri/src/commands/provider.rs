@@ -642,42 +642,6 @@ fn resolve_native_credentials(app_type: &AppType, provider: Option<&Provider>) -
         .unwrap_or_default()
 }
 
-fn resolve_coding_plan_credentials(
-    app_type: &AppType,
-    provider: Option<&Provider>,
-    usage_script: Option<&crate::provider::UsageScript>,
-) -> (String, String) {
-    let is_zenmux = usage_script
-        .and_then(|s| s.coding_plan_provider.as_deref())
-        .map(|provider| provider.eq_ignore_ascii_case("zenmux"))
-        .unwrap_or(false);
-
-    if !is_zenmux {
-        return resolve_native_credentials(app_type, provider);
-    }
-
-    let script_base_url = usage_script
-        .and_then(|s| s.base_url.as_deref())
-        .unwrap_or("")
-        .trim_end_matches('/')
-        .to_string();
-    let script_api_key = usage_script
-        .and_then(|s| s.api_key.as_deref())
-        .unwrap_or("")
-        .to_string();
-
-    if !script_base_url.is_empty() && !script_api_key.is_empty() {
-        return (script_base_url, script_api_key);
-    }
-
-    let native = resolve_native_credentials(app_type, provider);
-    if !native.0.is_empty() && !native.1.is_empty() {
-        native
-    } else {
-        (script_base_url, script_api_key)
-    }
-}
-
 async fn query_provider_usage_inner(
     state: &AppState,
     copilot_state: &CopilotAuthState,
@@ -742,8 +706,7 @@ async fn query_provider_usage_inner(
 
     // ── Coding Plan 专用路径 ──
     if template_type == TEMPLATE_TYPE_TOKEN_PLAN {
-        let (base_url, api_key) =
-            resolve_coding_plan_credentials(&app_type, provider, usage_script);
+        let (base_url, api_key) = resolve_native_credentials(&app_type, provider);
 
         // 火山方舟用账号 AK/SK 签名查询用量（存于 usage_script，与推理 api_key 分离）；
         // 其他供应商为 None，service 层沿用 api_key。
@@ -787,19 +750,6 @@ async fn query_provider_usage_inner(
             });
         }
 
-        // ZenMux 的 tier 携带 USD 额度信息，需要编码为 JSON extra
-        let has_usd = quota
-            .tiers
-            .first()
-            .map(|t| t.used_value_usd.is_some())
-            .unwrap_or(false);
-        let plan_label = quota
-            .credential_message
-            .as_deref()
-            .and_then(|msg| msg.split(' ').next())
-            .map(|tier| format!("ZenMux·{}", tier.to_uppercase()));
-        let mut first_tier = true;
-
         let data: Vec<crate::provider::UsageData> = quota
             .tiers
             .iter()
@@ -807,26 +757,6 @@ async fn query_provider_usage_inner(
                 let total = 100.0;
                 let used = tier.utilization;
                 let remaining = total - used;
-                let extra = if has_usd {
-                    let mut extra_json = serde_json::json!({
-                        "resetsAt": tier.resets_at,
-                    });
-                    if let Some(v) = tier.used_value_usd {
-                        extra_json["usedValueUsd"] = serde_json::json!(v);
-                    }
-                    if let Some(v) = tier.max_value_usd {
-                        extra_json["maxValueUsd"] = serde_json::json!(v);
-                    }
-                    if first_tier {
-                        if let Some(ref label) = plan_label {
-                            extra_json["planLabel"] = serde_json::json!(label);
-                        }
-                        first_tier = false;
-                    }
-                    Some(extra_json.to_string())
-                } else {
-                    tier.resets_at.clone()
-                };
                 crate::provider::UsageData {
                     pace_window: tier.pace_window,
                     plan_name: Some(tier.name.clone()),
@@ -836,7 +766,7 @@ async fn query_provider_usage_inner(
                     unit: Some("%".to_string()),
                     is_valid: Some(true),
                     invalid_message: None,
-                    extra,
+                    extra: tier.resets_at.clone(),
                 }
             })
             .collect();
@@ -1282,34 +1212,10 @@ mod import_claude_desktop_tests {
 
 #[cfg(test)]
 mod native_query_credentials_tests {
-    use super::{resolve_coding_plan_credentials, resolve_native_credentials};
+    use super::resolve_native_credentials;
     use crate::app_config::AppType;
-    use crate::provider::{Provider, UsageScript};
+    use crate::provider::Provider;
     use serde_json::json;
-
-    fn usage_script(
-        coding_plan_provider: Option<&str>,
-        base_url: Option<&str>,
-        api_key: Option<&str>,
-    ) -> UsageScript {
-        UsageScript {
-            enabled: true,
-            language: "javascript".to_string(),
-            code: String::new(),
-            timeout: Some(10),
-            api_key: api_key.map(str::to_string),
-            base_url: base_url.map(str::to_string),
-            access_token: None,
-            user_id: None,
-            template_type: Some("token_plan".to_string()),
-            auto_query_interval: None,
-            coding_plan_provider: coding_plan_provider.map(str::to_string),
-            access_key_id: None,
-            secret_access_key: None,
-            team_organization_id: None,
-            team_project_id: None,
-        }
-    }
 
     #[test]
     fn resolve_native_credentials_reads_codex_or_empty_when_missing() {
@@ -1334,51 +1240,6 @@ mod native_query_credentials_tests {
         assert_eq!(
             resolve_native_credentials(&AppType::Codex, None),
             (String::new(), String::new())
-        );
-    }
-
-    #[test]
-    fn resolve_coding_plan_credentials_prefers_script_and_falls_back_to_provider() {
-        let provider = Provider::with_id(
-            "test".to_string(),
-            "Test".to_string(),
-            json!({
-                "env": {
-                    "ANTHROPIC_BASE_URL": "https://provider.zenmux.example/v1",
-                    "ANTHROPIC_AUTH_TOKEN": "sk-provider"
-                }
-            }),
-            None,
-        );
-        let with_script_key = usage_script(
-            Some("zenmux"),
-            Some("https://script.zenmux.example/api/usage/"),
-            Some("sk-script"),
-        );
-        assert_eq!(
-            resolve_coding_plan_credentials(
-                &AppType::Claude,
-                Some(&provider),
-                Some(&with_script_key)
-            ),
-            (
-                "https://script.zenmux.example/api/usage".to_string(),
-                "sk-script".to_string()
-            )
-        );
-
-        let without_script_key =
-            usage_script(Some("zenmux"), Some("https://script.zenmux.example"), None);
-        assert_eq!(
-            resolve_coding_plan_credentials(
-                &AppType::Claude,
-                Some(&provider),
-                Some(&without_script_key)
-            ),
-            (
-                "https://provider.zenmux.example/v1".to_string(),
-                "sk-provider".to_string()
-            )
         );
     }
 }

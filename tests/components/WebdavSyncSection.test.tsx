@@ -798,9 +798,8 @@ describe("WebdavSyncSection", () => {
     });
 
     it.each([
-      ["https://oss-cn-hangzhou.aliyuncs.com", "s3-oss"],
-      ["https://cos.ap-guangzhou.myqcloud.com", "s3-cos"],
-      ["https://obs.cn-north-4.myhuaweicloud.com", "s3-obs"],
+      ["https://0123456789abcdef.r2.cloudflarestorage.com", "s3-r2"],
+      ["https://s3.us-east-1.amazonaws.com", "aws-s3"],
       ["https://minio.internal:9000", "s3-custom"],
     ])("restores the preset for %s", (endpoint, expected) => {
       renderSection(undefined, { ...baseS3Config, endpoint });
@@ -827,11 +826,11 @@ describe("WebdavSyncSection", () => {
     it("falls back to the endpoint when the saved preset is unknown", () => {
       renderSection(undefined, {
         ...baseS3Config,
-        endpoint: "https://oss-cn-hangzhou.aliyuncs.com",
+        endpoint: "https://0123456789abcdef.r2.cloudflarestorage.com",
         preset: "s3-from-a-newer-version",
       });
 
-      expect(s3PresetSelect().value).toBe("s3-oss");
+      expect(s3PresetSelect().value).toBe("s3-r2");
     });
 
     it("saves the selected preset so it survives reopening", async () => {
@@ -858,14 +857,14 @@ describe("WebdavSyncSection", () => {
           <WebdavSyncSection
             s3Config={{
               ...baseS3Config,
-              endpoint: "https://oss-cn-hangzhou.aliyuncs.com",
-              preset: "s3-oss",
+              endpoint: "https://minio.internal:9000",
+              preset: "s3-minio",
             }}
           />
         </QueryClientProvider>,
       );
 
-      expect(s3PresetSelect().value).toBe("s3-oss");
+      expect(s3PresetSelect().value).toBe("s3-minio");
     });
   });
 

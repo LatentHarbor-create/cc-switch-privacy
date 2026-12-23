@@ -235,6 +235,17 @@ export function GeneralSection({
             }
           />
           <SettingsSwitchRow
+            label={t("settings.general.showMainlandServices")}
+            help={{
+              title: t("settings.general.showMainlandServices"),
+              body: t("settings.general.showMainlandServicesHelp"),
+            }}
+            checked={settings.showMainlandServices ?? false}
+            onCheckedChange={(value) =>
+              void onAutoSave({ showMainlandServices: value })
+            }
+          />
+          <SettingsSwitchRow
             label={t("settings.appVisibility.showProfileSwitcher")}
             help={{
               title: t("settings.appVisibility.showProfileSwitcher"),

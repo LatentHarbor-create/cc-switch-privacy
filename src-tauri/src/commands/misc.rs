@@ -80,18 +80,103 @@ pub async fn copy_text_to_clipboard(text: String) -> Result<bool, String> {
     .map_err(|e| format!("剪贴板任务执行失败: {e}"))?
 }
 
-/// This build has no release channel yet, and upstream's downloads are a different app.
+/// Releases of this project. The app never looks on its own: the About page calls
+/// [`check_app_release`] when the user clicks "Check for updates".
+const RELEASES_API: &str =
+    "https://api.github.com/repos/LatentHarbor-create/cc-switch-privacy/releases/latest";
+const RELEASES_PAGE: &str = "https://github.com/LatentHarbor-create/cc-switch-privacy/releases";
+
+#[derive(Debug, PartialEq, serde::Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct AppRelease {
+    version: String,
+    notes: Option<String>,
+    published_at: Option<String>,
+}
+
+/// The newest published release, or `None` when this version is current.
+#[tauri::command]
+pub async fn check_app_release(handle: AppHandle) -> Result<Option<AppRelease>, String> {
+    let response = crate::proxy::http_client::get()
+        .get(RELEASES_API)
+        .header("Accept", "application/vnd.github+json")
+        .header("User-Agent", "cc-switch-privacy")
+        .timeout(std::time::Duration::from_secs(20))
+        .send()
+        .await
+        .map_err(|e| format!("无法连接 GitHub: {}", e.without_url()))?;
+    let status = response.status();
+    if status == reqwest::StatusCode::NOT_FOUND {
+        return Err("还没有发布任何版本".to_string());
+    }
+    if !status.is_success() {
+        return Err(format!("GitHub 返回 HTTP {status}"));
+    }
+    let release: serde_json::Value = response
+        .json()
+        .await
+        .map_err(|e| format!("无法读取发布信息: {}", e.without_url()))?;
+    newer_release(&release, &handle.package_info().version.to_string())
+}
+
+fn newer_release(release: &serde_json::Value, current: &str) -> Result<Option<AppRelease>, String> {
+    let text = |key: &str| {
+        release
+            .get(key)
+            .and_then(|value| value.as_str())
+            .map(str::to_string)
+    };
+    let version = text("tag_name")
+        .and_then(|tag| release_version(&tag).map(str::to_string))
+        .ok_or("发布信息里没有版本号")?;
+    match tool_version::compare_semver(current, &version) {
+        Some(std::cmp::Ordering::Less) => Ok(Some(AppRelease {
+            version,
+            notes: text("body").filter(|notes| !notes.trim().is_empty()),
+            published_at: text("published_at"),
+        })),
+        Some(_) => Ok(None),
+        None => Err("发布信息里没有版本号".to_string()),
+    }
+}
+
+/// The version without its `v`, or `None` for anything that is not a version.
+fn release_version(tag: &str) -> Option<&str> {
+    let version = tag.trim().trim_start_matches('v');
+    (version.starts_with(|c: char| c.is_ascii_digit())
+        && version
+            .chars()
+            .all(|c| c.is_ascii_alphanumeric() || matches!(c, '.' | '-' | '+')))
+    .then_some(version)
+}
+
+/// Named by .github/workflows/release.yml.
+fn portable_zip_url(version: &str) -> Option<String> {
+    let version = release_version(version)?;
+    Some(format!(
+        "{RELEASES_PAGE}/download/v{version}/CC-Switch-Privacy-v{version}-Windows-Portable.zip"
+    ))
+}
+
+/// This build cannot install updates itself; see `app_update::UPDATES_CONFIGURED`.
 #[tauri::command]
 pub async fn check_for_updates(_handle: AppHandle) -> Result<bool, String> {
     Err("This build has no update channel".to_string())
 }
 
+/// Opens the download in the browser. The app does not replace its own file: antivirus programs
+/// tend to block that.
 #[tauri::command]
 pub async fn open_portable_update_download(
-    _handle: AppHandle,
-    _version: String,
+    handle: AppHandle,
+    version: String,
 ) -> Result<bool, String> {
-    Err("This build has no update channel".to_string())
+    let zip = (cfg!(all(windows, target_arch = "x86_64")) && crate::app_update::is_portable())
+        .then(|| portable_zip_url(&version))
+        .flatten();
+    let url = zip.unwrap_or_else(|| RELEASES_PAGE.to_string());
+    crate::host_open::open_url(&handle, &url).map_err(|e| format!("打开更新页面失败: {e}"))?;
+    Ok(true)
 }
 
 /// 判断是否为便携版（绿色版）运行
@@ -413,7 +498,10 @@ fn tool_env_type_and_wsl_distro(_tool: &str) -> (String, Option<String>) {
 pub async fn get_tool_versions(
     tools: Option<Vec<String>>,
     wsl_shell_by_tool: Option<HashMap<String, WslShellPreferenceInput>>,
+    check_latest: Option<bool>,
 ) -> Result<Vec<ToolVersion>, String> {
+    // Privacy fork: without this flag nothing goes online.
+    let check_latest = check_latest.unwrap_or(false);
     let requested: Vec<&str> = match tools.as_deref() {
         Some(tools) => normalize_requested_tools(tools),
         None => TOOLS.iter().map(|tool| tool.id).collect(),
@@ -424,7 +512,7 @@ pub async fn get_tool_versions(
         let pref = wsl_shell_by_tool.as_ref().and_then(|m| m.get(tool));
         let tool_wsl_shell = pref.and_then(|p| p.wsl_shell.as_deref());
         let tool_wsl_shell_flag = pref.and_then(|p| p.wsl_shell_flag.as_deref());
-        get_single_tool_version_impl(tool, tool_wsl_shell, tool_wsl_shell_flag)
+        get_single_tool_version_impl(tool, tool_wsl_shell, tool_wsl_shell_flag, check_latest)
     }))
     .await;
 
@@ -3603,6 +3691,41 @@ mod tests {
             actual, expected,
             "tests/config/tools.json 和 TOOLS 不一致；确认改动后用 CC_SWITCH_UPDATE_GOLDEN=1 重新生成，再同步前端 TOOL_DISPLAY_NAMES"
         );
+    }
+
+    #[test]
+    fn portable_zip_url_matches_release_asset_names() {
+        assert_eq!(
+            portable_zip_url("v0.2.0-beta.1").as_deref(),
+            Some("https://github.com/LatentHarbor-create/cc-switch-privacy/releases/download/v0.2.0-beta.1/CC-Switch-Privacy-v0.2.0-beta.1-Windows-Portable.zip")
+        );
+        for bad in ["", "v", "latest", "4.0/../x", "4.0.0?x=1"] {
+            assert!(portable_zip_url(bad).is_none(), "{bad}");
+        }
+    }
+
+    #[test]
+    fn newer_release_compares_versions_and_rejects_odd_tags() {
+        let release = |tag: &str| serde_json::json!({ "tag_name": tag, "body": "Notes", "published_at": "2026-12-24" });
+        assert_eq!(
+            newer_release(&release("v0.2.0"), "0.1.0").unwrap(),
+            Some(AppRelease {
+                version: "0.2.0".to_string(),
+                notes: Some("Notes".to_string()),
+                published_at: Some("2026-12-24".to_string()),
+            })
+        );
+        for tag in ["v0.1.0", "v0.0.9", "v0.1.0-beta.1"] {
+            assert_eq!(
+                newer_release(&release(tag), "0.1.0").unwrap(),
+                None,
+                "{tag}"
+            );
+        }
+        for tag in ["latest", "", "v1/../2"] {
+            assert!(newer_release(&release(tag), "0.1.0").is_err(), "{tag}");
+        }
+        assert!(newer_release(&serde_json::json!({}), "0.1.0").is_err());
     }
 
     #[test]

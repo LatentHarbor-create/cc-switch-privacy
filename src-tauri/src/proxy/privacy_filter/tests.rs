@@ -312,6 +312,7 @@ fn placeholders_follow_language() {
     let cases = [
         ("zh", "mail [邮箱] phone [电话] password: [密钥]"),
         ("zh-TW", "mail [電子郵件] phone [電話] password: [金鑰]"),
+        ("zh-HK", "mail [電郵] phone [電話] password: [密鑰]"),
         ("en", "mail [EMAIL] phone [PHONE] password: [SECRET]"),
         (
             "ja",
@@ -790,7 +791,7 @@ fn input_declared_tools_are_left_untouched() {
     assert_eq!(on["input"][1]["tools"], tools);
 }
 
-const LANGUAGES: [&str; 5] = ["zh", "zh-TW", "en", "ja", "tr"];
+const LANGUAGES: [&str; 6] = ["zh", "zh-TW", "zh-HK", "en", "ja", "tr"];
 
 /// 原文里写着的占位符字样不豁免：`password = [EMAIL]` 仍按密钥替换
 fn literal_placeholders_in_source_text_are_not_exempt() {

@@ -95,7 +95,7 @@ describe("AboutSection update button", () => {
     expect(update.checkUpdate).not.toHaveBeenCalled();
   });
 
-  it("keeps the button clickable to install once an update is available", async () => {
+  it("opens the download once an update is available", async () => {
     update.hasUpdate = true;
     update.updateInfo = AVAILABLE;
     await renderAbout();
@@ -106,8 +106,9 @@ describe("AboutSection update button", () => {
     expect(button).toBeEnabled();
 
     await userEvent.click(button);
-    expect(api.installUpdateAndRestart).toHaveBeenCalledTimes(1);
-    expect(update.resetDismiss).toHaveBeenCalled();
+    // This fork has no signing key, so it never installs an update by itself.
+    expect(api.openPortableUpdateDownload).toHaveBeenCalledWith("9.9.9");
+    expect(api.installUpdateAndRestart).not.toHaveBeenCalled();
   });
 
   it("disables the button while checking for updates", async () => {

@@ -43,7 +43,7 @@ export function UsagePage({
       onRefreshIntervalChange={(usageDashboardRefreshIntervalMs) =>
         save({ usageDashboardRefreshIntervalMs })
       }
-      sessionAutoSyncEnabled={settings?.sessionAutoSyncEnabled ?? true}
+      sessionAutoSyncEnabled={settings?.sessionAutoSyncEnabled ?? false}
       settingsReady={settings != null}
       onSessionAutoSyncEnabledChange={(sessionAutoSyncEnabled) =>
         save({ sessionAutoSyncEnabled })

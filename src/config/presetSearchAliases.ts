@@ -55,8 +55,6 @@ export const PRESET_SEARCH_ALIASES: Record<string, string> = {
   "Xiaomi MiMo Token Plan (China)": "小米",
   "Zhipu GLM": "智谱 glm bigmodel z.ai chatglm",
   "Zhipu GLM en": "智谱 glm bigmodel z.ai chatglm",
-  优云智算: "ucloud",
-  "优云智算Coding Plan": "ucloud",
   千问AI平台: "千问 通义 阿里 百炼 bailian aliyun qwen",
   "千问AI平台 Coding Plan": "千问 通义 阿里 百炼 bailian aliyun qwen",
   "千问AI平台 Token Plan": "千问 通义 阿里 百炼 bailian aliyun qwen",

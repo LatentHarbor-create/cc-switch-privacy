@@ -36,6 +36,16 @@ impl Database {
             .await
     }
 
+    /// Privacy fork: a new database starts without recording which requests went
+    /// through the local proxy. The table default stays as upstream has it, so an
+    /// existing database keeps the user's choice.
+    pub(crate) fn keep_no_request_records_by_default(&self) -> Result<(), AppError> {
+        let conn = lock_conn!(self.conn);
+        conn.execute("UPDATE proxy_config SET enable_logging = 0", [])
+            .map_err(|e| AppError::Database(e.to_string()))?;
+        Ok(())
+    }
+
     fn get_global_proxy_config_sync(&self) -> Result<GlobalProxyConfig, AppError> {
         // 使用 block 限制 conn 的作用域，避免跨 await 持有锁
         let result = {

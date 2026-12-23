@@ -8,7 +8,7 @@ export function codexTomlError(text: string): string {
     TOML.parse(text);
     return "";
   } catch (error) {
-    return error instanceof Error ? error.message : "TOML 格式错误";
+    return error instanceof Error ? error.message : "Invalid TOML";
   }
 }
 

@@ -4,22 +4,30 @@
  * tray.rs 的 map_locale_to_tray_language）和这里由
  * tests/config/languages.test.ts 比对 tests/config/languages.json。
  */
+//
+// Privacy fork: English first, then by how widely a language is used around the
+// world, with the Chinese variants last.
 export const LANGUAGES = [
-  { id: "zh", labelKey: "settings.languageOptionChinese", locale: "zh-CN" },
+  { id: "en", labelKey: "settings.languageOptionEnglish", locale: "en-US" },
+  { id: "es", labelKey: "settings.languageOptionSpanish", locale: "es-ES" },
+  { id: "fr", labelKey: "settings.languageOptionFrench", locale: "fr-FR" },
+  { id: "pt", labelKey: "settings.languageOptionPortuguese", locale: "pt-BR" },
+  { id: "ru", labelKey: "settings.languageOptionRussian", locale: "ru-RU" },
+  { id: "de", labelKey: "settings.languageOptionGerman", locale: "de-DE" },
+  { id: "ja", labelKey: "settings.languageOptionJapanese", locale: "ja-JP" },
+  { id: "tr", labelKey: "settings.languageOptionTurkish", locale: "tr-TR" },
+  { id: "ko", labelKey: "settings.languageOptionKorean", locale: "ko-KR" },
   {
     id: "zh-TW",
     labelKey: "settings.languageOptionTraditionalChinese",
     locale: "zh-TW",
   },
-  { id: "en", labelKey: "settings.languageOptionEnglish", locale: "en-US" },
-  { id: "de", labelKey: "settings.languageOptionGerman", locale: "de-DE" },
-  { id: "es", labelKey: "settings.languageOptionSpanish", locale: "es-ES" },
-  { id: "fr", labelKey: "settings.languageOptionFrench", locale: "fr-FR" },
-  { id: "ja", labelKey: "settings.languageOptionJapanese", locale: "ja-JP" },
-  { id: "ko", labelKey: "settings.languageOptionKorean", locale: "ko-KR" },
-  { id: "pt", labelKey: "settings.languageOptionPortuguese", locale: "pt-BR" },
-  { id: "ru", labelKey: "settings.languageOptionRussian", locale: "ru-RU" },
-  { id: "tr", labelKey: "settings.languageOptionTurkish", locale: "tr-TR" },
+  {
+    id: "zh-HK",
+    labelKey: "settings.languageOptionHongKongChinese",
+    locale: "zh-HK",
+  },
+  { id: "zh", labelKey: "settings.languageOptionChinese", locale: "zh-CN" },
 ] as const;
 
 export type Language = (typeof LANGUAGES)[number]["id"];
@@ -40,15 +48,19 @@ export function isTraditionalChineseTag(tag: string): boolean {
   );
 }
 
+/** 繁体标签对应的界面语言：港澳用 zh-HK，其余用 zh-TW。参数须已小写。 */
+export const traditionalChineseLanguage = (tag: string): "zh-TW" | "zh-HK" =>
+  /^zh-(hant-)?(hk|mo)(-|$)/.test(tag) ? "zh-HK" : "zh-TW";
+
 /**
- * 系统区域对应的界面语言：繁中区域用 zh-TW，其余中文用 zh，界面有的语言
+ * 系统区域对应的界面语言：港澳用 zh-HK，其余繁中区域用 zh-TW，其余中文用 zh，界面有的语言
  * 按主标签认，认得出但界面没有的语言（如意大利语）用英文：英文大多数人能读，
  * 简中几乎不能。区域为空时用默认的 en。
  */
 export function languageFromLocale(locale: string): Language {
   const tag = locale.toLowerCase();
   if (!tag) return DEFAULT_LANGUAGE;
-  if (isTraditionalChineseTag(tag)) return "zh-TW";
+  if (isTraditionalChineseTag(tag)) return traditionalChineseLanguage(tag);
   const primary = tag.split("-")[0];
   const match = LANGUAGES.find((language) => language.id === primary);
   return match ? match.id : "en";

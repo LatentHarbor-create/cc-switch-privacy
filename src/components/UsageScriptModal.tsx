@@ -42,6 +42,10 @@ import {
   detectCodingPlanProvider,
 } from "@/config/codingPlanProviders";
 import { detectBalanceProvider } from "@/config/balanceProviders";
+import {
+  MAINLAND_CODING_PLANS,
+  useMainlandServicesShown,
+} from "@/lib/mainlandServices";
 import { formatUsageDataSummary } from "@/utils/usageDisplay";
 import { appHas } from "@/config/appSpecs";
 
@@ -240,6 +244,7 @@ const UsageScriptModal: React.FC<UsageScriptModalProps> = ({
   onSave,
 }) => {
   const { t } = useTranslation();
+  const showMainland = useMainlandServicesShown();
   const queryClient = useQueryClient();
   const { data: settingsData } = useSettingsQuery();
   const [showUsageConfirm, setShowUsageConfirm] = useState(false);
@@ -745,17 +750,12 @@ const UsageScriptModal: React.FC<UsageScriptModalProps> = ({
 
       // Coding Plan 模板使用专用 API
       if (selectedTemplate === TEMPLATE_TYPES.TOKEN_PLAN) {
-        // ZenMux 手填 baseUrl/apiKey；火山是 native 供应商，baseUrl 走推理配置，
+        // 火山是 native 供应商，baseUrl 走推理配置，
         // 另用账号 AK/SK 签名查询控制面用量。
-        const isZenMux = script.codingPlanProvider === "zenmux";
         const isVolcengine = script.codingPlanProvider === "volcengine";
         const isZhipuTeam = script.codingPlanProvider === "zhipu_team";
-        const baseUrl = isZenMux
-          ? (script.baseUrl ?? "")
-          : (providerCredentials.baseUrl ?? "");
-        const apiKey = isZenMux
-          ? (script.apiKey ?? "")
-          : (providerCredentials.apiKey ?? "");
+        const baseUrl = providerCredentials.baseUrl ?? "";
+        const apiKey = providerCredentials.apiKey ?? "";
         const { subscriptionApi } = await import("@/lib/api/subscription");
         const quota = await subscriptionApi.getCodingPlanQuota(
           baseUrl,
@@ -964,15 +964,14 @@ const UsageScriptModal: React.FC<UsageScriptModalProps> = ({
           providerCredentials.baseUrl,
         );
         const provider = script.codingPlanProvider || autoDetected || "kimi";
-        // ZenMux 保留手填 baseUrl/apiKey；火山保留账号 AK/SK；智谱团队保留组织/项目 ID；其余清除。
-        const isZenMux = provider === "zenmux";
+        // 火山保留账号 AK/SK；智谱团队保留组织/项目 ID；其余清除。
         const isVolcengine = provider === "volcengine";
         const isZhipuTeam = provider === "zhipu_team";
         setScript({
           ...script,
           code: "",
-          apiKey: isZenMux ? script.apiKey : undefined,
-          baseUrl: isZenMux ? script.baseUrl : undefined,
+          apiKey: undefined,
+          baseUrl: undefined,
           accessToken: undefined,
           userId: undefined,
           accessKeyId: isVolcengine ? script.accessKeyId : undefined,
@@ -1011,9 +1010,7 @@ const UsageScriptModal: React.FC<UsageScriptModalProps> = ({
   const shouldShowCredentialsConfig =
     selectedTemplate === TEMPLATE_TYPES.GENERAL ||
     selectedTemplate === TEMPLATE_TYPES.SUB2API ||
-    selectedTemplate === TEMPLATE_TYPES.NEW_API ||
-    (selectedTemplate === TEMPLATE_TYPES.TOKEN_PLAN &&
-      script.codingPlanProvider === "zenmux");
+    selectedTemplate === TEMPLATE_TYPES.NEW_API;
 
   const footer = (
     <>
@@ -1234,7 +1231,12 @@ const UsageScriptModal: React.FC<UsageScriptModalProps> = ({
                   {t("usageScript.tokenPlanHint")}
                 </p>
                 <div className="flex gap-2 flex-wrap">
-                  {CODING_PLAN_PROVIDERS.map((cp) => (
+                  {CODING_PLAN_PROVIDERS.filter(
+                    (cp) =>
+                      showMainland ||
+                      cp.id === script.codingPlanProvider ||
+                      !MAINLAND_CODING_PLANS.has(cp.id),
+                  ).map((cp) => (
                     <Button
                       key={cp.id}
                       type="button"
@@ -1424,66 +1426,6 @@ const UsageScriptModal: React.FC<UsageScriptModalProps> = ({
                       </div>
                     </>
                   )}
-
-                  {selectedTemplate === TEMPLATE_TYPES.TOKEN_PLAN &&
-                    script.codingPlanProvider === "zenmux" && (
-                      <>
-                        <div className="space-y-2">
-                          <Label htmlFor="usage-zenmux-base-url">
-                            {t("usageScript.baseUrl")}
-                          </Label>
-                          <Input
-                            id="usage-zenmux-base-url"
-                            type="text"
-                            value={script.baseUrl || ""}
-                            onChange={(e) =>
-                              setScript({ ...script, baseUrl: e.target.value })
-                            }
-                            placeholder="https://zenmux.ai/api/v1/..."
-                            autoComplete="off"
-                            className="border-white/10"
-                          />
-                        </div>
-
-                        <div className="space-y-2">
-                          <Label htmlFor="usage-zenmux-api-key">API Key</Label>
-                          <div className="relative">
-                            <Input
-                              id="usage-zenmux-api-key"
-                              type={showApiKey ? "text" : "password"}
-                              value={script.apiKey || ""}
-                              onChange={(e) =>
-                                setScript({
-                                  ...script,
-                                  apiKey: e.target.value,
-                                })
-                              }
-                              placeholder="sk-..."
-                              autoComplete="off"
-                              className="border-white/10"
-                            />
-                            {script.apiKey && (
-                              <button
-                                type="button"
-                                onClick={() => setShowApiKey(!showApiKey)}
-                                className="absolute inset-y-0 right-0 flex items-center pr-3 text-fg-2 hover:text-fg-1 transition-colors"
-                                aria-label={
-                                  showApiKey
-                                    ? t("apiKeyInput.hide")
-                                    : t("apiKeyInput.show")
-                                }
-                              >
-                                {showApiKey ? (
-                                  <EyeOff size={16} />
-                                ) : (
-                                  <Eye size={16} />
-                                )}
-                              </button>
-                            )}
-                          </div>
-                        </div>
-                      </>
-                    )}
                 </div>
               </div>
             )}

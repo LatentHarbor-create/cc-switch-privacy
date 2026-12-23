@@ -1,11 +1,12 @@
 #!/usr/bin/env node
 /**
- * Physically removes relay presets, partner/sponsor markers and tracking
- * parameters from the upstream preset catalog.
+ * Physically removes relay presets, partner/sponsor markers, tracking
+ * parameters and relay logos from the upstream preset catalog.
  *
  * Upstream edits these files almost daily, so the cleanup is a re-runnable
  * script instead of a hand-made diff. After merging upstream, take upstream's
- * side of every conflict in src/config/*Presets.ts and the locale files, then:
+ * side of every conflict in src/config/*Presets.ts, src/icons/extracted and the
+ * locale files, then:
  *
  *   node scripts/privacy-presets.mjs          rewrite the files
  *   node scripts/privacy-presets.mjs --check  exit 1 if anything is left to do
@@ -225,7 +226,87 @@ for (const entry of fs
   }
 }
 
-let changed = 0;
+// Relay names that only the old preset labels used.
+const RELAY_LABELS = [
+  "ucloud",
+  "ucloudCoding",
+  "shengsuanyun",
+  "qiniu",
+  "tuzi",
+  "yylx",
+  "tokenfactory",
+];
+for (const entry of fs.readdirSync(LOCALES)) {
+  const file = path.join(LOCALES, entry);
+  const data = JSON.parse(next.get(file) ?? original.get(file));
+  const labels = data.providerForm?.presets ?? {};
+  if (!RELAY_LABELS.some((key) => key in labels)) continue;
+  for (const key of RELAY_LABELS) delete labels[key];
+  next.set(file, JSON.stringify(data, null, 2) + "\n");
+}
+
+/**
+ * Icon library: keep the logos listed in `allowedIcons`, drop every other entry
+ * together with its import and image file.
+ */
+const ICONS = path.join(ROOT, "src/icons/extracted");
+const KEPT_ICONS = new Set(policy.allowedIcons);
+const removedIcons = new Set();
+for (const entry of ["index.ts", "metadata.ts"]) {
+  const file = path.join(ICONS, entry);
+  const source = fs.readFileSync(file, "utf8");
+  original.set(file, source);
+  const edits = [];
+  for (const statement of parse(file, source).statements) {
+    if (!ts.isVariableStatement(statement)) continue;
+    for (const declaration of statement.declarationList.declarations) {
+      if (
+        !["icons", "iconUrls", "iconMetadata"].includes(
+          nameOf(declaration.name) ?? "",
+        )
+      )
+        continue;
+      for (const prop of declaration.initializer.properties) {
+        const name = nameOf(prop.name);
+        if (!name || KEPT_ICONS.has(name)) continue;
+        removedIcons.add(name);
+        edits.push(removal(source, prop));
+      }
+    }
+  }
+  let text = apply(source, edits);
+  // Imports whose only remaining mention is the import itself.
+  const tree = parse(file, text);
+  const unused = tree.statements.filter((statement) => {
+    const name =
+      ts.isImportDeclaration(statement) && statement.importClause?.name?.text;
+    return name && text.split(new RegExp(`\\b${name}\\b`)).length === 2;
+  });
+  text = apply(
+    text,
+    unused.map((node) => ({
+      start: node.getFullStart(),
+      end: node.getEnd(),
+      text: "",
+    })),
+  );
+  next.set(file, text);
+}
+const iconUsers =
+  next.get(path.join(ICONS, "index.ts")) +
+  fs.readFileSync(path.join(ROOT, "src/components/BrandIcons.tsx"), "utf8");
+const orphans = fs
+  .readdirSync(ICONS)
+  .filter(
+    (f) =>
+      !f.endsWith(".ts") &&
+      !iconUsers.includes(`/${f}`) &&
+      !KEPT_ICONS.has(f.split(/[-.]/)[0]),
+  );
+if (check) for (const f of orphans) console.error(`unused icon file: ${f}`);
+else for (const f of orphans) fs.rmSync(path.join(ICONS, f));
+
+let changed = check ? orphans.length : 0;
 for (const [file, text] of next) {
   if (text === original.get(file)) continue;
   changed += 1;
@@ -242,4 +323,8 @@ for (const [file, text] of next) {
 console.log(
   `${changed} file(s); removed presets: ${[...removed].sort().join(", ")}`,
 );
+if (removedIcons.size || orphans.length)
+  console.log(
+    `removed icons: ${[...removedIcons].sort().join(", ")}; files: ${orphans.join(", ")}`,
+  );
 if (check && changed) process.exit(1);

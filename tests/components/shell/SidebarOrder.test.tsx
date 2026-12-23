@@ -2,11 +2,12 @@ import { QueryClientProvider } from "@tanstack/react-query";
 import { act, render, screen, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { Sidebar } from "@/components/shell/Sidebar";
-import { DEFAULT_VISIBLE_APPS, orderAppIds } from "@/config/appConfig";
+import { orderAppIds } from "@/config/appConfig";
 import { APP_IDS } from "@/config/appSpecs";
 import { writeInstalledAppsCache } from "@/hooks/useAppDisplayOrder";
 import type { Settings, VisibleApps } from "@/types";
 import { createTestQueryClient } from "../../utils/testQueryClient";
+import { ALL_APPS_VISIBLE } from "../../utils/upstreamDefaults";
 
 vi.mock("@/lib/platform", () => ({
   isMac: () => false,
@@ -38,7 +39,7 @@ vi.mock("@/hooks/useSidebarStatus", () => ({
 
 const renderSidebar = (
   settings: Partial<Settings>,
-  visibleApps: VisibleApps = DEFAULT_VISIBLE_APPS,
+  visibleApps: VisibleApps = ALL_APPS_VISIBLE,
 ) => {
   const client = createTestQueryClient();
   client.setQueryDefaults(["settings"], { staleTime: Infinity });
@@ -75,7 +76,7 @@ describe("Sidebar app ordering", () => {
     writeInstalledAppsCache(installedMap);
 
     const visibleApps: VisibleApps = {
-      ...DEFAULT_VISIBLE_APPS,
+      ...ALL_APPS_VISIBLE,
       "claude-desktop": false,
     };
     const appOrder = ["pi", "codex", "claude"];

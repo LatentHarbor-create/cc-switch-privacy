@@ -2,7 +2,12 @@ import { execFileSync } from "node:child_process";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import catalog from "@/i18n/backendMessages.json";
-import { translateBackendMessage } from "@/lib/backendMessage";
+import traditional from "@/i18n/backendMessages.zh-TW.json";
+import hongKong from "@/i18n/backendMessages.zh-HK.json";
+import {
+  loadBackendMessages,
+  translateBackendMessage,
+} from "@/lib/backendMessage";
 
 const en = (text: string) => translateBackendMessage(text, "en");
 
@@ -32,10 +37,29 @@ describe("backend messages", () => {
   it("leaves other text alone", () => {
     expect(en("HTTP 500")).toBe("HTTP 500");
     expect(en("我的供应商")).toBe("我的供应商");
-    for (const language of ["zh", "zh-TW"])
-      expect(translateBackendMessage("未配置供应商", language)).toBe(
-        "未配置供应商",
-      );
+    expect(translateBackendMessage("未配置供应商", "zh")).toBe("未配置供应商");
+  });
+
+  it("shows Traditional Chinese in Taiwan and Hong Kong wording", async () => {
+    await loadBackendMessages("zh-TW");
+    await loadBackendMessages("zh-HK");
+    const tw = (text: string) => translateBackendMessage(text, "zh-TW");
+    expect(tw("未配置供应商")).toBe("未設定供應商");
+    expect(tw("网络请求失败")).toBe("網路請求失敗");
+    expect(tw("读取文件失败: C:/a.json")).toBe("讀取檔案失敗: C:/a.json");
+    // AppError::localized: the English half is dropped, the Chinese half converted
+    expect(tw("未配置供应商 (No provider is configured)")).toBe("未設定供應商");
+    expect(translateBackendMessage("网络请求失败", "zh-HK")).toBe(
+      "網絡請求失敗",
+    );
+  });
+
+  it.each([
+    ["zh-TW", traditional],
+    ["zh-HK", hongKong],
+  ])("keeps every placeholder in %s", (_language, translations) => {
+    for (const [source, text] of Object.entries(translations))
+      expect(text.split("{}").length, source).toBe(source.split("{}").length);
   });
 
   it("uses only placeholders that exist and contains no Chinese", () => {

@@ -350,14 +350,12 @@ export function DeepLinkImportDialog() {
       : "****";
 
   // 主地址是套餐地址且链接没带脚本时，按套餐额度查询（与后端 `link_coding_plan_provider`
-  // 一致：所有应用都认，只有 ZenMux 限 Claude）
+  // 一致：所有应用都认）
   const detectedCodingPlan = detectCodingPlanProvider(
     request?.endpoint?.split(",")[0]?.trim(),
   );
   const codingPlan =
-    !request?.usageScript &&
-    detectedCodingPlan &&
-    (detectedCodingPlan !== "zenmux" || request?.app === "claude")
+    !request?.usageScript && detectedCodingPlan
       ? CODING_PLAN_PROVIDERS.find((cp) => cp.id === detectedCodingPlan)
       : undefined;
 

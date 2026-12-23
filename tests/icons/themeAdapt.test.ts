@@ -21,8 +21,6 @@ describe("adaptSvgToTheme", () => {
   it("keeps near-black details on multi-color icons", () => {
     const hf = getIcon("huggingface");
     expect(adaptSvgToTheme(hf)).toBe(hf);
-    const lion = getIcon("lioncc");
-    expect(adaptSvgToTheme(lion)).toBe(lion);
   });
 
   it("recolors single-ink near-black icons", () => {
@@ -51,22 +49,14 @@ describe("adaptSvgToTheme", () => {
 
 describe("needsLightBacking", () => {
   it("is false for tile and themable icons, true for raster icons", () => {
-    expect(needsLightBacking("sssaicode")).toBe(false);
     expect(needsLightBacking("openai")).toBe(false);
     expect(needsLightBacking("anthropic")).toBe(false);
-    expect(needsLightBacking("atlascloud")).toBe(true);
+    expect(needsLightBacking("bailing")).toBe(true);
   });
 
   it("backs multi-color SVGs that keep near-black ink after adaptation", () => {
     // 近黑部分不改色、直接画在透明底上的多色图标，深色卡片上要垫浅色底
-    for (const name of [
-      "opencode",
-      "cubence",
-      "jiekou",
-      "aicoding",
-      "huggingface",
-      "lioncc",
-    ]) {
+    for (const name of ["opencode", "huggingface"]) {
       expect(needsLightBacking(name)).toBe(true);
     }
   });

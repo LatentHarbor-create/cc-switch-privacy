@@ -1,7 +1,7 @@
 //! Token Plan / 编程套餐额度查询服务
 //!
-//! 支持 Kimi For Coding、智谱 GLM、MiniMax、ZenMux、火山方舟、OpenCode Go、Command Code、
-//! Ollama Cloud、小米 MiMo Token Plan、OpenKodo 的套餐额度查询。复用 subscription 模块的 SubscriptionQuota / QuotaTier 类型。
+//! 支持 Kimi For Coding、智谱 GLM、MiniMax、火山方舟、OpenCode Go、
+//! Ollama Cloud、小米 MiMo Token Plan 的套餐额度查询。复用 subscription 模块的 SubscriptionQuota / QuotaTier 类型。
 
 use super::subscription::{
     CredentialStatus, QuotaTier, SubscriptionQuota, TIER_CREDITS, TIER_FIVE_HOUR,
@@ -20,7 +20,6 @@ enum CodingPlanProvider {
     ZhipuEn,
     MiniMaxCn,
     MiniMaxEn,
-    ZenMux,
     /// 火山方舟 Agent Plan / Coding Plan（base_url 形如
     /// `https://ark.cn-beijing.volces.com/api/plan[/v3]`（Agent Plan）
     /// 或 `/api/coding[/v3]`（Coding Plan））。
@@ -29,17 +28,12 @@ enum CodingPlanProvider {
     /// `https://opencode.ai/inference/go/anthropic`（Anthropic 端，现行文档地址）
     /// 与 `https://opencode.ai/zen/go`（旧入口），OpenAI Chat 端在各自后面加 `/v1`。
     OpencodeGo,
-    /// Command Code（Claude 使用 `/provider`，Codex 使用 `/provider/v1`）。
-    CommandCode,
     /// Ollama Cloud（Claude 端 `https://ollama.com`，OpenAI 端 `https://ollama.com/v1`）。
     /// 本地 Ollama（localhost:11434）没有额度，不命中。
     OllamaCloud,
     /// 小米 MiMo Token Plan（`https://token-plan-cn.xiaomimimo.com/anthropic`、`/v1`）。
     /// 按量付费的 `api.xiaomimimo.com` 是另一套 Key，走余额查询，不在此命中。
     MimoTokenPlan,
-    /// OpenKodo（Claude 端 `https://api.openkodo.ai`，OpenAI 端加 `/v1`）。
-    /// 旧域名 `api.openkodo.dev` 仍在服务，同一套账号。
-    OpenKodo,
 }
 
 fn detect_provider(base_url: &str) -> Option<CodingPlanProvider> {
@@ -56,18 +50,11 @@ fn detect_provider(base_url: &str) -> Option<CodingPlanProvider> {
         Some(CodingPlanProvider::MiniMaxCn)
     } else if host_is(&["api.minimax.io"]) {
         Some(CodingPlanProvider::MiniMaxEn)
-    } else if host_is(&["zenmux.ai"]) {
-        Some(CodingPlanProvider::ZenMux)
     } else if host_is(&["opencode.ai"]) && path_starts(&["/zen/go", "/inference/go"]) {
         // 覆盖 /zen/go、/zen/go/v1 与 /inference/go、/inference/go/v1、
         // /inference/go/anthropic；Zen 按量版（/zen/v1 或 /inference/v1）
         // 没有任何用量/余额 API（实测 404），刻意不命中。
         Some(CodingPlanProvider::OpencodeGo)
-    } else if host_is(&["api.commandcode.ai"])
-        && (path == "/provider" || path.starts_with("/provider/"))
-    {
-        // 只有 /provider（Claude）与 /provider/v1（Codex）两个入口，不认 /providers。
-        Some(CodingPlanProvider::CommandCode)
     } else if host_is(&["volces.com"]) && path_starts(&["/api/plan", "/api/coding"]) {
         // 仅匹配 Agent Plan（/api/plan[/v3]）与 Coding Plan（/api/coding[/v3]）
         // 入口；DouBaoSeed 按量付费走 /api/v3 与 /api/compatible，没有套餐
@@ -77,8 +64,6 @@ fn detect_provider(base_url: &str) -> Option<CodingPlanProvider> {
         Some(CodingPlanProvider::OllamaCloud)
     } else if host_is(&["token-plan-cn.xiaomimimo.com"]) {
         Some(CodingPlanProvider::MimoTokenPlan)
-    } else if host_is(&["api.openkodo.ai", "api.openkodo.dev"]) {
-        Some(CodingPlanProvider::OpenKodo)
     } else {
         None
     }
@@ -100,13 +85,10 @@ pub(crate) fn detect_provider_id(base_url: &str) -> Option<&'static str> {
         CodingPlanProvider::Kimi => "kimi",
         CodingPlanProvider::ZhipuCn | CodingPlanProvider::ZhipuEn => "zhipu",
         CodingPlanProvider::MiniMaxCn | CodingPlanProvider::MiniMaxEn => "minimax",
-        CodingPlanProvider::ZenMux => "zenmux",
         CodingPlanProvider::Volcengine => "volcengine",
         CodingPlanProvider::OpencodeGo => "opencode_go",
-        CodingPlanProvider::CommandCode => "command_code",
         CodingPlanProvider::OllamaCloud => "ollama_cloud",
         CodingPlanProvider::MimoTokenPlan => "mimo",
-        CodingPlanProvider::OpenKodo => "openkodo",
     })
 }
 
@@ -624,117 +606,6 @@ async fn query_minimax(api_key: &str, is_cn: bool) -> Result<SubscriptionQuota, 
     })
 }
 
-// ── ZenMux ──────────────────────────────────────────────────
-
-async fn query_zenmux(base_url: &str, api_key: &str) -> Result<SubscriptionQuota, String> {
-    let client = crate::proxy::http_client::get_for_url(base_url);
-
-    let request = client
-        .get(base_url)
-        .header("Authorization", format!("Bearer {api_key}"))
-        .header("Accept", "application/json")
-        .timeout(std::time::Duration::from_secs(15));
-    let body = match send_for_json(request).await? {
-        JsonReply::Body(body) => body,
-        JsonReply::Denied(status) => return Ok(auth_error(status)),
-        JsonReply::Failed(message) => return Ok(make_error(message)),
-    };
-
-    // 检查业务级别错误
-    if body.get("success").and_then(|v| v.as_bool()) != Some(true) {
-        let msg = body
-            .get("message")
-            .and_then(|v| v.as_str())
-            .unwrap_or("Unknown error");
-        return Ok(make_error(format!("API error: {msg}")));
-    }
-
-    let data = match body.get("data") {
-        Some(d) => d,
-        None => return Ok(make_error("Missing 'data' field in response".to_string())),
-    };
-
-    let mut tiers = Vec::new();
-
-    // 5 小时窗口限额
-    if let Some(q5h) = data.get("quota_5_hour") {
-        let usage_pct = q5h
-            .get("usage_percentage")
-            .and_then(parse_f64)
-            .unwrap_or(0.0);
-        let resets_at = q5h
-            .get("resets_at")
-            .and_then(|v| v.as_str())
-            .map(String::from);
-        let used_usd = q5h.get("used_value_usd").and_then(parse_f64);
-        let max_usd = q5h.get("max_value_usd").and_then(parse_f64);
-        tiers.push(QuotaTier {
-            name: "five_hour".to_string(),
-            utilization: usage_pct * 100.0,
-            resets_at,
-            used_value_usd: used_usd,
-            pace_window: Default::default(),
-            max_value_usd: max_usd,
-        });
-    }
-
-    // 7 天窗口限额
-    if let Some(q7d) = data.get("quota_7_day") {
-        let usage_pct = q7d
-            .get("usage_percentage")
-            .and_then(parse_f64)
-            .unwrap_or(0.0);
-        let resets_at = q7d
-            .get("resets_at")
-            .and_then(|v| v.as_str())
-            .map(String::from);
-        let used_usd = q7d.get("used_value_usd").and_then(parse_f64);
-        let max_usd = q7d.get("max_value_usd").and_then(parse_f64);
-        tiers.push(QuotaTier {
-            name: "weekly_limit".to_string(),
-            utilization: usage_pct * 100.0,
-            resets_at,
-            used_value_usd: used_usd,
-            pace_window: Default::default(),
-            max_value_usd: max_usd,
-        });
-    }
-
-    // 套餐等级和账户状态存入 credential_message
-    let plan_tier = data
-        .get("plan")
-        .and_then(|p| p.get("tier"))
-        .and_then(|v| v.as_str())
-        .unwrap_or("");
-    let account_status = data
-        .get("account_status")
-        .and_then(|v| v.as_str())
-        .unwrap_or("");
-    let plan_info = if !plan_tier.is_empty() {
-        format!("{plan_tier} ({account_status})")
-    } else {
-        String::new()
-    };
-
-    Ok(SubscriptionQuota {
-        tool: "coding_plan".to_string(),
-        credential_status: CredentialStatus::Valid,
-        credential_message: if plan_info.is_empty() {
-            None
-        } else {
-            Some(plan_info)
-        },
-        success: true,
-        tiers,
-        extra_usage: None,
-        reset_credits: None,
-        credits_balance: None,
-        plan_name: None,
-        error: None,
-        queried_at: Some(now_millis()),
-    })
-}
-
 /// 从 `/coding_plan/remains` 响应中解析 MiniMax 编程套餐的额度 tier。
 ///
 /// 新接口语义:`current_*_remaining_percent` 是"剩余百分比"(0-100),
@@ -1092,373 +963,6 @@ async fn query_mimo_token_plan(api_key: &str) -> Result<SubscriptionQuota, Strin
         error: None,
         queried_at: Some(now_millis()),
     })
-}
-
-// ── OpenKodo ─────────────────────────────────────────────────
-
-const OPENKODO_USAGE_URL: &str = "https://api.openkodo.ai/api/plugin/usage";
-
-/// 解析 `GET /api/plugin/usage`（openkodo.ai/docs/api「Subscription usage」）。
-///
-/// 只取三个百分比：每个模型的月上限都等于整份套餐，混用时按占比折算，官方写明
-/// `*_micros` 不是美元余额，所以不显示金额。缺失或不可解析的窗口跳过。
-fn parse_openkodo_tiers(body: &serde_json::Value) -> Vec<QuotaTier> {
-    [
-        ("window_5h_used_pct", "resets_5h_at", TIER_FIVE_HOUR),
-        ("window_7d_used_pct", "resets_7d_at", TIER_WEEKLY_LIMIT),
-        ("plan_used_pct", "period_end", TIER_MONTHLY),
-    ]
-    .into_iter()
-    .filter_map(|(used_key, reset_key, tier_name)| {
-        let percent = body
-            .get(used_key)
-            .and_then(parse_f64)
-            .filter(|value| value.is_finite())?;
-        Some(QuotaTier {
-            name: tier_name.to_string(),
-            utilization: percent.clamp(0.0, 100.0),
-            // 没有时间时服务端会回 Go 的零值 `0001-01-01T00:00:00Z`
-            resets_at: body
-                .get(reset_key)
-                .and_then(extract_reset_time)
-                .filter(|time| !time.is_empty() && !time.starts_with("0001-")),
-            used_value_usd: None,
-            pace_window: Default::default(),
-            max_value_usd: None,
-        })
-    })
-    .collect()
-}
-
-async fn query_openkodo(api_key: &str) -> Result<SubscriptionQuota, String> {
-    query_openkodo_at(OPENKODO_USAGE_URL, api_key).await
-}
-
-async fn query_openkodo_at(url: &str, api_key: &str) -> Result<SubscriptionQuota, String> {
-    let client = crate::proxy::http_client::get();
-    let request = client
-        .get(url)
-        .header("Authorization", format!("Bearer {api_key}"))
-        .header("Accept", "application/json")
-        .timeout(std::time::Duration::from_secs(15));
-    let body = match send_for_json(request).await? {
-        JsonReply::Body(body) => body,
-        JsonReply::Denied(status) => return Ok(auth_error(status)),
-        JsonReply::Failed(message) => return Ok(make_error(message)),
-    };
-
-    // 只充了钱包、没订套餐的账户：额度为 0，接口也不返回钱包余额
-    let no_plan = body
-        .get("credits_included_micros")
-        .and_then(parse_f64)
-        .is_some_and(|included| included <= 0.0);
-    if no_plan {
-        return Ok(make_error(
-            "No active OpenKodo plan on this account (wallet balance is not reported)".to_string(),
-        ));
-    }
-    let tiers = parse_openkodo_tiers(&body);
-    if tiers.is_empty() {
-        return Ok(make_error("Unexpected usage response shape".to_string()));
-    }
-
-    Ok(SubscriptionQuota {
-        tool: "coding_plan".to_string(),
-        credential_status: CredentialStatus::Valid,
-        credential_message: None,
-        success: true,
-        tiers,
-        extra_usage: None,
-        reset_credits: None,
-        credits_balance: None,
-        plan_name: body
-            .get("plan")
-            .and_then(|plan| plan.as_str())
-            .map(str::trim)
-            .filter(|plan| !plan.is_empty())
-            .map(str::to_string),
-        error: None,
-        queried_at: Some(now_millis()),
-    })
-}
-
-// ── Command Code ─────────────────────────────────────────────
-
-/// Command Code 的 `/alpha` 控制面接口固定在根域名；推理数据面才使用
-/// `/provider` / `/provider/v1`。不要复用 provider 的 base_url。
-const COMMAND_CODE_API_BASE: &str = "https://api.commandcode.ai";
-
-enum CommandCodeFetch {
-    Body(serde_json::Value),
-    AuthExpired,
-    Error(String),
-}
-
-fn command_code_url(base_url: &str, path: &str, params: &[(&str, &str)]) -> Result<String, String> {
-    let mut url = url::Url::parse(&format!("{}{}", base_url.trim_end_matches('/'), path))
-        .map_err(|e| format!("Invalid Command Code endpoint: {e}"))?;
-    if !params.is_empty() {
-        let mut query = url.query_pairs_mut();
-        for (key, value) in params {
-            query.append_pair(key, value);
-        }
-    }
-    Ok(url.into())
-}
-
-/// `/alpha` 是官方 CLI 使用的私有路由，未公开文档化；保持宽松解析。
-async fn fetch_command_code_json(
-    client: &reqwest::Client,
-    base_url: &str,
-    path: &str,
-    params: &[(&str, &str)],
-    api_key: &str,
-) -> Result<CommandCodeFetch, String> {
-    let url = command_code_url(base_url, path, params)?;
-    let response = client
-        .get(url)
-        .header("Authorization", format!("Bearer {api_key}"))
-        .header("Accept", "application/json")
-        .timeout(std::time::Duration::from_secs(15))
-        .send()
-        .await
-        .map_err(|e| format!("Network error: {e}"))?;
-
-    let status = response.status();
-    if status == reqwest::StatusCode::UNAUTHORIZED {
-        return Ok(CommandCodeFetch::AuthExpired);
-    }
-
-    let raw = response
-        .bytes()
-        .await
-        .map_err(|e| format!("Failed to read response: {e}"))?;
-    if !status.is_success() {
-        let body = String::from_utf8_lossy(&raw);
-        return Ok(CommandCodeFetch::Error(format!(
-            "API error (HTTP {status}): {body}"
-        )));
-    }
-
-    match serde_json::from_slice(&raw) {
-        Ok(body) => Ok(CommandCodeFetch::Body(body)),
-        Err(e) => Ok(CommandCodeFetch::Error(format!(
-            "Failed to parse response: {e}"
-        ))),
-    }
-}
-
-fn command_code_window_tier(window: Option<&serde_json::Value>, name: &str) -> Option<QuotaTier> {
-    let window = window?;
-    let used = window.get("used").and_then(parse_f64)?;
-    let cap = window.get("cap").and_then(parse_f64)?;
-    if cap <= 0.0 {
-        return None;
-    }
-    Some(QuotaTier {
-        name: name.to_string(),
-        utilization: used / cap * 100.0,
-        resets_at: window.get("resetAt").and_then(extract_reset_time),
-        used_value_usd: None,
-        pace_window: Default::default(),
-        max_value_usd: None,
-    })
-}
-
-fn parse_command_code_quota(
-    credits_response: &serde_json::Value,
-    subscription_response: Option<&serde_json::Value>,
-    summary_response: &serde_json::Value,
-) -> SubscriptionQuota {
-    let Some(credit_root) = credits_response.get("credits") else {
-        return make_error("Missing 'credits' field in response".to_string());
-    };
-    let credit_values = credit_root;
-
-    // Command Code 的 monthly tier 是套餐级月度额度；purchased/free credits
-    // 只参与月度百分比计算，不参与 5h/weekly rolling window。与 OpenCode Go
-    // 一致，frontend 只展示三类窗口的百分比和重置倒计时。
-    let monthly_remaining = credit_values
-        .get("monthlyCredits")
-        .and_then(parse_f64)
-        .unwrap_or(0.0)
-        .max(0.0);
-    let purchased_remaining = credit_values
-        .get("purchasedCredits")
-        .and_then(parse_f64)
-        .unwrap_or(0.0)
-        .max(0.0);
-    let free_remaining = credit_values
-        .get("freeCredits")
-        .and_then(parse_f64)
-        .unwrap_or(0.0)
-        .max(0.0);
-    let total_remaining = monthly_remaining + purchased_remaining + free_remaining;
-    let Some(total_spent) = summary_response.get("totalCost").and_then(parse_f64) else {
-        return make_error("Missing 'totalCost' field in response".to_string());
-    };
-    let total_spent = total_spent.max(0.0);
-    let total_pool = total_spent + total_remaining;
-
-    let subscription = subscription_response.and_then(|body| body.get("data"));
-    let period_end = subscription
-        .and_then(|data| data.get("currentPeriodEnd"))
-        .and_then(extract_reset_time);
-    let period_start = subscription
-        .and_then(|data| data.get("currentPeriodStart"))
-        .and_then(extract_reset_time);
-    let plan_id = subscription
-        .and_then(|data| data.get("planId"))
-        .and_then(|value| value.as_str())
-        .or_else(|| credit_root.get("planId").and_then(|value| value.as_str()))
-        .map(str::to_string);
-
-    let mut tiers = Vec::new();
-    // 实际 credits 响应把 windowLimits 放在 credits 同级；保留嵌套位置兼容
-    // 已出现过的响应变体。
-    if let Some(window_limits) = credits_response
-        .get("windowLimits")
-        .or_else(|| credit_root.get("windowLimits"))
-    {
-        if window_limits
-            .get("limited")
-            .and_then(|value| value.as_bool())
-            .unwrap_or(false)
-        {
-            if let Some(tier) =
-                command_code_window_tier(window_limits.get("fiveHour"), TIER_FIVE_HOUR)
-            {
-                tiers.push(tier);
-            }
-            if let Some(tier) =
-                command_code_window_tier(window_limits.get("weekly"), TIER_WEEKLY_LIMIT)
-            {
-                tiers.push(tier);
-            }
-        }
-    }
-
-    tiers.push(QuotaTier {
-        name: TIER_MONTHLY.to_string(),
-        // 三类 credits 和本期花费都是 0（订阅到期、没有余额）时没有任何额度可用，
-        // 记作用完；记成 0 会被显示成「剩余 100%」（#10414）。
-        utilization: if total_pool > 0.0 {
-            total_spent / total_pool * 100.0
-        } else {
-            100.0
-        },
-        pace_window: billing_window(period_start.as_deref(), period_end.as_deref()),
-        resets_at: period_end,
-        used_value_usd: None,
-        max_value_usd: None,
-    });
-
-    SubscriptionQuota {
-        tool: "coding_plan".to_string(),
-        credential_status: CredentialStatus::Valid,
-        credential_message: plan_id,
-        success: true,
-        tiers,
-        extra_usage: None,
-        reset_credits: None,
-        credits_balance: None,
-        plan_name: None,
-        error: None,
-        queried_at: Some(now_millis()),
-    }
-}
-
-async fn query_command_code_at(base_url: &str, api_key: &str) -> Result<SubscriptionQuota, String> {
-    let client = crate::proxy::http_client::get();
-
-    let whoami = match fetch_command_code_json(
-        &client,
-        base_url,
-        "/alpha/whoami",
-        &[("limits", "1")],
-        api_key,
-    )
-    .await?
-    {
-        CommandCodeFetch::Body(body) => body,
-        CommandCodeFetch::AuthExpired => return Ok(auth_error(reqwest::StatusCode::UNAUTHORIZED)),
-        CommandCodeFetch::Error(error) => return Ok(make_error(error)),
-    };
-
-    let org_id = whoami
-        .get("org")
-        .and_then(|org| org.get("id"))
-        .and_then(|id| id.as_str())
-        .map(str::to_string);
-    let org_params: Vec<(&str, &str)> = org_id
-        .as_deref()
-        .map(|id| vec![("orgId", id)])
-        .unwrap_or_default();
-
-    let credits = match fetch_command_code_json(
-        &client,
-        base_url,
-        "/alpha/billing/credits",
-        &org_params,
-        api_key,
-    )
-    .await?
-    {
-        CommandCodeFetch::Body(body) => body,
-        CommandCodeFetch::AuthExpired => return Ok(auth_error(reqwest::StatusCode::UNAUTHORIZED)),
-        CommandCodeFetch::Error(error) => return Ok(make_error(error)),
-    };
-
-    let subscription = match fetch_command_code_json(
-        &client,
-        base_url,
-        "/alpha/billing/subscriptions",
-        &org_params,
-        api_key,
-    )
-    .await?
-    {
-        CommandCodeFetch::Body(body) => Some(body),
-        CommandCodeFetch::AuthExpired => return Ok(auth_error(reqwest::StatusCode::UNAUTHORIZED)),
-        CommandCodeFetch::Error(error) => return Ok(make_error(error)),
-    };
-
-    let period_start = subscription
-        .as_ref()
-        .and_then(|body| body.get("data"))
-        .and_then(|data| data.get("currentPeriodStart"))
-        .and_then(|value| value.as_str())
-        .map(str::to_string);
-    let mut summary_params: Vec<(&str, &str)> = Vec::new();
-    if let Some(period_start) = period_start.as_deref() {
-        summary_params.push(("since", period_start));
-    }
-    if let Some(org_id) = org_id.as_deref() {
-        summary_params.push(("orgId", org_id));
-    }
-    let summary = match fetch_command_code_json(
-        &client,
-        base_url,
-        "/alpha/usage/summary",
-        &summary_params,
-        api_key,
-    )
-    .await?
-    {
-        CommandCodeFetch::Body(body) => body,
-        CommandCodeFetch::AuthExpired => return Ok(auth_error(reqwest::StatusCode::UNAUTHORIZED)),
-        CommandCodeFetch::Error(error) => return Ok(make_error(error)),
-    };
-
-    Ok(parse_command_code_quota(
-        &credits,
-        subscription.as_ref(),
-        &summary,
-    ))
-}
-
-async fn query_command_code(api_key: &str) -> Result<SubscriptionQuota, String> {
-    query_command_code_at(COMMAND_CODE_API_BASE, api_key).await
 }
 
 // ── 火山方舟 Agent Plan / Coding Plan ───────────────────────
@@ -2081,12 +1585,9 @@ pub(crate) async fn query_coding_plan(
         CodingPlanProvider::Kimi => query_kimi(base_url, api_key).await,
         CodingPlanProvider::MiniMaxCn => query_minimax(api_key, true).await,
         CodingPlanProvider::MiniMaxEn => query_minimax(api_key, false).await,
-        CodingPlanProvider::ZenMux => query_zenmux(base_url, api_key).await,
         CodingPlanProvider::OpencodeGo => query_opencode_go(api_key).await,
-        CodingPlanProvider::CommandCode => query_command_code(api_key).await,
         CodingPlanProvider::OllamaCloud => query_ollama_cloud(api_key).await,
         CodingPlanProvider::MimoTokenPlan => query_mimo_token_plan(api_key).await,
-        CodingPlanProvider::OpenKodo => query_openkodo(api_key).await,
         // 火山已在上面的 AK/SK 分支提前返回，此处不可达。
         CodingPlanProvider::Volcengine => {
             unreachable!("volcengine handled via AK/SK branch above")
@@ -2099,9 +1600,8 @@ pub(crate) async fn query_coding_plan(
 mod tests {
     use super::{
         detect_provider, detect_provider_id, kimi_quota_base, parse_afp_tiers,
-        parse_coding_plan_tiers, parse_command_code_quota, parse_mimo_token_plan_tiers,
-        parse_minimax_tiers, parse_ollama_cloud_tiers, parse_opencode_go_tiers,
-        parse_zhipu_token_tiers, query_command_code_at, query_kimi_at, query_openkodo_at,
+        parse_coding_plan_tiers, parse_mimo_token_plan_tiers, parse_minimax_tiers,
+        parse_ollama_cloud_tiers, parse_opencode_go_tiers, parse_zhipu_token_tiers, query_kimi_at,
         query_zhipu_at, query_zhipu_team_at, volcengine_canonical_query,
         volcengine_is_auth_error_code, volcengine_plan, volcengine_region,
         volcengine_response_error, volcengine_sign, zhipu_outcome_from_body, zhipu_quota_base,
@@ -2265,451 +1765,6 @@ mod tests {
     }
 
     #[test]
-    fn command_code_detects_both_provider_base_variants() {
-        assert!(matches!(
-            detect_provider("https://api.commandcode.ai/provider"),
-            Some(CodingPlanProvider::CommandCode)
-        ));
-        assert!(matches!(
-            detect_provider("https://api.commandcode.ai/provider/v1"),
-            Some(CodingPlanProvider::CommandCode)
-        ));
-        assert!(matches!(
-            detect_provider("https://API.CommandCode.ai/provider?x=1"),
-            Some(CodingPlanProvider::CommandCode)
-        ));
-        assert!(detect_provider("https://commandcode.ai/provider").is_none());
-        assert!(detect_provider("https://api.commandcode.ai/providers").is_none());
-        assert!(detect_provider("https://api.commandcode.ai/provider-v2").is_none());
-    }
-
-    #[test]
-    fn command_code_maps_balance_and_window_limits() {
-        let credits = json!({
-            "credits": {
-                "planId": "provider",
-                "monthlyCredits": 12.5,
-                "purchasedCredits": 3.0,
-                "freeCredits": 0.5,
-                "windowLimits": {
-                    "limited": true,
-                    "fiveHour": {
-                        "used": 4.0,
-                        "cap": 14.0,
-                        "resetAt": "2026-09-12T18:00:00.000Z"
-                    },
-                    "weekly": {
-                        "used": 12.0,
-                        "cap": 40.0,
-                        "resetAt": "2026-09-16T00:00:00.000Z"
-                    }
-                }
-            }
-        });
-        let subscription = json!({
-            "data": {
-                "planId": "goat",
-                "status": "active",
-                "currentPeriodStart": "2027-01-31T00:00:00.000Z",
-                "currentPeriodEnd": "2027-02-28T00:00:00.000Z"
-            }
-        });
-        let summary = json!({ "totalCost": 7.0 });
-
-        let quota = parse_command_code_quota(&credits, Some(&subscription), &summary);
-
-        assert!(quota.success);
-        assert!(matches!(quota.credential_status, CredentialStatus::Valid));
-        assert_eq!(quota.credential_message.as_deref(), Some("goat"));
-        assert_eq!(quota.tiers.len(), 3);
-        assert_eq!(quota.tiers[0].name, TIER_FIVE_HOUR);
-        assert!((quota.tiers[0].utilization - (4.0 / 14.0 * 100.0)).abs() < 1e-9);
-        assert_eq!(
-            quota.tiers[0].resets_at.as_deref(),
-            Some("2026-09-12T18:00:00.000Z")
-        );
-        assert_eq!(quota.tiers[1].name, TIER_WEEKLY_LIMIT);
-        assert!((quota.tiers[1].utilization - 30.0).abs() < 1e-9);
-        assert_eq!(quota.tiers[2].name, TIER_MONTHLY);
-        assert_eq!(
-            quota.tiers[2].pace_window,
-            super::PaceWindow::Seconds(28 * 86400)
-        );
-        assert!((quota.tiers[2].utilization - (7.0 / 23.0 * 100.0)).abs() < 1e-9);
-        assert_eq!(quota.tiers[2].used_value_usd, None);
-        assert_eq!(quota.tiers[2].max_value_usd, None);
-        assert_eq!(
-            quota.tiers[2].resets_at.as_deref(),
-            Some("2027-02-28T00:00:00.000Z")
-        );
-    }
-
-    #[test]
-    fn command_code_parses_real_goat_subscription_shape() {
-        let credits = json!({
-            "credits": {
-                "belowThreshold": false,
-                "creditThreshold": 0,
-                "monthlyCredits": 70,
-                "purchasedCredits": 0,
-                "freeCredits": 0
-            },
-            "windowLimits": {
-                "limited": true,
-                "exceeded": null,
-                "fiveHour": {
-                    "used": 0,
-                    "cap": 14,
-                    "exceeded": false,
-                    "resetAt": 0
-                },
-                "weekly": {
-                    "used": 0,
-                    "cap": 35,
-                    "exceeded": false,
-                    "resetAt": 0
-                }
-            }
-        });
-        let subscription = json!({
-            "success": true,
-            "data": {
-                "status": "active",
-                "currentPeriodStart": "2026-09-13T01:01:27.000Z",
-                "currentPeriodEnd": "2026-10-13T01:01:27.000Z",
-                "planId": "individual-goat"
-            }
-        });
-        let summary = json!({
-            "totalCost": 0,
-            "periodBasis": "billing-period"
-        });
-
-        let quota = parse_command_code_quota(&credits, Some(&subscription), &summary);
-
-        assert!(quota.success);
-        assert!(matches!(quota.credential_status, CredentialStatus::Valid));
-        assert_eq!(quota.credential_message.as_deref(), Some("individual-goat"));
-        assert_eq!(quota.tiers.len(), 3);
-        assert_eq!(quota.tiers[0].name, TIER_FIVE_HOUR);
-        assert!((quota.tiers[0].utilization - 0.0).abs() < 1e-9);
-        assert!(quota.tiers[0].resets_at.is_none());
-        assert_eq!(quota.tiers[1].name, TIER_WEEKLY_LIMIT);
-        assert!((quota.tiers[1].utilization - 0.0).abs() < 1e-9);
-        assert!(quota.tiers[1].resets_at.is_none());
-        assert_eq!(quota.tiers[2].name, TIER_MONTHLY);
-        assert!((quota.tiers[2].utilization - 0.0).abs() < 1e-9);
-        assert_eq!(quota.tiers[2].used_value_usd, None);
-        assert_eq!(quota.tiers[2].max_value_usd, None);
-        assert_eq!(
-            quota.tiers[2].resets_at.as_deref(),
-            Some("2026-10-13T01:01:27.000Z")
-        );
-    }
-
-    #[test]
-    fn command_code_pay_as_you_go_has_balance_without_subscription() {
-        let credits = json!({
-            "credits": {
-                "planId": "provider",
-                "monthlyCredits": 0,
-                "purchasedCredits": 18.25,
-                "freeCredits": 0,
-                "windowLimits": { "limited": false }
-            }
-        });
-
-        let quota = parse_command_code_quota(
-            &credits,
-            None,
-            &json!({
-                "totalCost": 0
-            }),
-        );
-
-        assert!(quota.success);
-        assert_eq!(quota.credential_message.as_deref(), Some("provider"));
-        assert_eq!(quota.tiers.len(), 1);
-        assert_eq!(quota.tiers[0].name, TIER_MONTHLY);
-        assert!((quota.tiers[0].utilization - 0.0).abs() < 1e-9);
-        assert_eq!(quota.tiers[0].used_value_usd, None);
-        assert_eq!(quota.tiers[0].max_value_usd, None);
-        assert!(quota.tiers[0].resets_at.is_none());
-    }
-
-    #[test]
-    fn command_code_expired_subscription_without_credits_is_used_up() {
-        // #10414：订阅到期、三类 credits 全为 0、本期没有花费时，月度档不能显示成剩余 100%。
-        let credits = json!({
-            "credits": {
-                "creditThreshold": 0,
-                "belowThreshold": false,
-                "monthlyCredits": 0,
-                "purchasedCredits": 0,
-                "freeCredits": 0
-            },
-            "windowLimits": {
-                "limited": false,
-                "exceeded": null,
-                "fiveHour": null,
-                "weekly": null
-            }
-        });
-        let subscription = json!({ "success": true, "data": null });
-        let summary = json!({
-            "totalCount": 0,
-            "totalCost": 0,
-            "periodBasis": "last-30-days"
-        });
-
-        let quota = parse_command_code_quota(&credits, Some(&subscription), &summary);
-
-        assert!(quota.success);
-        assert_eq!(quota.tiers.len(), 1);
-        assert_eq!(quota.tiers[0].name, TIER_MONTHLY);
-        assert!((quota.tiers[0].utilization - 100.0).abs() < 1e-9);
-        assert!(quota.tiers[0].resets_at.is_none());
-    }
-
-    #[test]
-    fn command_code_skips_malformed_windows() {
-        let credits = json!({
-            "credits": {
-                "monthlyCredits": 1,
-                "purchasedCredits": 0,
-                "freeCredits": 0,
-                "windowLimits": {
-                    "limited": true,
-                    "fiveHour": { "used": 1, "cap": 0 },
-                    "weekly": { "used": 1, "cap": 10, "resetAt": "2026-09-16T00:00:00Z" }
-                }
-            }
-        });
-
-        let quota = parse_command_code_quota(
-            &credits,
-            None,
-            &json!({
-                "totalCost": 1
-            }),
-        );
-
-        assert!(quota.success);
-        assert_eq!(quota.tiers.len(), 2);
-        assert_eq!(quota.tiers[0].name, TIER_WEEKLY_LIMIT);
-        assert_eq!(quota.tiers[1].name, TIER_MONTHLY);
-    }
-
-    #[test]
-    fn command_code_missing_credits_is_deterministic_error() {
-        let quota = parse_command_code_quota(&json!({}), None, &json!({}));
-        assert!(!quota.success);
-        assert!(quota
-            .error
-            .expect("error")
-            .contains("Missing 'credits' field"));
-    }
-
-    #[test]
-    fn command_code_missing_total_cost_is_deterministic_error() {
-        let quota = parse_command_code_quota(&json!({ "credits": {} }), None, &json!({}));
-
-        assert!(!quota.success);
-        assert!(quota
-            .error
-            .expect("error")
-            .contains("Missing 'totalCost' field"));
-    }
-
-    #[tokio::test]
-    async fn command_code_401_maps_to_expired_credentials() {
-        ensure_no_proxy_for_loopback();
-        let (base_url, handle) = spawn_once_server(Some(http_response("401 Unauthorized", "{}")));
-
-        let quota = query_command_code_at(&base_url, "k")
-            .await
-            .expect("auth failure must be deterministic");
-
-        assert!(!quota.success);
-        assert!(matches!(quota.credential_status, CredentialStatus::Expired));
-        assert!(quota
-            .error
-            .expect("error")
-            .contains("Authentication failed (HTTP 401"));
-        handle.join().expect("server thread");
-    }
-
-    #[tokio::test]
-    async fn command_code_403_is_reported_with_body() {
-        ensure_no_proxy_for_loopback();
-        let (base_url, handle) = spawn_once_server(Some(http_response(
-            "403 Forbidden",
-            r#"{"error":{"code":"upgrade_required"}}"#,
-        )));
-
-        let quota = query_command_code_at(&base_url, "k")
-            .await
-            .expect("403 must be deterministic");
-
-        assert!(!quota.success);
-        assert!(quota.error.expect("error").contains("HTTP 403"));
-        handle.join().expect("server thread");
-    }
-
-    #[tokio::test]
-    async fn command_code_429_is_reported_as_deterministic_error() {
-        ensure_no_proxy_for_loopback();
-        let (base_url, handle) =
-            spawn_once_server(Some(http_response("429 Too Many Requests", "slow down")));
-
-        let quota = query_command_code_at(&base_url, "k")
-            .await
-            .expect("non-2xx must remain a deterministic result");
-
-        assert!(!quota.success);
-        assert!(quota.error.expect("error").contains("HTTP 429"));
-        handle.join().expect("server thread");
-    }
-
-    #[tokio::test]
-    async fn command_code_invalid_json_is_deterministic_parse_error() {
-        ensure_no_proxy_for_loopback();
-        let (base_url, handle) = spawn_once_server(Some(http_response("200 OK", "not-json")));
-
-        let quota = query_command_code_at(&base_url, "k")
-            .await
-            .expect("invalid JSON must be deterministic");
-
-        assert!(!quota.success);
-        assert!(quota
-            .error
-            .expect("error")
-            .contains("Failed to parse response"));
-        handle.join().expect("server thread");
-    }
-
-    #[tokio::test]
-    async fn command_code_subscription_transient_is_err() {
-        ensure_no_proxy_for_loopback();
-        let responses = vec![
-            Some(http_response(
-                "200 OK",
-                r#"{"success":true,"user":{"id":"u-1"},"org":{"id":"org-1"}}"#,
-            )),
-            Some(http_response(
-                "200 OK",
-                r#"{"credits":{"monthlyCredits":70,"purchasedCredits":0,"freeCredits":0},"windowLimits":{"limited":true,"fiveHour":{"used":0,"cap":14},"weekly":{"used":0,"cap":35}}}"#,
-            )),
-            None,
-        ];
-        let (base_url, _, handle) = spawn_sequence_server(responses);
-
-        query_command_code_at(&base_url, "k")
-            .await
-            .expect_err("subscription 传输失败必须返回 Err，不能降级成无订阅");
-        handle.join().expect("server thread");
-    }
-
-    #[tokio::test]
-    async fn command_code_summary_transient_is_err() {
-        ensure_no_proxy_for_loopback();
-        let responses = vec![
-            Some(http_response(
-                "200 OK",
-                r#"{"success":true,"user":{"id":"u-1"},"org":{"id":"org-1"}}"#,
-            )),
-            Some(http_response(
-                "200 OK",
-                r#"{"credits":{"monthlyCredits":70,"purchasedCredits":0,"freeCredits":0},"windowLimits":{"limited":true,"fiveHour":{"used":0,"cap":14},"weekly":{"used":0,"cap":35}}}"#,
-            )),
-            Some(http_response(
-                "200 OK",
-                r#"{"success":true,"data":{"status":"active","currentPeriodStart":"2026-09-13T01:01:27.000Z","currentPeriodEnd":"2026-10-13T01:01:27.000Z","planId":"individual-goat"}}"#,
-            )),
-            None,
-        ];
-        let (base_url, _, handle) = spawn_sequence_server(responses);
-
-        query_command_code_at(&base_url, "k")
-            .await
-            .expect_err("summary 传输失败必须返回 Err，不能把已用量降级成 0");
-        handle.join().expect("server thread");
-    }
-
-    #[tokio::test]
-    async fn command_code_summary_http_error_is_deterministic() {
-        ensure_no_proxy_for_loopback();
-        let responses = vec![
-            Some(http_response(
-                "200 OK",
-                r#"{"success":true,"user":{"id":"u-1"},"org":{"id":"org-1"}}"#,
-            )),
-            Some(http_response(
-                "200 OK",
-                r#"{"credits":{"monthlyCredits":70,"purchasedCredits":0,"freeCredits":0},"windowLimits":{"limited":true,"fiveHour":{"used":0,"cap":14},"weekly":{"used":0,"cap":35}}}"#,
-            )),
-            Some(http_response(
-                "200 OK",
-                r#"{"success":true,"data":{"status":"active","currentPeriodStart":"2026-09-13T01:01:27.000Z","currentPeriodEnd":"2026-10-13T01:01:27.000Z","planId":"individual-goat"}}"#,
-            )),
-            Some(http_response("500 Internal Server Error", "{}")),
-        ];
-        let (base_url, _, handle) = spawn_sequence_server(responses);
-
-        let quota = query_command_code_at(&base_url, "k")
-            .await
-            .expect("summary 非 2xx 必须是确定性结果");
-        assert!(!quota.success);
-        assert!(quota.error.expect("error").contains("HTTP 500"));
-        handle.join().expect("server thread");
-    }
-
-    #[tokio::test]
-    async fn command_code_queries_all_four_alpha_endpoints_in_order() {
-        ensure_no_proxy_for_loopback();
-        let responses = vec![
-            Some(http_response(
-                "200 OK",
-                r#"{"success":true,"user":{"id":"u-1"},"org":{"id":"org-1"}}"#,
-            )),
-            Some(http_response(
-                "200 OK",
-                r#"{"credits":{"belowThreshold":false,"creditThreshold":0,"monthlyCredits":70,"purchasedCredits":0,"freeCredits":0},"windowLimits":{"limited":true,"exceeded":null,"fiveHour":{"used":0,"cap":14,"exceeded":false,"resetAt":0},"weekly":{"used":0,"cap":35,"exceeded":false,"resetAt":0}}}"#,
-            )),
-            Some(http_response(
-                "200 OK",
-                r#"{"success":true,"data":{"status":"active","currentPeriodStart":"2026-09-13T01:01:27.000Z","currentPeriodEnd":"2026-10-13T01:01:27.000Z","planId":"individual-goat"}}"#,
-            )),
-            Some(http_response(
-                "200 OK",
-                r#"{"totalCost":0,"periodBasis":"billing-period"}"#,
-            )),
-        ];
-        let (base_url, captured_paths, handle) = spawn_sequence_server(responses);
-
-        let quota = query_command_code_at(&base_url, "k")
-            .await
-            .expect("完整链路必须返回成功");
-
-        let paths = captured_paths.lock().unwrap().clone();
-        assert_eq!(
-            paths,
-            vec![
-                "/alpha/whoami?limits=1",
-                "/alpha/billing/credits?orgId=org-1",
-                "/alpha/billing/subscriptions?orgId=org-1",
-                "/alpha/usage/summary?since=2026-09-13T01%3A01%3A27.000Z&orgId=org-1"
-            ]
-        );
-        assert!(quota.success);
-        assert_eq!(quota.tiers.len(), 3);
-        assert_eq!(quota.tiers[0].name, TIER_FIVE_HOUR);
-        assert_eq!(quota.tiers[1].name, TIER_WEEKLY_LIMIT);
-        assert_eq!(quota.tiers[2].name, TIER_MONTHLY);
-        handle.join().expect("server thread");
-    }
-
-    #[test]
     fn opencode_go_detects_current_and_legacy_bases_but_not_zen() {
         // Claude Desktop 预设 base 是 /inference/go/anthropic，Codex/OpenCode/Pi
         // 是 /inference/go/v1；旧入口 /zen/go[/v1] 仍可用，也要命中；Zen 按量版
@@ -2800,86 +1855,6 @@ mod tests {
             json!({ "error": { "message": "Invalid API key" } }),
         ] {
             assert!(parse_mimo_token_plan_tiers(&body).is_empty(), "{body}");
-        }
-    }
-
-    /// 响应取自官方文档示例（openkodo.ai/docs/api）。
-    #[tokio::test]
-    async fn openkodo_shows_plan_shares_not_money() {
-        ensure_no_proxy_for_loopback();
-        let body = json!({
-            "api_version": 1,
-            "plan": "Pro",
-            "credits_remaining_micros": 201731189,
-            "credits_included_micros": 250000000,
-            "cost_5h_micros": 35400000,
-            "plan_used_pct": 19.3,
-            "window_5h_used_pct": 94.4,
-            "window_7d_used_pct": 38.6,
-            "resets_5h_at": "2026-11-30T16:11:44Z",
-            "resets_7d_at": "0001-01-01T00:00:00Z",
-            "period_end": "2026-12-30T10:02:22Z"
-        });
-        let (base, paths, handle) =
-            spawn_sequence_server(vec![Some(http_response("200 OK", &body.to_string()))]);
-        let quota = query_openkodo_at(&format!("{base}/api/plugin/usage"), "ok_live_test")
-            .await
-            .unwrap();
-        handle.join().unwrap();
-
-        assert_eq!(*paths.lock().unwrap(), ["/api/plugin/usage"]);
-        assert!(quota.success);
-        assert_eq!(quota.plan_name.as_deref(), Some("Pro"));
-        assert!(quota.credits_balance.is_none());
-        let tiers: Vec<_> = quota
-            .tiers
-            .iter()
-            .map(|tier| {
-                assert!(tier.used_value_usd.is_none() && tier.max_value_usd.is_none());
-                (
-                    tier.name.as_str(),
-                    tier.utilization,
-                    tier.resets_at.as_deref(),
-                )
-            })
-            .collect();
-        assert_eq!(
-            tiers,
-            [
-                (TIER_FIVE_HOUR, 94.4, Some("2026-11-30T16:11:44Z")),
-                // Go 的零值时间不当成重置时间
-                (TIER_WEEKLY_LIMIT, 38.6, None),
-                (TIER_MONTHLY, 19.3, Some("2026-12-30T10:02:22Z")),
-            ]
-        );
-    }
-
-    #[tokio::test]
-    async fn openkodo_reports_missing_plan_bad_key_and_unknown_shape() {
-        ensure_no_proxy_for_loopback();
-        let no_plan = json!({"plan": "No plan", "credits_included_micros": 0, "plan_used_pct": 0});
-        for (status, body, expired, message) in [
-            ("200 OK", no_plan, false, "No active OpenKodo plan"),
-            ("200 OK", json!({"plan": "Go"}), false, "Unexpected usage"),
-            ("401 Unauthorized", json!({"error": {}}), true, "HTTP 401"),
-            (
-                "429 Too Many Requests",
-                json!({"error": {}}),
-                false,
-                "HTTP 429",
-            ),
-        ] {
-            let (base, handle) = spawn_once_server(Some(http_response(status, &body.to_string())));
-            let quota = query_openkodo_at(&base, "ok_live_test").await.unwrap();
-            handle.join().unwrap();
-            assert!(!quota.success && quota.tiers.is_empty(), "{status}");
-            assert_eq!(
-                matches!(quota.credential_status, CredentialStatus::Expired),
-                expired,
-                "{status}"
-            );
-            let error = quota.error.unwrap();
-            assert!(error.contains(message), "{error}");
         }
     }
 
@@ -3610,13 +2585,19 @@ mod tests {
 
     // ── 传输层错误通道语义：瞬时 → Err（前端 reject/retry），确定性 → Ok(success:false) ──
     //
-    // ZenMux 直接请求 base_url，用本地 listener 驱动它的真实 HTTP
+    // 智谱的查询能指定网址，用本地 listener 驱动它的真实 HTTP
     // 路径，锁定 send 失败 / 读体中断 / 4xx / 非法 JSON 各自落在哪条通道。
     // balance / subscription 服务与本文件共用同一折叠模式，这里的用例同时充当
     // 三个服务的语义回归锚。
 
-    use super::{get_coding_plan_quota, query_zenmux};
+    use super::{get_coding_plan_quota, SubscriptionQuota};
     use std::io::{Read, Write};
+
+    async fn query_local(url: &str, api_key: &str) -> Result<SubscriptionQuota, String> {
+        query_zhipu_at(url, api_key)
+            .await
+            .map(CodingPlanOutcome::into_quota)
+    }
 
     /// 测试进程内可能有其他用例临时 set_var HTTP_PROXY（http_client 的
     /// loopback 检测测试），NO_PROXY 保证本地回环请求始终直连。
@@ -3695,7 +2676,7 @@ mod tests {
         let port = listener.local_addr().expect("local addr").port();
         drop(listener);
 
-        let result = query_zenmux(&format!("http://127.0.0.1:{port}"), "k").await;
+        let result = query_local(&format!("http://127.0.0.1:{port}"), "k").await;
         let err = result.expect_err("send 失败必须走 Err 通道（瞬时，前端 reject 后重试）");
         assert!(err.contains("Network error"), "err={err}");
     }
@@ -3704,7 +2685,7 @@ mod tests {
     async fn transient_connection_closed_before_response_returns_err() {
         let (base_url, handle) = spawn_once_server(None);
 
-        let result = query_zenmux(&base_url, "k").await;
+        let result = query_local(&base_url, "k").await;
         let err = result.expect_err("响应前连接中断必须走 Err 通道（瞬时）");
         assert!(err.contains("Network error"), "err={err}");
         handle.join().expect("server thread");
@@ -3720,7 +2701,7 @@ mod tests {
                 .to_string(),
         ));
 
-        let result = query_zenmux(&base_url, "k").await;
+        let result = query_local(&base_url, "k").await;
         let err = result.expect_err("读体中断必须走 Err 通道（瞬时，前端 reject 后重试）");
         assert!(err.contains("Failed to read response"), "err={err}");
         handle.join().expect("server thread");
@@ -3730,7 +2711,7 @@ mod tests {
     async fn deterministic_http_401_stays_ok_with_auth_error() {
         let (base_url, handle) = spawn_once_server(Some(http_response("401 Unauthorized", "{}")));
 
-        let quota = query_zenmux(&base_url, "k")
+        let quota = query_local(&base_url, "k")
             .await
             .expect("鉴权失败是确定性失败，必须保持 Ok(success:false) 展示文案");
         assert!(!quota.success);
@@ -3745,7 +2726,7 @@ mod tests {
         let (base_url, handle) =
             spawn_once_server(Some(http_response("429 Too Many Requests", "slow down")));
 
-        let quota = query_zenmux(&base_url, "k")
+        let quota = query_local(&base_url, "k")
             .await
             .expect("非 2xx 保持 Ok(success:false)，状态码留在文案里交前端分类");
         assert!(!quota.success);
@@ -3761,7 +2742,7 @@ mod tests {
         // 完整读到响应体但不是 JSON → is_decode → 确定性解析失败
         let (base_url, handle) = spawn_once_server(Some(http_response("200 OK", "not-json")));
 
-        let quota = query_zenmux(&base_url, "k")
+        let quota = query_local(&base_url, "k")
             .await
             .expect("完整但非法的响应体是确定性失败，必须保持 Ok(success:false)");
         assert!(!quota.success);
@@ -4017,18 +2998,8 @@ mod tests {
                 None,
             ),
             ("https://api.z.ai.relay.example.com/api/anthropic", None),
-            ("https://zenmux.ai/api/anthropic", Some("zenmux")),
-            ("https://zenmux.example.com/api", None),
             ("https://opencode.ai:8443/zen/go/v1", Some("opencode_go")),
             ("https://relay.example.com/opencode.ai/zen/go/v1", None),
-            (
-                "https://api.commandcode.ai/provider?x=1",
-                Some("command_code"),
-            ),
-            (
-                "https://relay.example.com/api.commandcode.ai/provider",
-                None,
-            ),
             (
                 "https://ark.cn-beijing.volces.com./api/plan/v3",
                 Some("volcengine"),

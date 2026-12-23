@@ -179,36 +179,14 @@ impl Default for SkillStore {
     fn default() -> Self {
         SkillStore {
             skills: HashMap::new(),
-            repos: vec![
-                SkillRepo {
-                    host: default_repo_host(),
-                    owner: "anthropics".to_string(),
-                    name: "skills".to_string(),
-                    branch: "main".to_string(),
-                    enabled: true,
-                },
-                SkillRepo {
-                    host: default_repo_host(),
-                    owner: "ComposioHQ".to_string(),
-                    name: "awesome-claude-skills".to_string(),
-                    branch: "master".to_string(),
-                    enabled: true,
-                },
-                SkillRepo {
-                    host: default_repo_host(),
-                    owner: "cexll".to_string(),
-                    name: "myclaude".to_string(),
-                    branch: "master".to_string(),
-                    enabled: true,
-                },
-                SkillRepo {
-                    host: default_repo_host(),
-                    owner: "JimLiu".to_string(),
-                    name: "baoyu-skills".to_string(),
-                    branch: "main".to_string(),
-                    enabled: true,
-                },
-            ],
+            // Privacy fork: only Anthropic's own repository; the user adds others.
+            repos: vec![SkillRepo {
+                host: default_repo_host(),
+                owner: "anthropics".to_string(),
+                name: "skills".to_string(),
+                branch: "main".to_string(),
+                enabled: true,
+            }],
         }
     }
 }

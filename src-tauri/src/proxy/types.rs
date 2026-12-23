@@ -193,7 +193,7 @@ fn default_true() -> bool {
 }
 
 fn default_log_level() -> String {
-    "info".to_string()
+    "warn".to_string()
 }
 
 impl Default for RectifierConfig {
@@ -330,7 +330,7 @@ impl Default for LogConfig {
     fn default() -> Self {
         Self {
             enabled: true,
-            level: "info".to_string(),
+            level: default_log_level(),
         }
     }
 }
@@ -435,7 +435,7 @@ mod tests {
     fn test_log_config_default() {
         let config = LogConfig::default();
         assert!(config.enabled);
-        assert_eq!(config.level, "info");
+        assert_eq!(config.level, "warn");
     }
 
     #[test]
@@ -443,7 +443,7 @@ mod tests {
         let json = "{}";
         let config: LogConfig = serde_json::from_str(json).unwrap();
         assert!(config.enabled);
-        assert_eq!(config.level, "info");
+        assert_eq!(config.level, "warn");
     }
 
     #[test]

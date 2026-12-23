@@ -54,13 +54,6 @@ interface WebDavPreset {
 
 const WEBDAV_PRESETS: WebDavPreset[] = [
   {
-    id: "jianguoyun",
-    label: "settings.webdavSync.presets.jianguoyun",
-    baseUrl: "https://dav.jianguoyun.com/dav/",
-    hint: "settings.webdavSync.presets.jianguoyunHint",
-    matchPattern: "jianguoyun.com",
-  },
-  {
     id: "nextcloud",
     label: "settings.webdavSync.presets.nextcloud",
     baseUrl: "https://your-server/remote.php/dav/files/USERNAME/",
@@ -99,9 +92,6 @@ function detectS3Preset(endpoint?: string | null): string {
   // No endpoint means the AWS default endpoint is in use.
   if (!value) return "aws-s3";
   if (value.includes(".r2.cloudflarestorage.com")) return "s3-r2";
-  if (value.includes(".aliyuncs.com")) return "s3-oss";
-  if (value.includes(".myqcloud.com")) return "s3-cos";
-  if (value.includes(".myhuaweicloud.com")) return "s3-obs";
   if (value.includes("amazonaws.com")) return "aws-s3";
   return "s3-custom";
 }
@@ -134,24 +124,6 @@ const S3_PRESETS: S3Preset[] = [
     label: "settings.s3Sync.presets.r2",
     hint: "settings.s3Sync.presets.r2Hint",
     regionPlaceholder: "auto",
-  },
-  {
-    id: "s3-oss",
-    label: "settings.s3Sync.presets.oss",
-    hint: "settings.s3Sync.presets.ossHint",
-    regionPlaceholder: "cn-hangzhou",
-  },
-  {
-    id: "s3-cos",
-    label: "settings.s3Sync.presets.cos",
-    hint: "settings.s3Sync.presets.cosHint",
-    regionPlaceholder: "ap-guangzhou",
-  },
-  {
-    id: "s3-obs",
-    label: "settings.s3Sync.presets.obs",
-    hint: "settings.s3Sync.presets.obsHint",
-    regionPlaceholder: "cn-north-4",
   },
   {
     id: "s3-custom",

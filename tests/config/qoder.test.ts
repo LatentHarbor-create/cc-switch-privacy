@@ -9,22 +9,17 @@ describe("Qoder edition selection", () => {
     vi.unstubAllEnvs();
   });
 
-  it.each(["zh", "zh-CN", "zh-TW", "zh-Hant"])(
-    "defaults %s to China",
+  it.each(["zh", "zh-CN", "zh-TW", "zh-HK", "en", "ja"])(
+    "defaults %s to international",
     (language) => {
-      expect(qoderEdition(undefined, language)).toBe("cn");
+      expect(qoderEdition(undefined, language)).toBe("global");
+      expect(qoderEdition({}, language)).toBe("global");
     },
   );
 
-  it.each(["en", "ja", "tr"])("defaults %s to international", (language) => {
-    expect(qoderEdition(undefined, language)).toBe("global");
-  });
-
-  it("keeps a manual choice when the language changes", () => {
-    expect(qoderEdition({ qoderEdition: "global", language: "zh" })).toBe(
-      "global",
-    );
-    expect(qoderEdition({ qoderEdition: "cn", language: "en" })).toBe("cn");
+  it("keeps a manual choice", () => {
+    expect(qoderEdition({ qoderEdition: "global" }, "zh")).toBe("global");
+    expect(qoderEdition({ qoderEdition: "cn" }, "en")).toBe("cn");
   });
 
   it("maps each edition to its CLI tool", () => {

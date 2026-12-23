@@ -553,6 +553,8 @@
       "quotaPaceDisplayHelp": "Kota çubuklarında tüketim hızı rozetlerinin ve zaman işaretçilerinin nerede gösterileceğini seçin.",
       "sidebarAndHeader": "Kenar çubuğu ve başlık",
       "visibleApps": "Kenar çubuğunda gösterilen uygulamalar",
+      "showMainlandServices": "Çin anakarası hizmetlerini göster",
+      "showMainlandServicesHelp": "Volcengine, Kimi (Çin) ve WorkBuddy'nin Çin sürümü gibi Çin anakarasında çalışan sağlayıcı ön ayarlarını, giriş seçeneklerini ve uygulama sürümlerini ekler. Varsayılan olarak gizlidir. Daha önce eklediğiniz sağlayıcılar ve hesaplar etkilenmez.",
       "goToApps": "Uygulamaları seç",
       "updates": "Uygulamalarınızın yeni sürümleri",
       "checkToolUpdates": "Açılışta uygulama güncellemelerini kontrol et",
@@ -659,8 +661,8 @@
         },
         "levelDesc": {
           "error": "Yalnızca kritik hatalar",
-          "warn": "Hatalar + uyarılar",
-          "info": "Genel çalışma bilgisi (varsayılan)",
+          "warn": "Hatalar + uyarılar (varsayılan)",
+          "info": "Genel çalışma bilgisi",
           "debug": "SSE akışı ve istek/yanıt dahil ayrıntılı bilgi",
           "trace": "Tüm günlükler, çoğu ayrıntılı"
         }
@@ -838,8 +840,6 @@
       "missingUrl": "Lütfen WebDAV sunucu URL'sini girin",
       "presets": {
         "label": "Sağlayıcı",
-        "jianguoyun": "Jianguoyun",
-        "jianguoyunHint": "Jianguoyun güvenlik ayarlarında bir \"Uygulama Şifresi\" oluşturun. Giriş şifrenizi kullanmayın.",
         "nextcloud": "Nextcloud",
         "nextcloudHint": "Sunucunuzu Nextcloud alanınızla ve USERNAME kısmını kullanıcı adınızla değiştirin.",
         "synology": "Synology NAS",
@@ -909,12 +909,6 @@
         "minioHint": "Özel uç nokta gerekli, ör. http://minio.local:9000. Bölgesi 'us-east-1' olabilir.",
         "r2": "Cloudflare R2",
         "r2Hint": "Uç nokta: https://<account_id>.r2.cloudflarestorage.com. Bölge: 'auto'.",
-        "oss": "Alibaba Bulut OSS",
-        "ossHint": "Bitiş noktası: https://oss-<region>.aliyuncs.com. Bölge: cn-hangzhou, cn-shanghai, vb.",
-        "cos": "Tencent Bulut COS",
-        "cosHint": "Uç nokta: https://cos.<region>.myqcloud.com. Bölge: ap-guangzhou, ap-beijing vb.",
-        "obs": "Huawei OBS'si",
-        "obsHint": "Bitiş noktası: https://obs.<region>.myhuaweicloud.com. Bölge: cn-north-4, cn-east-3 vb.",
         "custom": "S3 Uyumlu (Özel)",
         "customHint": "S3 uyumlu herhangi bir hizmet. Özel uç nokta gerekli."
       },
@@ -1003,7 +997,8 @@
     },
     "autoReload": "Veriler yenilendi",
     "languageOptionChinese": "简体中文",
-    "languageOptionTraditionalChinese": "繁體中文",
+    "languageOptionTraditionalChinese": "繁體中文（台灣）",
+    "languageOptionHongKongChinese": "繁體中文（香港）",
     "languageOptionEnglish": "English",
     "languageOptionJapanese": "日本語",
     "languageOptionTurkish": "Türkçe",
@@ -1892,17 +1887,10 @@
     "providerKeyStatusLoading": "Sağlayıcı tanımlayıcı durumu hâlâ yükleniyor. Lütfen kısa süre sonra tekrar deneyin.",
     "getApiKey": "API Anahtarını Alın",
     "presets": {
-      "ucloud": "Compshare",
-      "ucloudCoding": "Compshare Kodlama Planı",
-      "shengsuanyun": "Shengsuanyun",
-      "qiniu": "Qiniu",
       "doubaoseed": "Volcengine Doubao",
       "openrouter": "OpenRouter",
       "deepseek": "DeepSeek",
-      "together": "Birlikte Yapay Zeka",
-      "tuzi": "Tu-zi",
-      "yylx": "YYLX",
-      "tokenfactory": "TokenFactory"
+      "together": "Birlikte Yapay Zeka"
     },
     "parameterConfig": "Parametre Yapılandırması - {{name}} *",
     "mainModel": "Ana Model (isteğe bağlı)",
@@ -1929,7 +1917,10 @@
       "apiKeyRequired": "API anahtarını girin",
       "modelIdRequired": "Model kimliğini girin",
       "modelIdDuplicate": "Yinelenen model kimliği: {{model}}",
-      "contextWindowRequired": "Bağlam penceresini girin"
+      "contextWindowRequired": "Bağlam penceresini girin",
+      "websiteUrlInvalid": "Geçerli bir web adresi girin",
+      "configRequired": "Yapılandırmayı girin",
+      "configInvalid": "Yapılandırma geçerli bir JSON değil: {{error}}"
     },
     "configJsonError": "Yapılandırma JSON biçim hatası, lütfen sözdizimini kontrol edin",
     "configTomlError": "config.toml biçim hatası, lütfen sözdizimini kontrol edin",

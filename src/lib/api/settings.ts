@@ -1,4 +1,9 @@
 import { invoke } from "@tauri-apps/api/core";
+import {
+  onlineToolChecksAllowed,
+  rememberLatestVersions,
+  withKnownLatestVersions,
+} from "@/lib/toolOnlineChecks";
 import type {
   Settings,
   WebDavSyncSettings,
@@ -368,7 +373,13 @@ export const settingsApi = {
       manual_update_only?: boolean;
     }>
   > {
-    return await invoke("get_tool_versions", { tools, wslShellByTool });
+    const checkLatest = onlineToolChecksAllowed();
+    const versions = await invoke<
+      Awaited<ReturnType<typeof settingsApi.getToolVersions>>
+    >("get_tool_versions", { tools, wslShellByTool, checkLatest });
+    if (!checkLatest) return withKnownLatestVersions(versions);
+    rememberLatestVersions(versions);
+    return versions;
   },
 
   async getInstallManagerAvailability(
@@ -435,7 +446,7 @@ export const settingsApi = {
     return invoke("get_tool_installation_updates", {
       tool,
       path,
-      includeLatest,
+      includeLatest: Boolean(includeLatest) && onlineToolChecksAllowed(),
     });
   },
 

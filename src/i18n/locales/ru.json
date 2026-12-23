@@ -553,6 +553,8 @@
       "quotaPaceDisplayHelp": "Выберите, где показывать значки темпа расхода и отметки времени на шкалах квот.",
       "sidebarAndHeader": "Боковая панель и заголовок",
       "visibleApps": "Приложения на боковой панели",
+      "showMainlandServices": "Показывать сервисы материкового Китая",
+      "showMainlandServicesHelp": "Добавляет шаблоны провайдеров, способы входа и редакции приложений, работающие в материковом Китае: например, Volcengine, Kimi (Китай) и китайскую редакцию WorkBuddy. По умолчанию скрыто. Уже добавленные провайдеры и аккаунты не затрагиваются.",
       "goToApps": "Открыть «Приложения»",
       "updates": "Новые версии приложений",
       "checkToolUpdates": "Проверять новые версии приложений при запуске",
@@ -659,8 +661,8 @@
         },
         "levelDesc": {
           "error": "Только критические ошибки",
-          "warn": "Ошибки и предупреждения",
-          "info": "Общая информация о работе (по умолчанию)",
+          "warn": "Ошибки и предупреждения (по умолчанию)",
+          "info": "Общая информация о работе",
           "debug": "Подробная информация, включая SSE-поток и запрос/ответ",
           "trace": "Все логи, самый подробный режим"
         }
@@ -838,8 +840,6 @@
       "missingUrl": "Введите URL сервера WebDAV",
       "presets": {
         "label": "Провайдер",
-        "jianguoyun": "Jianguoyun",
-        "jianguoyunHint": "Создайте «пароль приложения» в настройках безопасности Jianguoyun. Не используйте пароль от входа.",
         "nextcloud": "Nextcloud",
         "nextcloudHint": "Замените your-server на домен Nextcloud, а USERNAME — на имя пользователя.",
         "synology": "Synology NAS",
@@ -909,12 +909,6 @@
         "minioHint": "Требуется пользовательская конечная точка, например http://minio.local:9000. Регион можно указать как us-east-1.",
         "r2": "Cloudflare R2",
         "r2Hint": "Конечная точка: https://<account_id>.r2.cloudflarestorage.com. Регион: 'auto'.",
-        "oss": "Alibaba Cloud OSS",
-        "ossHint": "Конечная точка: https://oss-<region>.aliyuncs.com. Примеры региона: cn-hangzhou, cn-shanghai.",
-        "cos": "Tencent Cloud COS",
-        "cosHint": "Конечная точка: https://cos.<region>.myqcloud.com. Примеры региона: ap-guangzhou, ap-beijing.",
-        "obs": "Huawei OBS",
-        "obsHint": "Конечная точка: https://obs.<region>.myhuaweicloud.com. Примеры региона: cn-north-4, cn-east-3.",
         "custom": "S3-совместимый сервис (пользовательский)",
         "customHint": "Любой S3-совместимый сервис. Требуется пользовательская конечная точка."
       },
@@ -1003,7 +997,8 @@
     },
     "autoReload": "Данные обновлены",
     "languageOptionChinese": "简体中文",
-    "languageOptionTraditionalChinese": "繁體中文",
+    "languageOptionTraditionalChinese": "繁體中文（台灣）",
+    "languageOptionHongKongChinese": "繁體中文（香港）",
     "languageOptionEnglish": "English",
     "languageOptionJapanese": "日本語",
     "languageOptionTurkish": "Türkçe",
@@ -1979,17 +1974,10 @@
     "providerKeyStatusLoading": "Статус идентификатора провайдера ещё загружается. Попробуйте чуть позже.",
     "getApiKey": "Получить API-ключ",
     "presets": {
-      "ucloud": "Compshare",
-      "ucloudCoding": "Compshare Coding Plan",
-      "shengsuanyun": "Shengsuanyun",
-      "qiniu": "Qiniu",
       "doubaoseed": "Volcengine Doubao",
       "openrouter": "OpenRouter",
       "deepseek": "DeepSeek",
-      "together": "Together AI",
-      "tuzi": "Tu-zi",
-      "yylx": "YYLX",
-      "tokenfactory": "TokenFactory"
+      "together": "Together AI"
     },
     "parameterConfig": "Параметры конфигурации - {{name}} *",
     "mainModel": "Основная модель (необязательно)",
@@ -2016,7 +2004,10 @@
       "apiKeyRequired": "Введите API-ключ",
       "modelIdRequired": "Введите ID модели",
       "modelIdDuplicate": "Повторяющийся ID модели: {{model}}",
-      "contextWindowRequired": "Введите размер контекстного окна"
+      "contextWindowRequired": "Введите размер контекстного окна",
+      "websiteUrlInvalid": "Введите корректный веб-адрес",
+      "configRequired": "Введите конфигурацию",
+      "configInvalid": "Конфигурация не является корректным JSON: {{error}}"
     },
     "configJsonError": "Ошибка формата JSON конфигурации, проверьте синтаксис",
     "configTomlError": "Ошибка формата config.toml, проверьте синтаксис",

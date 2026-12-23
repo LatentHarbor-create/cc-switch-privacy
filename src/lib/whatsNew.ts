@@ -83,6 +83,7 @@ export function markSeen(
 }
 
 export function resolveWhatsNewLanguage(language: string): WhatsNewLanguage {
+  if (language === "zh-HK") return "zh-TW";
   return (WHATS_NEW_LANGUAGES as readonly string[]).includes(language)
     ? (language as WhatsNewLanguage)
     : "en";

@@ -298,13 +298,6 @@ describe("injectCodingPlanUsageScript", () => {
     ).toMatchObject({ enabled: true, codingPlanProvider: "kimi" });
   });
 
-  it("keeps ZenMux claude-only", () => {
-    const settingsConfig = { options: { baseURL: "https://zenmux.ai/api/v1" } };
-    expect(
-      inject("opencode", { settingsConfig }).meta?.usage_script,
-    ).toBeUndefined();
-  });
-
   it("preselects Volcengine without enabling it (needs AccessKey first)", () => {
     expect(
       inject("opencode", {

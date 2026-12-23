@@ -149,26 +149,25 @@ describe("Kimi official account login", () => {
     fireEvent.click(screen.getByRole("button", { name: "添加账号" }));
     fireEvent.click(screen.getByRole("button", { name: "kimi.oauth.signIn" }));
     await flush();
-    expect(kimiOAuthApi.start).toHaveBeenLastCalledWith(
-      "mainland-cn",
-      undefined,
-    );
+    expect(kimiOAuthApi.start).toHaveBeenLastCalledWith("global", undefined);
   });
 
   it("signs in to the region chosen before starting", async () => {
     await setup();
     fireEvent.click(screen.getByRole("button", { name: "添加账号" }));
-    fireEvent.click(screen.getByRole("button", { name: "kimi.oauth.global" }));
+    fireEvent.click(
+      screen.getByRole("button", { name: "kimi.oauth.mainland-cn" }),
+    );
     fireEvent.click(screen.getByRole("button", { name: "kimi.oauth.signIn" }));
     await flush();
-    expect(kimiOAuthApi.start).toHaveBeenCalledWith("global", undefined);
+    expect(kimiOAuthApi.start).toHaveBeenCalledWith("mainland-cn", undefined);
   });
 
   it("keeps the authorization code available when opening the browser fails", async () => {
     mocks.openExternal.mockRejectedValue(new Error("No browser"));
     await setup();
     await start();
-    expect(kimiOAuthApi.start).toHaveBeenCalledWith("mainland-cn", undefined);
+    expect(kimiOAuthApi.start).toHaveBeenCalledWith("global", undefined);
     expect(screen.getByText(device.userCode)).toBeInTheDocument();
     expect(mocks.openExternal).toHaveBeenCalledWith(device.verificationUri);
     fireEvent.click(screen.getByRole("button", { name: "打开授权页面" }));
@@ -298,10 +297,7 @@ describe("Kimi official account login", () => {
       fireEvent.click(screen.getByRole("button", { name: "重试" }));
       await flush();
       expect(kimiOAuthApi.start).toHaveBeenCalledTimes(2);
-      expect(kimiOAuthApi.start).toHaveBeenLastCalledWith(
-        "mainland-cn",
-        undefined,
-      );
+      expect(kimiOAuthApi.start).toHaveBeenLastCalledWith("global", undefined);
     },
   );
 

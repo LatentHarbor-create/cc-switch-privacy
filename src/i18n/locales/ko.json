@@ -553,6 +553,8 @@
       "quotaPaceDisplayHelp": "주기 대비 소비 속도 배지(여유/적정/빠름/과속)와 진행 막대의 시간 기준선을 표시할 위치를 선택합니다.",
       "sidebarAndHeader": "사이드바 및 헤더",
       "visibleApps": "사이드바에 표시되는 앱",
+      "showMainlandServices": "중국 본토 서비스 표시",
+      "showMainlandServicesHelp": "Volcengine, Kimi(중국), WorkBuddy 중국판처럼 중국 본토에서 운영되는 공급자 프리셋, 로그인 옵션, 앱 에디션을 표시합니다. 기본적으로 숨겨져 있습니다. 이미 추가한 공급자와 계정에는 영향을 주지 않습니다.",
       "goToApps": "‘앱’ 페이지 열기",
       "updates": "앱의 새 버전",
       "checkToolUpdates": "시작 시 앱의 새 버전 확인",
@@ -659,8 +661,8 @@
         },
         "levelDesc": {
           "error": "심각한 오류만",
-          "warn": "오류 + 경고",
-          "info": "일반 작업 정보(기본값)",
+          "warn": "오류 + 경고(기본값)",
+          "info": "일반 작업 정보",
           "debug": "SSE 스트림 및 요청/응답을 포함한 세부 정보",
           "trace": "모든 로그, 가장 자세한 로그"
         }
@@ -838,8 +840,6 @@
       "missingUrl": "WebDAV 서버 URL을 입력하세요",
       "presets": {
         "label": "공급자",
-        "jianguoyun": "Jianguoyun",
-        "jianguoyunHint": "Jianguoyun의 ‘보안 옵션’에서 ‘타사 앱 비밀번호’를 생성하세요. 로그인 비밀번호를 사용하지 마세요.",
         "nextcloud": "Nextcloud",
         "nextcloudHint": "your-server를 Nextcloud 도메인으로 바꾸고 USERNAME을 사용자 이름으로 바꾸세요.",
         "synology": "Synology NAS",
@@ -909,12 +909,6 @@
         "minioHint": "사용자 지정 엔드포인트가 필요합니다. 예: http://minio.local:9000. 리전은 'us-east-1'로 설정할 수 있습니다.",
         "r2": "Cloudflare R2",
         "r2Hint": "엔드포인트: https://<account_id>.r2.cloudflarestorage.com. 리전: 'auto'.",
-        "oss": "Alibaba Cloud OSS",
-        "ossHint": "엔드포인트: https://oss-<region>.aliyuncs.com. 리전: cn-hangzhou, cn-shanghai 등",
-        "cos": "Tencent Cloud COS",
-        "cosHint": "엔드포인트: https://cos.<region>.myqcloud.com. 리전: ap-guangzhou, ap-beijing 등",
-        "obs": "Huawei OBS",
-        "obsHint": "엔드포인트: https://obs.<region>.myhuaweicloud.com. 리전: cn-north-4, cn-east-3 등",
         "custom": "S3 호환 (사용자 지정)",
         "customHint": "모든 S3 호환 서비스를 지원합니다. 사용자 지정 엔드포인트가 필요합니다."
       },
@@ -1003,7 +997,8 @@
     },
     "autoReload": "데이터를 새로 고쳤습니다",
     "languageOptionChinese": "简体中文",
-    "languageOptionTraditionalChinese": "繁體中文",
+    "languageOptionTraditionalChinese": "繁體中文（台灣）",
+    "languageOptionHongKongChinese": "繁體中文（香港）",
     "languageOptionEnglish": "English",
     "languageOptionJapanese": "日本語",
     "languageOptionTurkish": "Türkçe",
@@ -1979,17 +1974,10 @@
     "providerKeyStatusLoading": "공급자 식별자 상태를 불러오는 중입니다. 잠시 후 다시 시도해 주세요.",
     "getApiKey": "API 키 가져오기",
     "presets": {
-      "ucloud": "Compshare",
-      "ucloudCoding": "Compshare Coding Plan",
-      "shengsuanyun": "Shengsuanyun",
-      "qiniu": "Qiniu",
       "doubaoseed": "Volcengine Doubao",
       "openrouter": "OpenRouter",
       "deepseek": "DeepSeek",
-      "together": "Together AI",
-      "tuzi": "Tu-zi",
-      "yylx": "YYLX",
-      "tokenfactory": "TokenFactory"
+      "together": "Together AI"
     },
     "parameterConfig": "매개변수 설정 - {{name}} *",
     "mainModel": "주 모델(선택 사항)",
@@ -2016,7 +2004,10 @@
       "apiKeyRequired": "API Key를 입력하세요.",
       "modelIdRequired": "모델 ID를 입력하세요.",
       "modelIdDuplicate": "모델 ID가 중복됩니다: {{model}}",
-      "contextWindowRequired": "컨텍스트 창을 입력하세요."
+      "contextWindowRequired": "컨텍스트 창을 입력하세요.",
+      "websiteUrlInvalid": "올바른 웹 주소를 입력하세요",
+      "configRequired": "설정 내용을 입력하세요",
+      "configInvalid": "설정이 올바른 JSON이 아닙니다: {{error}}"
     },
     "configJsonError": "설정 JSON 형식 오류입니다. 구문을 확인하세요.",
     "configTomlError": "config.toml 형식 오류입니다. 구문을 확인하세요.",

@@ -430,27 +430,6 @@ describe("DeepLinkImportDialog", () => {
     },
   );
 
-  it("does not show a usage row for ZenMux outside Claude", async () => {
-    render(<DeepLinkImportDialog />, { wrapper: Wrapper });
-
-    act(() => {
-      deliverDeepLink({
-        version: "v1",
-        resource: "provider",
-        app: "codex",
-        name: "ZenMux Provider",
-        homepage: "https://example.com",
-        endpoint: "https://zenmux.ai/api/v1",
-        apiKey: "sk-provider-key",
-      });
-    });
-
-    await waitFor(() => {
-      expect(screen.getByText("ZenMux Provider")).toBeInTheDocument();
-    });
-    expect(screen.queryByText("用量查询")).not.toBeInTheDocument();
-  });
-
   it("shows a link that arrived before the dialog mounted (cold start)", async () => {
     // 冷启动时链接早于前端监听到达，后端已暂存；组件挂载后必须主动取一次
     setPendingDeepLink({

@@ -31,6 +31,10 @@ import {
 } from "@/utils/errorUtils";
 import { isWindows } from "@/lib/platform";
 import { isUpdateAvailable, isPrereleaseVersion } from "@/lib/version";
+import {
+  allowOnlineToolChecks,
+  lastOnlineToolCheck,
+} from "@/lib/toolOnlineChecks";
 
 /**
  * 「应用」页的安装 / 升级 / 卸载逻辑。任务、确认队列和版本结果放在模块级的
@@ -597,6 +601,7 @@ export function checkToolUpdatesInBackground(): Promise<void> {
 }
 
 async function runBackgroundToolCheck(): Promise<void> {
+  allowOnlineToolChecks();
   const cache = toolManagementState.toolVersionsCache;
   const refreshCacheTime =
     !cache || Date.now() - cache.at >= TOOL_VERSIONS_CACHE_TTL_MS;
@@ -1192,6 +1197,7 @@ export function useToolManagement(
   ]);
 
   const checkForUpdates = useCallback(async () => {
+    allowOnlineToolChecks();
     await Promise.all([
       loadAllToolVersions({ force: true }),
       loadInstallations({ force: true }),
@@ -2243,6 +2249,7 @@ export function useToolManagement(
     isDiagnosingAll,
     isAnyBusy,
     lastCheckedAt,
+    lastOnlineCheckAt: lastOnlineToolCheck(),
     wslShellByTool,
     checkForUpdates,
     retryToolDetection: (toolName: ToolName) =>

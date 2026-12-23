@@ -553,6 +553,8 @@
       "quotaPaceDisplayHelp": "Legt fest, wo Tempo-Abzeichen und Zeitmarkierungen auf Kontingentbalken angezeigt werden.",
       "sidebarAndHeader": "Seitenleiste und Kopfzeile",
       "visibleApps": "In der Seitenleiste angezeigte Apps",
+      "showMainlandServices": "Dienste vom chinesischen Festland anzeigen",
+      "showMainlandServicesHelp": "Zeigt Anbietervorlagen, Anmeldeoptionen und App-Editionen, die auf dem chinesischen Festland betrieben werden, z. B. Volcengine, Kimi (China) und die China-Edition von WorkBuddy. Standardmäßig ausgeblendet. Bereits hinzugefügte Anbieter und Konten sind nicht betroffen.",
       "goToApps": "Apps öffnen",
       "updates": "Neue Versionen Ihrer Apps",
       "checkToolUpdates": "Beim Start nach neuen Versionen Ihrer Apps suchen",
@@ -659,8 +661,8 @@
         },
         "levelDesc": {
           "error": "Nur kritische Fehler",
-          "warn": "Fehler und Warnungen",
-          "info": "Allgemeine Betriebsinformationen (Standard)",
+          "warn": "Fehler und Warnungen (Standard)",
+          "info": "Allgemeine Betriebsinformationen",
           "debug": "Detaillierte Informationen inkl. SSE-Stream und Anfrage/Antwort",
           "trace": "Alle Protokolle, am ausführlichsten"
         }
@@ -838,8 +840,6 @@
       "missingUrl": "Bitte geben Sie die WebDAV-Server-URL ein",
       "presets": {
         "label": "Anbieter",
-        "jianguoyun": "Jianguoyun",
-        "jianguoyunHint": "Erzeugen Sie in den Sicherheitseinstellungen von Jianguoyun ein „App-Passwort“. Verwenden Sie nicht Ihr Anmeldepasswort.",
         "nextcloud": "Nextcloud",
         "nextcloudHint": "Ersetzen Sie your-server durch Ihre Nextcloud-Domain und USERNAME durch Ihren Benutzernamen.",
         "synology": "Synology NAS",
@@ -909,12 +909,6 @@
         "minioHint": "Ein benutzerdefinierter Endpunkt ist erforderlich, z. B. http://minio.local:9000. Die Region kann „us-east-1“ sein.",
         "r2": "Cloudflare R2",
         "r2Hint": "Endpunkt: https://<account_id>.r2.cloudflarestorage.com. Region: „auto“.",
-        "oss": "Alibaba Cloud OSS",
-        "ossHint": "Endpunkt: https://oss-<region>.aliyuncs.com. Region: cn-hangzhou, cn-shanghai usw.",
-        "cos": "Tencent Cloud COS",
-        "cosHint": "Endpunkt: https://cos.<region>.myqcloud.com. Region: ap-guangzhou, ap-beijing usw.",
-        "obs": "Huawei OBS",
-        "obsHint": "Endpunkt: https://obs.<region>.myhuaweicloud.com. Region: cn-north-4, cn-east-3 usw.",
         "custom": "S3-kompatibel (benutzerdefiniert)",
         "customHint": "Jeder S3-kompatible Dienst. Ein benutzerdefinierter Endpunkt ist erforderlich."
       },
@@ -1003,7 +997,8 @@
     },
     "autoReload": "Daten aktualisiert",
     "languageOptionChinese": "简体中文",
-    "languageOptionTraditionalChinese": "繁體中文",
+    "languageOptionTraditionalChinese": "繁體中文（台灣）",
+    "languageOptionHongKongChinese": "繁體中文（香港）",
     "languageOptionEnglish": "English",
     "languageOptionJapanese": "日本語",
     "languageOptionTurkish": "Türkçe",
@@ -1979,17 +1974,10 @@
     "providerKeyStatusLoading": "Der Status der Anbieter-Kennung wird noch geladen. Bitte versuchen Sie es gleich noch einmal.",
     "getApiKey": "API-Schlüssel holen",
     "presets": {
-      "ucloud": "Compshare",
-      "ucloudCoding": "Compshare Coding Plan",
-      "shengsuanyun": "Shengsuanyun",
-      "qiniu": "Qiniu",
       "doubaoseed": "Volcengine Doubao",
       "openrouter": "OpenRouter",
       "deepseek": "DeepSeek",
-      "together": "Together AI",
-      "tuzi": "Tu-zi",
-      "yylx": "YYLX",
-      "tokenfactory": "TokenFactory"
+      "together": "Together AI"
     },
     "parameterConfig": "Parameterkonfiguration – {{name}} *",
     "mainModel": "Hauptmodell (optional)",
@@ -2016,7 +2004,10 @@
       "apiKeyRequired": "Geben Sie einen API-Schlüssel ein",
       "modelIdRequired": "Geben Sie eine Modell-ID ein",
       "modelIdDuplicate": "Doppelte Modell-ID: {{model}}",
-      "contextWindowRequired": "Geben Sie das Kontextfenster ein"
+      "contextWindowRequired": "Geben Sie das Kontextfenster ein",
+      "websiteUrlInvalid": "Geben Sie eine gültige Webadresse ein",
+      "configRequired": "Geben Sie die Konfiguration ein",
+      "configInvalid": "Die Konfiguration ist kein gültiges JSON: {{error}}"
     },
     "configJsonError": "Konfigurations-JSON ist fehlerhaft, bitte Syntax prüfen",
     "configTomlError": "config.toml ist fehlerhaft, bitte Syntax prüfen",

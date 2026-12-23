@@ -6,6 +6,7 @@ import {
   syncDocumentLanguage,
   type Language,
 } from "./languages";
+import { loadBackendMessages } from "@/lib/backendMessage";
 
 const LOCALE_LOADERS: Record<
   Language,
@@ -21,6 +22,7 @@ const LOCALE_LOADERS: Record<
   ru: () => import("./locales/ru.json"),
   tr: () => import("./locales/tr.json"),
   zh: () => import("./locales/zh.json"),
+  "zh-HK": () => import("./locales/zh-HK.json"),
   "zh-TW": () => import("./locales/zh-TW.json"),
 };
 
@@ -29,8 +31,11 @@ const inFlightLoads = new Map<Language, Promise<ResourceKey>>();
 const loadLocaleResource = (language: Language): Promise<ResourceKey> => {
   const existing = inFlightLoads.get(language);
   if (existing) return existing;
-  const promise = LOCALE_LOADERS[language]()
-    .then((module) => module.default)
+  const promise = Promise.all([
+    LOCALE_LOADERS[language](),
+    loadBackendMessages(language),
+  ])
+    .then(([module]) => module.default)
     .finally(() => {
       inFlightLoads.delete(language);
     });

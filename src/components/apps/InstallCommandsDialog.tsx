@@ -17,6 +17,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { APP_DISPLAY_NAME, AppGlyph } from "@/components/shell/AppGlyph";
+import { useMainlandServicesShown } from "@/lib/mainlandServices";
 import { settingsApi } from "@/lib/api";
 import { useWorkbuddyStatus } from "@/hooks/useAppDisplayOrder";
 import type { InstallMethod, ToolInstallationReport } from "@/lib/api/settings";
@@ -105,6 +106,7 @@ export function InstallCommandsDialog({
   isInstallQueued: (app: InstallApp) => boolean;
 }) {
   const { t, i18n } = useTranslation();
+  const showMainland = useMainlandServicesShown();
   const activeWorkbuddyEdition =
     workbuddyEdition ?? defaultWorkbuddyEdition(null, i18n?.language);
   const [downloadEdition, setDownloadEdition] = useState(
@@ -480,7 +482,7 @@ export function InstallCommandsDialog({
                     })}
                   </div>
                 )}
-                {isQoderApp(tool) && (
+                {isQoderApp(tool) && (showMainland || tool === "qodercn") && (
                   <SegmentedControl
                     size="sm"
                     aria-label={t("qoder.edition")}
@@ -505,22 +507,23 @@ export function InstallCommandsDialog({
                     }}
                   />
                 )}
-                {tool === "workbuddy" && (
-                  <SegmentedControl
-                    size="sm"
-                    aria-label={t("workbuddy.edition")}
-                    value={downloadEdition}
-                    onValueChange={setDownloadEdition}
-                    items={(["global", "cn"] as const).map((value) => ({
-                      value,
-                      label: t(
-                        value === "cn"
-                          ? "workbuddy.chinaEdition"
-                          : "workbuddy.globalEdition",
-                      ),
-                    }))}
-                  />
-                )}
+                {tool === "workbuddy" &&
+                  (showMainland || downloadEdition === "cn") && (
+                    <SegmentedControl
+                      size="sm"
+                      aria-label={t("workbuddy.edition")}
+                      value={downloadEdition}
+                      onValueChange={setDownloadEdition}
+                      items={(["global", "cn"] as const).map((value) => ({
+                        value,
+                        label: t(
+                          value === "cn"
+                            ? "workbuddy.chinaEdition"
+                            : "workbuddy.globalEdition",
+                        ),
+                      }))}
+                    />
+                  )}
               </div>
             )}
             {wslSetupRequired && (

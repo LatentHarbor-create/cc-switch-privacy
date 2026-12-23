@@ -323,6 +323,9 @@ impl Database {
         }
 
         db.apply_schema_migrations()?;
+        if !db_exists {
+            db.keep_no_request_records_by_default()?;
+        }
         if let Err(e) = db.ensure_incremental_auto_vacuum() {
             log::warn!("Failed to ensure incremental auto-vacuum: {e}");
         }

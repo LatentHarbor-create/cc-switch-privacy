@@ -182,28 +182,17 @@ impl WorkBuddyEdition {
     }
 }
 
-/// 设备上选中的版本；没选过时按界面语言（未设置语言时按系统区域，与前端 `i18n` 一致），与前端 `workbuddyEdition` 一致。
+/// 设备上选中的版本；没选过时用国际版，与前端 `workbuddyEdition` 一致。
 pub fn current_edition() -> WorkBuddyEdition {
     edition_for(&crate::settings::get_settings())
 }
 
-fn edition_for_with_fallback(
-    settings: &crate::settings::AppSettings,
-    fallback_language: &str,
-) -> WorkBuddyEdition {
-    settings.workbuddy_edition.unwrap_or_else(|| {
-        let language = settings.language.as_deref().unwrap_or(fallback_language);
-        if language.to_ascii_lowercase().starts_with("zh") {
-            WorkBuddyEdition::Cn
-        } else {
-            WorkBuddyEdition::Global
-        }
-    })
-}
-
-/// 设置里没选版本时，中文界面默认国内版，其余默认国际版。
+/// Privacy fork: the international edition is the default in every interface language; the China
+/// edition is only used after the user picks it (or when it is the only one installed).
 pub fn edition_for(settings: &crate::settings::AppSettings) -> WorkBuddyEdition {
-    edition_for_with_fallback(settings, crate::tray::detect_system_tray_language())
+    settings
+        .workbuddy_edition
+        .unwrap_or(WorkBuddyEdition::Global)
 }
 
 /// 条目归属标记：值是 CC Switch Privacy 的供应商 id。WorkBuddy 不校验未知字段，会原样保留。
@@ -1381,23 +1370,16 @@ mod tests {
     }
 
     #[test]
-    fn resolves_edition_from_setting_or_language_and_accepts_legacy_ai_alias() {
+    fn resolves_edition_from_setting_and_accepts_legacy_ai_alias() {
         let mut settings = crate::settings::AppSettings::default();
-        assert_eq!(
-            edition_for_with_fallback(&settings, "zh"),
-            WorkBuddyEdition::Cn
-        );
-        assert_eq!(
-            edition_for_with_fallback(&settings, "en"),
-            WorkBuddyEdition::Global
-        );
-
-        settings.language = Some("zh".into());
-        assert_eq!(edition_for(&settings), WorkBuddyEdition::Cn);
-        settings.language = Some("zh-TW".into());
-        assert_eq!(edition_for(&settings), WorkBuddyEdition::Cn);
-        settings.language = Some("en".into());
-        assert_eq!(edition_for(&settings), WorkBuddyEdition::Global);
+        for language in [None, Some("zh"), Some("zh-CN"), Some("zh-TW"), Some("en")] {
+            settings.language = language.map(str::to_string);
+            assert_eq!(
+                edition_for(&settings),
+                WorkBuddyEdition::Global,
+                "{language:?}"
+            );
+        }
 
         // 手动选择不受语言变化影响
         settings.workbuddy_edition = Some(WorkBuddyEdition::Cn);
@@ -1613,7 +1595,7 @@ mod tests {
             Some(WorkBuddyEdition::Global)
         );
 
-        // 两版都装 -> 不写死，由语言决定
+        // 两版都装 -> 不写死，用国际版
         reset();
         assert_eq!(init_edition_with(|_| true, |_| true), None);
         assert_eq!(crate::settings::get_settings().workbuddy_edition, None);

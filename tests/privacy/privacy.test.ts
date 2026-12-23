@@ -96,13 +96,16 @@ describe("preset policy", () => {
 });
 
 describe("cleanup scripts leave nothing to do", () => {
-  it.each(["privacy-presets.mjs", "privacy-identity.mjs"])("%s", (script) => {
-    execFileSync(
-      process.execPath,
-      [path.join(ROOT, "scripts", script), "--check"],
-      { cwd: ROOT, stdio: "pipe" },
-    );
-  });
+  it.each(["privacy-presets.mjs", "privacy-identity.mjs", "locale-zh.mjs"])(
+    "%s",
+    (script) => {
+      execFileSync(
+        process.execPath,
+        [path.join(ROOT, "scripts", script), "--check"],
+        { cwd: ROOT, stdio: "pipe" },
+      );
+    },
+  );
 });
 
 describe("network surface", () => {
@@ -142,6 +145,16 @@ describe("network surface", () => {
     expect(read("src-tauri/src/tray_panel.rs")).toContain(
       "builder.additional_browser_args(args)",
     );
+  });
+
+  it("gives the windows only the permissions they use", () => {
+    const main = JSON.parse(read("src-tauri/capabilities/default.json"));
+    for (const permission of main.permissions)
+      expect(permission).not.toMatch(
+        /^(core:default|updater|opener|fs|shell|http|dialog:default)/,
+      );
+    const tray = JSON.parse(read("src-tauri/capabilities/tray-panel.json"));
+    expect(tray.permissions).toEqual(["core:event:default"]);
   });
 
   it("does not depend on a telemetry package", () => {

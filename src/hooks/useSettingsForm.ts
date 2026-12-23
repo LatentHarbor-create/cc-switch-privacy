@@ -6,6 +6,7 @@ import {
   isLanguage,
   isTraditionalChineseTag,
   normalizeLanguageTag,
+  traditionalChineseLanguage,
   type Language,
 } from "@/i18n/languages";
 import type { Settings } from "@/types";
@@ -18,7 +19,8 @@ export type SettingsFormState = Omit<Settings, "language"> & {
 const normalizeLanguage = (lang?: string | null): Language => {
   if (!lang) return DEFAULT_LANGUAGE;
   const normalized = normalizeLanguageTag(lang);
-  if (isTraditionalChineseTag(normalized)) return "zh-TW";
+  if (isTraditionalChineseTag(normalized))
+    return traditionalChineseLanguage(normalized);
   if (isLanguage(normalized)) return normalized;
   return normalized.startsWith("zh-") ? "zh" : DEFAULT_LANGUAGE;
 };

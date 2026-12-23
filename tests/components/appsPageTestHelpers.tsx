@@ -10,6 +10,7 @@ import type {
 import type { DndContextProps, DragEndEvent } from "@dnd-kit/core";
 import { createTestQueryClient } from "../utils/testQueryClient";
 import userEvent from "@testing-library/user-event";
+import { UPSTREAM_DEFAULTS } from "../utils/upstreamDefaults";
 
 export type ToolVersions = Awaited<
   ReturnType<typeof settingsApi.getToolVersions>
@@ -72,7 +73,14 @@ vi.mock("@/lib/api/providers", () => ({
 }));
 vi.mock("@/hooks/useSettings", () => ({
   useSettings: () => ({
-    settings: mocks.settings,
+    settings: {
+      ...UPSTREAM_DEFAULTS,
+      ...mocks.settings,
+      visibleApps: {
+        ...UPSTREAM_DEFAULTS.visibleApps,
+        ...mocks.settings.visibleApps,
+      },
+    },
     updateSettings: mocks.updateSettings,
     autoSaveSettings: mocks.autoSaveSettings,
   }),
@@ -229,6 +237,8 @@ export function mountApps(AppsPage: () => JSX.Element) {
 export async function renderApps() {
   // 安装 / 升级的状态放在模块级 store 里，跨挂载保留。
   const { AppsPage } = await import("@/components/apps/AppsPage");
+  // Tests that reset modules get a fresh copy of what tests/setupTests.ts switched on.
+  (await import("@/lib/mainlandServices")).setMainlandServicesShown(true);
   const view = mountApps(AppsPage);
   // Both header labels stay mounted to reserve their width. Wait for the idle
   // label to be shown, including when a pending dialog hides the page itself.

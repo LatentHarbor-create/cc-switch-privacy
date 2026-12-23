@@ -11,12 +11,12 @@ CC Switch Privacy has no telemetry, analytics, crash reporting or project-run se
 | models.dev or modelinfo.dev | Model price sync, or model details while editing a provider | Automatic sync is off |
 | open.er-api.com, floatrates.com | You choose automatic exchange rates | Off |
 | icanhazip.com, ipify.org, ipwho.is | You run the IP check | Manual |
-| GitHub, npm, PyPI and other tool sources | You open the Apps page, or install and update tools, skills and plugins | On use; the startup check is off |
+| GitHub, npm, PyPI and other tool sources | You click "Check for updates" on the Apps page, or install and update tools, skills and plugins | On use; the startup check is off |
 | Your WebDAV or S3 server | You set up cloud sync | Off |
-| App update server | Never; this build has no update channel | Unavailable |
+| api.github.com | You click "Check for updates" in Settings > About. The request contains no identifier | Manual |
 | Microsoft | Windows only: the WebView2 runtime that draws the window can contact Microsoft on its own | Blocked, see below |
 
-Saved accounts and enabled aggregation features may refresh tokens or model lists in the background. The interface itself cannot load remote images or call remote hosts; the Tauri content security policy blocks both.
+The app makes no connection at startup. Saved accounts and enabled aggregation features may refresh tokens or model lists in the background. The interface itself cannot load remote images or call remote hosts; the Tauri content security policy blocks both.
 
 On Windows the window is drawn by Microsoft's WebView2 runtime. This app starts the runtime with rules that stop it from looking up any host name, so it cannot reach Microsoft from inside the app. Microsoft does not guarantee these rules in future versions of the runtime. The separate Edge update service that Windows uses to update the runtime is not part of this app and is not affected.
 
@@ -36,10 +36,20 @@ Encryption does not cover:
 
 Automatic database backups stay encrypted and can only be restored on the computer that made them.
 
-- Usage statistics are read from the tools' local session logs. They are not uploaded.
+## What is off by default
+
+- The background scan of the tools' local conversation logs for usage statistics. "Sync now" on the Usage page scans once. The statistics stay on this computer.
+- The record of routed requests: time, provider, model, token counts, cost and error message, never the conversation. Turn it on in Settings > Routing.
+- Detailed logging. The log file keeps warnings and errors.
+- Full-text search in conversations, cloud sync, starting with the system, and access to the local proxy from other devices.
+- Tools that are turned off on the Apps page. Their configuration files are not read at startup.
+- The privacy filter for routed requests. It replaces personal data and keys in your prompts before they are sent. It stays off because it changes what the model sees and cannot be undone.
+
+On by default, and local only: encrypted automatic database backups, and closing the window to the system tray.
 
 ## Differences from the official app
 
 - Cloud sync refuses to upload without an encryption key, and requires HTTPS except on this computer.
 - The local proxy accepts only this computer unless you allow other devices.
 - Relay presets, sponsor text and tracking parameters are removed. You can still add any endpoint yourself.
+- Services that run in mainland China are hidden until you turn them on in Settings > General.

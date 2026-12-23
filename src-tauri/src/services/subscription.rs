@@ -38,10 +38,10 @@ pub struct QuotaTier {
     pub resets_at: Option<String>,
     #[serde(default, skip_serializing_if = "PaceWindow::is_by_tier")]
     pub pace_window: PaceWindow,
-    /// ZenMux: 已用额度（USD）
+    /// 已用额度（USD）
     #[serde(skip_serializing_if = "Option::is_none")]
     pub used_value_usd: Option<f64>,
-    /// ZenMux: 窗口上限（USD）
+    /// 窗口上限（USD）
     #[serde(skip_serializing_if = "Option::is_none")]
     pub max_value_usd: Option<f64>,
 }

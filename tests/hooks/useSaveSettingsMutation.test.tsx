@@ -39,13 +39,13 @@ describe("useSaveSettingsMutation", () => {
     expect(qoderInvalidated()).toBe(true);
   });
 
-  it("treats a language change as an edition change when no edition was chosen", async () => {
+  it("does not treat a language change as an edition change", async () => {
     const { result, qoderInvalidated, workbuddyInvalidated } = setup({
       language: "zh",
     });
     await act(() => result.current.mutateAsync({ language: "en" } as Settings));
-    expect(qoderInvalidated()).toBe(true);
-    expect(workbuddyInvalidated()).toBe(true);
+    expect(qoderInvalidated()).toBe(false);
+    expect(workbuddyInvalidated()).toBe(false);
   });
 
   it("leaves the Qoder provider list alone when the edition stays the same", async () => {

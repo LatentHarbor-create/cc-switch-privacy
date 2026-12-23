@@ -40,6 +40,8 @@ describe("useSettingsForm Hook", () => {
   it.each([
     ["zh-TW-u-nu-hanidec", "zh-TW"],
     ["zh-Hant-TW", "zh-TW"],
+    ["zh-HK", "zh-HK"],
+    ["zh-Hant-MO", "zh-HK"],
     ["zh-hantx", "zh"],
     ["zh-hkx", "zh"],
   ])("normalizes the Chinese tag %s to %s", (language, expected) => {

@@ -41,7 +41,7 @@ describe("usage format helpers", () => {
   it.each([
     ["zh-TW-u-nu-hanidec", "zh-TW"],
     ["zh-Hant-TW", "zh-TW"],
-    ["zh-HK", "zh-TW"],
+    ["zh-HK", "zh-HK"],
     ["zh-hantx", "zh-CN"],
     ["zh-hkx", "zh-CN"],
   ])(
@@ -78,7 +78,7 @@ describe("usage format helpers", () => {
 
   it("resolves Traditional Chinese locale aliases", () => {
     expect(getLocaleFromLanguage("zh_TW")).toBe("zh-TW");
-    expect(getLocaleFromLanguage("zh-HK")).toBe("zh-TW");
+    expect(getLocaleFromLanguage("zh-HK")).toBe("zh-HK");
   });
 
   it("resolves Turkish to a Turkish date locale", () => {

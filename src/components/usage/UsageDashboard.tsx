@@ -255,7 +255,7 @@ interface UsageDashboardProps {
 export function UsageDashboard({
   refreshIntervalMs: savedRefreshIntervalMs,
   onRefreshIntervalChange,
-  sessionAutoSyncEnabled = true,
+  sessionAutoSyncEnabled = false,
   settingsReady = true,
   onSessionAutoSyncEnabledChange,
   initialAppType = "all",

@@ -270,20 +270,17 @@ fn languages_match_shared_fixture() {
 }
 
 #[test]
-fn locale_maps_traditional_chinese_variants_to_zh_tw() {
-    for locale in [
-        "zh-TW",
-        "zh-HK",
-        "zh-MO",
-        "zh-Hant",
-        "zh-Hant-TW",
-        "zh-hant-hk",
+fn locale_maps_traditional_chinese_variants_by_region() {
+    for (locale, expected) in [
+        ("zh-TW", "zh-TW"),
+        ("zh-Hant", "zh-TW"),
+        ("zh-Hant-TW", "zh-TW"),
+        ("zh-HK", "zh-HK"),
+        ("zh-MO", "zh-HK"),
+        ("zh-hant-hk", "zh-HK"),
+        ("zh-Hant-MO", "zh-HK"),
     ] {
-        assert_eq!(
-            map_locale_to_tray_language(locale),
-            "zh-TW",
-            "expected {locale} -> zh-TW"
-        );
+        assert_eq!(map_locale_to_tray_language(locale), expected, "{locale}");
     }
 }
 
@@ -303,7 +300,7 @@ fn locale_matches_language_and_chinese_region_boundaries() {
     for locale in ["zha", "zhb-CN", "jam", "trv-TW"] {
         assert_eq!(map_locale_to_tray_language(locale), "en", "{locale}");
     }
-    for locale in ["zh-TW-u-nu-hanidec", "zh-Hant-TW", "zh-HK"] {
+    for locale in ["zh-TW-u-nu-hanidec", "zh-Hant-TW"] {
         assert_eq!(map_locale_to_tray_language(locale), "zh-TW", "{locale}");
     }
     for locale in ["zh-hantx", "zh-hkx"] {
@@ -2940,7 +2937,8 @@ fn all_apps_include_antigravity_once_with_its_selected_provider_card() {
 
     let model = collect_panel_model(&fixture.state).unwrap();
     let apps: Vec<&str> = model.apps.iter().map(|app| app.app.as_str()).collect();
-    let expected: Vec<&str> = TRAY_APPS.iter().map(AppType::as_str).collect();
+    let shown = shown_tray_apps(&crate::settings::get_settings());
+    let expected: Vec<&str> = shown.iter().map(AppType::as_str).collect();
     assert_eq!(apps, expected);
     let agy = model.apps.iter().find(|app| app.app == "agy").unwrap();
     assert_eq!(agy.current.as_deref(), Some("selected"));
@@ -3335,7 +3333,7 @@ fn shown_tray_apps_follow_app_page_order_and_visibility() {
         ),
         visible_apps: Some(crate::settings::VisibleApps {
             claude_desktop: false,
-            ..Default::default()
+            ..every_app_visible()
         }),
         ..Default::default()
     };
@@ -3364,10 +3362,30 @@ fn shown_tray_apps_follow_app_page_order_and_visibility() {
             AppType::Claude,
         ]
     );
+    let everything = crate::settings::AppSettings {
+        visible_apps: Some(every_app_visible()),
+        ..Default::default()
+    };
+    assert_eq!(shown_tray_apps(&everything), TRAY_APPS.to_vec());
     assert_eq!(
         shown_tray_apps(&crate::settings::AppSettings::default()),
-        TRAY_APPS.to_vec()
+        vec![
+            AppType::Claude,
+            AppType::ClaudeDesktop,
+            AppType::Codex,
+            AppType::Gemini,
+            AppType::GrokBuild,
+            AppType::Pi,
+            AppType::Agy,
+        ]
     );
+}
+
+fn every_app_visible() -> crate::settings::VisibleApps {
+    let all: serde_json::Map<String, serde_json::Value> = AppType::all()
+        .map(|app| (app.as_str().to_string(), true.into()))
+        .collect();
+    serde_json::from_value(all.into()).unwrap()
 }
 
 #[test]

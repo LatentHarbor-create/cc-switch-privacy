@@ -180,5 +180,6 @@ pub(super) fn detect(text: &str) -> Vec<Span> {
             });
         }
     }
+    spans.extend(super::pii_intl::detect(text));
     spans
 }

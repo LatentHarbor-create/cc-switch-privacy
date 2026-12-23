@@ -164,22 +164,24 @@ pub struct TrayTexts {
 ///
 /// 镜像前端 `i18n/getInitialLanguage` 的判定顺序，确保首次安装
 /// （`settings.language` 尚未写入）时托盘语言与界面语言一致：
-/// 繁中系统（zh-TW/HK/MO/Hant）→ `zh-TW`，其余 zh → `zh`，
+/// 港澳（zh-HK/MO、zh-Hant-HK/MO）→ `zh-HK`，其余繁中系统（zh-TW/Hant）→ `zh-TW`，其余 zh → `zh`，
 /// 日文 → `ja`，韩文 → `ko`，土耳其文 → `tr`，俄文 → `ru`，德文 → `de`，西/法/葡 → `es`/`fr`/`pt`，英文 → `en`，其他语言回退到 `en`，
 /// 区域为空时也回退到 `en`（与前端默认一致）。
 fn map_locale_to_tray_language(locale: &str) -> &'static str {
     let locale = locale.to_lowercase();
+    let is = |tag: &str| {
+        locale
+            .strip_prefix(tag)
+            .is_some_and(|rest| rest.is_empty() || rest.starts_with('-'))
+    };
     if locale == "zh" {
         "zh"
-    } else if locale == "zh-tw"
-        || locale.starts_with("zh-tw-")
-        || locale == "zh-hk"
-        || locale.starts_with("zh-hk-")
-        || locale == "zh-mo"
-        || locale.starts_with("zh-mo-")
-        || locale == "zh-hant"
-        || locale.starts_with("zh-hant-")
+    } else if ["zh-hk", "zh-mo", "zh-hant-hk", "zh-hant-mo"]
+        .into_iter()
+        .any(is)
     {
+        "zh-HK"
+    } else if is("zh-tw") || is("zh-hant") {
         "zh-TW"
     } else if locale == "zh" || locale.starts_with("zh-") {
         "zh"
@@ -842,11 +844,20 @@ impl TrayTexts {
                 quota_used: false,
                 show_quota_pace: true,
             },
+            // Hong Kong: the Taiwan texts with the few terms that differ
+            "zh-HK" => Self {
+                projects_label: "項目",
+                no_project_label: "不使用項目",
+                feedback_profile: "已把項目「{name}」套用到 {app}",
+                tier_kimi_monthly_code: "月編程額度",
+                quota_failed_gemini_cli_discontinued: "額度查詢失敗：Gemini CLI 已停止支援個人帳戶",
+                ..Self::from_language("zh-TW")
+            },
             "zh-TW" => Self {
                 show_main: "開啟 CC Switch Privacy",
                 lightweight_mode: "輕量模式",
-                quit: "退出 CC Switch Privacy",
-                quit_stops_routing: "退出 CC Switch Privacy（路由服務會停止）",
+                quit: "結束 CC Switch Privacy",
+                quit_stops_routing: "結束 CC Switch Privacy（路由服務會停止）",
                 install_update: "重新啟動並更新到 v{version}",
                 projects_label: "專案",
                 no_project_label: "不使用專案",

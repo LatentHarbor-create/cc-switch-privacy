@@ -10,6 +10,7 @@ import {
 import type { KimiOAuthAccount, KimiRegion } from "@/lib/api/kimiOAuth";
 import { KimiAccountQuota } from "@/components/settings/auth/AccountQuota";
 import { useAccountQuotaPlans } from "@/lib/query/accountPlans";
+import { useMainlandServicesShown } from "@/lib/mainlandServices";
 import { useKimiOAuth } from "./forms/hooks/useKimiOAuth";
 
 interface KimiAccountLoginProps {
@@ -23,9 +24,10 @@ interface KimiAccountLoginProps {
  */
 export function KimiAccountLogin({ helpSide }: KimiAccountLoginProps) {
   const { t } = useTranslation();
+  const showMainland = useMainlandServicesShown();
   const auth = useKimiOAuth();
   const [choosing, setChoosing] = useState(false);
-  const [region, setRegion] = useState<KimiRegion>("mainland-cn");
+  const [region, setRegion] = useState<KimiRegion>("global");
   // 失败后「重试」重新发起的那次登录（轮询中途出错时则在原流程上续）
   const [lastStart, setLastStart] = useState<{
     region: KimiRegion;
@@ -94,8 +96,8 @@ export function KimiAccountLogin({ helpSide }: KimiAccountLoginProps) {
           value={region}
           onValueChange={setRegion}
           items={[
-            { value: "mainland-cn", label: t("kimi.oauth.mainland-cn") },
             { value: "global", label: t("kimi.oauth.global") },
+            { value: "mainland-cn", label: t("kimi.oauth.mainland-cn") },
           ]}
         />
       </div>
@@ -142,7 +144,7 @@ export function KimiAccountLogin({ helpSide }: KimiAccountLoginProps) {
           ? t("kimi.oauth.primaryHidden")
           : t("kimi.oauth.empty")
       }
-      onAdd={() => setChoosing(true)}
+      onAdd={() => (showMainland ? setChoosing(true) : start("global"))}
       chooser={chooser || undefined}
       defaultLabel={t("authCenter.inUseBy", {
         defaultValue: "{{app}} 在用",

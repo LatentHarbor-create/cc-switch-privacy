@@ -50,6 +50,9 @@ const createSettings = (
   codexConfigDir: "/codex/custom",
   grokConfigDir: "/grok/custom",
   language: "zh",
+  // Upstream's default in a Chinese interface; this fork starts with "global".
+  qoderEdition: "cn",
+  workbuddyEdition: "cn",
   ...overrides,
 });
 
@@ -479,47 +482,40 @@ describe("useDirectorySettings", () => {
     expect(result.current.resolvedDirs.qoder).toBe("/home/mock/.qoder");
   });
 
-  it.each(["edition", "language"] as const)(
-    "resolves the selected Qoder directory before a %s change is saved",
-    async (change) => {
-      // The backend still has the international edition selected while save_settings
-      // is pending. Only an explicit edition can resolve the new directory.
-      getConfigDirMock.mockImplementation(
-        async (app: string, edition?: "global" | "cn") =>
-          app === "qoder"
-            ? edition === "cn"
-              ? "/native/qoder-cn"
-              : "/native/qoder-global"
-            : `/remote/${app}`,
-      );
-      const initial = createSettings({
-        language: "en",
-        qoderEdition: change === "edition" ? "global" : undefined,
-      });
-      const { result, rerender } = renderHook(
-        ({ settings }) => useDirectorySettings({ settings, onUpdateSettings }),
-        { initialProps: { settings: initial } },
-      );
-      await waitFor(() => expect(result.current.isLoading).toBe(false));
-      expect(result.current.resolvedDirs.qoder).toBe("/native/qoder-global");
+  it("resolves the selected Qoder directory before an edition change is saved", async () => {
+    // The backend still has the international edition selected while save_settings
+    // is pending. Only an explicit edition can resolve the new directory.
+    getConfigDirMock.mockImplementation(
+      async (app: string, edition?: "global" | "cn") =>
+        app === "qoder"
+          ? edition === "cn"
+            ? "/native/qoder-cn"
+            : "/native/qoder-global"
+          : `/remote/${app}`,
+    );
+    const initial = createSettings({
+      language: "en",
+      qoderEdition: "global",
+    });
+    const { result, rerender } = renderHook(
+      ({ settings }) => useDirectorySettings({ settings, onUpdateSettings }),
+      { initialProps: { settings: initial } },
+    );
+    await waitFor(() => expect(result.current.isLoading).toBe(false));
+    expect(result.current.resolvedDirs.qoder).toBe("/native/qoder-global");
 
-      rerender({
-        settings: {
-          ...initial,
-          ...(change === "edition"
-            ? { qoderEdition: "cn" as const }
-            : { language: "zh" as const }),
-        },
-      });
-      await waitFor(() =>
-        expect(result.current.resolvedDirs.qoder).toBe("/native/qoder-cn"),
-      );
-      await act(async () => result.current.browseDirectory("qoder"));
-      expect(selectConfigDirectoryMock).toHaveBeenCalledWith(
-        "/native/qoder-cn",
-      );
-    },
-  );
+    rerender({
+      settings: {
+        ...initial,
+        qoderEdition: "cn" as const,
+      },
+    });
+    await waitFor(() =>
+      expect(result.current.resolvedDirs.qoder).toBe("/native/qoder-cn"),
+    );
+    await act(async () => result.current.browseDirectory("qoder"));
+    expect(selectConfigDirectoryMock).toHaveBeenCalledWith("/native/qoder-cn");
+  });
 
   it("edits and resets only the selected Qoder edition and rejects stale directory reads", async () => {
     const initial = createSettings({

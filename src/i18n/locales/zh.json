@@ -553,6 +553,8 @@
       "quotaPaceDisplayHelp": "控制按周期时间推算的消耗快慢标签（宽裕/正常/偏快/极快）和进度条时间基准线显示在哪些地方。",
       "sidebarAndHeader": "侧栏与页头",
       "visibleApps": "在侧栏显示哪些应用",
+      "showMainlandServices": "显示中国大陆服务",
+      "showMainlandServicesHelp": "显示在中国大陆运营的供应商预设、登录选项和应用版本，例如火山引擎、Kimi 中国大陆版、WorkBuddy 国内版。默认隐藏。已经添加的供应商和账号不受影响。",
       "goToApps": "前往「应用」",
       "updates": "各应用的新版本",
       "checkToolUpdates": "启动时检查各应用的新版本",
@@ -659,8 +661,8 @@
         },
         "levelDesc": {
           "error": "仅严重错误",
-          "warn": "错误 + 警告信息",
-          "info": "一般操作信息（默认）",
+          "warn": "错误 + 警告信息（默认）",
+          "info": "一般操作信息",
           "debug": "详细信息，包含 SSE 流和请求/响应详情",
           "trace": "全部日志，最详细"
         }
@@ -801,11 +803,11 @@
     "webdavSync": {
       "title": "WebDAV 云同步",
       "baseUrl": "WebDAV 服务器地址",
-      "baseUrlPlaceholder": "https://dav.jianguoyun.com/dav/",
+      "baseUrlPlaceholder": "https://dav.example.com/dav/",
       "username": "WebDAV 账户",
       "usernamePlaceholder": "邮箱账号",
       "password": "WebDAV 密码",
-      "passwordPlaceholder": "应用密码（坚果云请使用「第三方应用密码」）",
+      "passwordPlaceholder": "应用密码",
       "remoteRoot": "远程根目录",
       "profile": "同步配置名",
       "autoSync": "自动同步",
@@ -838,8 +840,6 @@
       "missingUrl": "请填写 WebDAV 服务器地址",
       "presets": {
         "label": "服务商",
-        "jianguoyun": "坚果云",
-        "jianguoyunHint": "请在坚果云「安全选项」中生成「第三方应用密码」，不要使用登录密码。",
         "nextcloud": "Nextcloud",
         "nextcloudHint": "请将 your-server 替换为你的 Nextcloud 服务器地址，USERNAME 替换为你的用户名。",
         "synology": "群晖 NAS",
@@ -909,12 +909,6 @@
         "minioHint": "需要自定义 Endpoint，如 http://minio.local:9000。Region 可设为 us-east-1",
         "r2": "Cloudflare R2",
         "r2Hint": "Endpoint: https://<account_id>.r2.cloudflarestorage.com，Region 设为 auto",
-        "oss": "阿里云 OSS",
-        "ossHint": "Endpoint: https://oss-<region>.aliyuncs.com，Region 示例：cn-hangzhou, cn-shanghai",
-        "cos": "腾讯云 COS",
-        "cosHint": "Endpoint: https://cos.<region>.myqcloud.com，Region 示例：ap-guangzhou, ap-beijing",
-        "obs": "华为云 OBS",
-        "obsHint": "Endpoint: https://obs.<region>.myhuaweicloud.com，Region 示例：cn-north-4, cn-east-3",
         "custom": "S3 兼容服务（自定义）",
         "customHint": "任意 S3 兼容服务，需要自定义 Endpoint"
       },
@@ -1003,7 +997,8 @@
     },
     "autoReload": "数据已刷新",
     "languageOptionChinese": "简体中文",
-    "languageOptionTraditionalChinese": "繁體中文",
+    "languageOptionTraditionalChinese": "繁體中文（台灣）",
+    "languageOptionHongKongChinese": "繁體中文（香港）",
     "languageOptionEnglish": "English",
     "languageOptionJapanese": "日本語",
     "languageOptionTurkish": "Türkçe",
@@ -1979,17 +1974,10 @@
     "providerKeyStatusLoading": "正在加载供应商标识状态，请稍后再试",
     "getApiKey": "获取 API Key",
     "presets": {
-      "ucloud": "优云智算",
-      "ucloudCoding": "优云智算Coding Plan",
-      "shengsuanyun": "胜算云",
-      "qiniu": "七牛云",
       "doubaoseed": "火山 豆包AI",
       "openrouter": "OpenRouter",
       "deepseek": "DeepSeek",
-      "together": "Together AI",
-      "tuzi": "兔子API",
-      "yylx": "鱼鱼连线",
-      "tokenfactory": "词元工厂"
+      "together": "Together AI"
     },
     "parameterConfig": "参数配置 - {{name}} *",
     "mainModel": "主模型 (可选)",
@@ -2016,7 +2004,10 @@
       "apiKeyRequired": "请填写 API Key",
       "modelIdRequired": "请填写模型 ID",
       "modelIdDuplicate": "模型 ID 重复：{{model}}",
-      "contextWindowRequired": "请填写上下文窗口"
+      "contextWindowRequired": "请填写上下文窗口",
+      "websiteUrlInvalid": "请输入有效的网址",
+      "configRequired": "请填写配置内容",
+      "configInvalid": "配置不是有效的 JSON：{{error}}"
     },
     "configJsonError": "配置JSON格式错误，请检查语法",
     "configTomlError": "config.toml 格式错误，请检查语法",

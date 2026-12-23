@@ -136,7 +136,7 @@ describe("Kimi account entry in the add-provider dialog", () => {
       within(group).getByRole("button", { name: "kimi.oauth.signIn" }),
     );
     await screen.findByText(device.userCode);
-    expect(kimiOAuthApi.start).toHaveBeenCalledWith("mainland-cn", undefined);
+    expect(kimiOAuthApi.start).toHaveBeenCalledWith("global", undefined);
     fireEvent.click(within(group).getByRole("button", { name: "取消" }));
     await waitFor(() =>
       expect(kimiOAuthApi.cancel).toHaveBeenCalledWith(device.flowId),

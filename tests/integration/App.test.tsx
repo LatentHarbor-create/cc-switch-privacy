@@ -16,6 +16,7 @@ import {
   setCurrentProviderId,
   setLiveProviderIds,
   setProviders,
+  getSettings,
   setSettings,
 } from "../msw/state";
 import { emitTauriEvent } from "../msw/tauriMocks";
@@ -216,8 +217,13 @@ const sidebarApp = (name: string) =>
     hidden: true,
   });
 
-const renderApp = (AppComponent: ComponentType) => {
+const renderApp = (
+  AppComponent: ComponentType,
+  { settingsLoaded = true } = {},
+) => {
   const client = new QueryClient();
+  // The sidebar lists every app from the first frame, as upstream's defaults do.
+  if (settingsLoaded) client.setQueryData(["settings"], getSettings());
   const result = render(
     <QueryClientProvider client={client}>
       <Suspense fallback={<div data-testid="loading">loading</div>}>
@@ -254,6 +260,16 @@ describe("App integration with MSW", () => {
     localStorage.removeItem("cc-switch-last-view");
     localStorage.removeItem("cc-switch-last-app");
   });
+
+  it("reopens an app that is hidden by default while the settings are still loading", async () => {
+    localStorage.setItem("cc-switch-last-app", "opencode");
+    const { default: App } = await import("@/App");
+    renderApp(App, { settingsLoaded: false });
+
+    await waitFor(() => expect(sidebarApp("OpenCode")).toBeInTheDocument());
+    expect(localStorage.getItem("cc-switch-last-app")).toBe("opencode");
+    // The first test in this file also pays for loading the whole app.
+  }, 20_000);
 
   it("covers basic provider flows via real hooks", async () => {
     const { default: App } = await import("@/App");

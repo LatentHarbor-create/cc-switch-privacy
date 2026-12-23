@@ -22,6 +22,7 @@ import { WHATS_NEW_ENTRIES, entriesUpTo } from "@/lib/whatsNew";
 import ccswitchLogo from "@/assets/icons/logo.svg";
 import {
   APP_UPDATES_CONFIGURED,
+  PROJECT_URL,
   UPSTREAM_NAME,
   UPSTREAM_URL,
 } from "@/config/privacy";
@@ -121,13 +122,17 @@ export function AboutSection({
 
   const handleCheckUpdate = useCallback(async () => {
     if (hasUpdate) {
-      if (isPortable) {
+      if (isPortable || !APP_UPDATES_CONFIGURED) {
         try {
           await settingsApi.openPortableUpdateDownload(
             updateInfo?.availableVersion ?? "",
           );
         } catch (error) {
           console.error("[AboutSection] Portable update failed", error);
+          toast.error(t("settings.updateFailed"), {
+            description: extractErrorMessage(error) || undefined,
+            closeButton: true,
+          });
         }
         return;
       }
@@ -305,6 +310,15 @@ export function AboutSection({
       )}
 
       <div className="flex flex-wrap items-center gap-2 px-5 py-4">
+        <Button
+          type="button"
+          variant="neutral"
+          size="compact"
+          onClick={() => void settingsApi.openExternal(PROJECT_URL)}
+        >
+          <Github className="h-3.5 w-3.5" />
+          {t("header.viewOnGithub")}
+        </Button>
         <Button
           type="button"
           variant="neutral"

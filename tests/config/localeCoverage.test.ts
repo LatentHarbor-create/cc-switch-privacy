@@ -81,9 +81,6 @@ describe("Turkish locale", () => {
     expect(translations.get("settings.s3Sync.presets.r2Hint")).toContain(
       "'auto'",
     );
-    expect(translations.get("settings.s3Sync.presets.cosHint")).toContain(
-      "ap-beijing",
-    );
     expect(translations.get("hermes.webui.launchConfirmMessage")).toContain(
       "pip install hermes-agent[web]",
     );
@@ -136,9 +133,6 @@ describe("Korean locale", () => {
     expect(translations.get("settings.s3Sync.presets.r2Hint")).toContain(
       "'auto'",
     );
-    expect(translations.get("settings.s3Sync.presets.cosHint")).toContain(
-      "ap-beijing",
-    );
     expect(translations.get("hermes.webui.launchConfirmMessage")).toContain(
       "pip install hermes-agent[web]",
     );
@@ -178,7 +172,6 @@ describe("Russian locale", () => {
       ["usageScript.fieldUsed", "• used:"],
       ["usageScript.fieldExtra", "• extra:"],
       ["settings.s3Sync.presets.r2Hint", "'auto'"],
-      ["settings.s3Sync.presets.cosHint", "ap-beijing"],
       ["hermes.webui.launchConfirmMessage", "pip install hermes-agent[web]"],
       ["settings.manualUninstallBunLauncherHint", "OpenClaw Bun launcher"],
     ];

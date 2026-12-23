@@ -11,6 +11,7 @@ import {
   createHighlightedSnippet,
   findTextMatches,
 } from "@/components/sessions/utils";
+import { UPSTREAM_DEFAULTS } from "../utils/upstreamDefaults";
 
 type ProvidersByApp = Record<AppId, Record<string, Provider>>;
 type CurrentProviderState = Record<AppId, string>;
@@ -125,6 +126,7 @@ let settingsState: Settings = {
   claudeConfigDir: "/default/claude",
   codexConfigDir: "/default/codex",
   language: "zh",
+  ...UPSTREAM_DEFAULTS,
 };
 let appConfigDirOverride: string | null = null;
 const sessionMessageKey = (providerId: string, sourcePath: string) =>
@@ -270,6 +272,7 @@ export const resetProviderState = () => {
     claudeConfigDir: "/default/claude",
     codexConfigDir: "/default/codex",
     language: "zh",
+    ...UPSTREAM_DEFAULTS,
   };
   appConfigDirOverride = null;
 };

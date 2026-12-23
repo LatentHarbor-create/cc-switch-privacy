@@ -553,6 +553,8 @@
       "quotaPaceDisplayHelp": "周期に対する消費ペースのバッジ（余裕・適正・速め・速すぎ）とバー上の時間目安ラインを表示する場所を選びます。",
       "sidebarAndHeader": "サイドバーとヘッダー",
       "visibleApps": "サイドバーに表示するアプリ",
+      "showMainlandServices": "中国本土のサービスを表示",
+      "showMainlandServicesHelp": "Volcengine、Kimi（中国版）、WorkBuddy の中国版など、中国本土で運営されているプロバイダーのプリセット、サインイン方法、アプリのエディションを表示します。デフォルトでは非表示です。追加済みのプロバイダーとアカウントには影響しません。",
       "goToApps": "「アプリ」を開く",
       "updates": "各アプリの新しいバージョン",
       "checkToolUpdates": "起動時に各アプリの新しいバージョンを確認",
@@ -659,8 +661,8 @@
         },
         "levelDesc": {
           "error": "重大なエラーのみ",
-          "warn": "エラー + 警告",
-          "info": "一般的な操作情報（デフォルト）",
+          "warn": "エラー + 警告（デフォルト）",
+          "info": "一般的な操作情報",
           "debug": "SSE ストリームとリクエスト/レスポンスを含む詳細情報",
           "trace": "すべてのログ、最も詳細"
         }
@@ -838,8 +840,6 @@
       "missingUrl": "WebDAV サーバー URL を入力してください",
       "presets": {
         "label": "サービス",
-        "jianguoyun": "坚果云",
-        "jianguoyunHint": "坚果云の「セキュリティ設定」で「サードパーティアプリパスワード」を生成してください。ログインパスワードは使用しないでください。",
         "nextcloud": "Nextcloud",
         "nextcloudHint": "your-server を Nextcloud サーバーのアドレスに、USERNAME をユーザー名に置き換えてください。",
         "synology": "Synology NAS",
@@ -909,12 +909,6 @@
         "minioHint": "カスタムEndpointが必要です（例: http://minio.local:9000）。Regionは us-east-1 に設定可能",
         "r2": "Cloudflare R2",
         "r2Hint": "Endpoint: https://<account_id>.r2.cloudflarestorage.com、Regionは auto に設定",
-        "oss": "Alibaba Cloud OSS",
-        "ossHint": "Endpoint: https://oss-<region>.aliyuncs.com、Region例: cn-hangzhou, cn-shanghai",
-        "cos": "Tencent Cloud COS",
-        "cosHint": "Endpoint: https://cos.<region>.myqcloud.com、Region例: ap-guangzhou, ap-beijing",
-        "obs": "Huawei OBS",
-        "obsHint": "Endpoint: https://obs.<region>.myhuaweicloud.com、Region例: cn-north-4, cn-east-3",
         "custom": "S3互換サービス（カスタム）",
         "customHint": "任意のS3互換サービス。カスタムEndpointが必要です"
       },
@@ -1003,7 +997,8 @@
     },
     "autoReload": "データを更新しました",
     "languageOptionChinese": "简体中文",
-    "languageOptionTraditionalChinese": "繁體中文",
+    "languageOptionTraditionalChinese": "繁體中文（台灣）",
+    "languageOptionHongKongChinese": "繁體中文（香港）",
     "languageOptionEnglish": "English",
     "languageOptionJapanese": "日本語",
     "languageOptionTurkish": "Türkçe",
@@ -1979,17 +1974,10 @@
     "providerKeyStatusLoading": "プロバイダー識別子の状態を読み込んでいます。しばらくしてからもう一度お試しください",
     "getApiKey": "API Key を取得",
     "presets": {
-      "ucloud": "Compshare",
-      "ucloudCoding": "Compshare Coding Plan",
-      "shengsuanyun": "Shengsuanyun",
-      "qiniu": "Qiniu",
       "doubaoseed": "Volcengine Doubao",
       "openrouter": "OpenRouter",
       "deepseek": "DeepSeek",
-      "together": "Together AI",
-      "tuzi": "Tu-zi",
-      "yylx": "YYLX",
-      "tokenfactory": "TokenFactory"
+      "together": "Together AI"
     },
     "parameterConfig": "パラメーター設定 - {{name}} *",
     "mainModel": "メインモデル（任意）",
@@ -2016,7 +2004,10 @@
       "apiKeyRequired": "API Key を入力してください",
       "modelIdRequired": "モデル ID を入力してください",
       "modelIdDuplicate": "モデル ID が重複しています：{{model}}",
-      "contextWindowRequired": "コンテキストウィンドウを入力してください"
+      "contextWindowRequired": "コンテキストウィンドウを入力してください",
+      "websiteUrlInvalid": "有効な URL を入力してください",
+      "configRequired": "設定内容を入力してください",
+      "configInvalid": "設定が正しい JSON ではありません：{{error}}"
     },
     "configJsonError": "Config JSON の形式が正しくありません。構文を確認してください",
     "configTomlError": "config.toml の形式が正しくありません。構文を確認してください",

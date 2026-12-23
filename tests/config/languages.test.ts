@@ -32,6 +32,7 @@ const INFO_PLIST = readFileSync(
 const APPLE_LANGUAGE_ID: Record<string, string> = {
   zh: "zh-Hans",
   "zh-TW": "zh-Hant",
+  "zh-HK": "zh-HK",
 };
 
 const appleLanguageId = (id: string) => APPLE_LANGUAGE_ID[id] ?? id;

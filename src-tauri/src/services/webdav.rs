@@ -411,45 +411,18 @@ async fn propfind_exists(
 
 // ─── Service detection & error helpers ───────────────────────
 
-/// Check if a URL points to Jianguoyun (坚果云).
-pub fn is_jianguoyun(url: &str) -> bool {
-    Url::parse(url)
-        .ok()
-        .and_then(|u| u.host_str().map(|h| h.to_lowercase()))
-        .map(|host| host.contains("jianguoyun.com") || host.contains("nutstore"))
-        .unwrap_or(false)
-}
-
-/// Build an `AppError` with service-specific hints for WebDAV failures.
+/// Build an `AppError` with a hint for common WebDAV failures.
 pub fn webdav_status_error(op: &str, status: StatusCode, url: &str) -> AppError {
     let safe_url = redact_url(url);
     let mut zh = format!("WebDAV {op} 失败: {status} ({safe_url})");
     let mut en = format!("WebDAV {op} failed: {status} ({safe_url})");
-    let jgy = is_jianguoyun(url);
 
     if matches!(status, StatusCode::UNAUTHORIZED | StatusCode::FORBIDDEN) {
-        if jgy {
-            zh.push_str("。坚果云请使用「第三方应用密码」，并确认地址指向 /dav/ 下的目录。");
-            en.push_str(
-                ". For Jianguoyun, use an app-specific password and ensure the URL points under /dav/.",
-            );
-        } else {
-            zh.push_str("。请检查 WebDAV 用户名、密码及目录读写权限。");
-            en.push_str(". Please check WebDAV username/password and directory permissions.");
-        }
-    } else if jgy && (status == StatusCode::NOT_FOUND || status.is_redirection()) {
-        zh.push_str("。坚果云常见原因：地址不在 /dav/ 可写目录下。");
-        en.push_str(". Common Jianguoyun cause: URL is outside a writable /dav/ directory.");
+        zh.push_str("。请检查 WebDAV 用户名、密码及目录读写权限。");
+        en.push_str(". Please check WebDAV username/password and directory permissions.");
     } else if op == "MKCOL" && status == StatusCode::CONFLICT {
-        if jgy {
-            zh.push_str("。坚果云不允许自动创建顶层文件夹，请先在网页端手动创建后重试。");
-            en.push_str(
-                ". Jianguoyun does not allow creating top-level folders automatically; create it manually first.",
-            );
-        } else {
-            zh.push_str("。请确认上级目录存在。");
-            en.push_str(". Please ensure the parent directory exists.");
-        }
+        zh.push_str("。请确认上级目录存在。");
+        en.push_str(". Please ensure the parent directory exists.");
     }
 
     AppError::localized("webdav.http.status", zh, en)
@@ -563,13 +536,6 @@ mod tests {
             "https://dav.example.com/remote.php/dav/files/demo/cc%20switch-sync/v2/db-v6/default%20profile/manifest.json"
         );
         assert!(!url.contains("//cc"), "should not have double-slash");
-    }
-
-    #[test]
-    fn is_jianguoyun_detects_correctly() {
-        assert!(is_jianguoyun("https://dav.jianguoyun.com/dav"));
-        assert!(is_jianguoyun("https://dav.jianguoyun.com/dav/folder"));
-        assert!(!is_jianguoyun("https://nextcloud.example.com/dav"));
     }
 
     #[test]

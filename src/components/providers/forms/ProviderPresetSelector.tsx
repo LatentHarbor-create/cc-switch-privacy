@@ -66,6 +66,10 @@ import {
   type PresetGroup,
   type PresetRowItem,
 } from "./presetGroups";
+import {
+  isMainlandPreset,
+  useMainlandServicesShown,
+} from "@/lib/mainlandServices";
 
 type PresetTranslator = (key: string) => unknown;
 
@@ -164,6 +168,18 @@ export function ProviderPresetSelector({
   claudeOfficialBlocked,
 }: Readonly<ProviderPresetSelectorProps>) {
   const step = usePresetStep();
+  const showMainland = useMainlandServicesShown();
+  // The picked preset stays visible, so an open form never loses its own entry.
+  const visibleEntries = useMemo(
+    () =>
+      showMainland
+        ? presetEntries
+        : presetEntries.filter(
+            (item) =>
+              item.id === selectedPresetId || !isMainlandPreset(item.preset),
+          ),
+    [presetEntries, selectedPresetId, showMainland],
+  );
   const registerSelector = step?.registerSelector;
   useEffect(() => registerSelector?.(), [registerSelector]);
 
@@ -188,7 +204,7 @@ export function ProviderPresetSelector({
     return createPortal(
       <PresetPicker
         appId={step.appId}
-        entries={presetEntries}
+        entries={visibleEntries}
         onPick={pick}
         onUniversalPresetSelect={onUniversalPresetSelect}
         onManageUniversalProviders={onManageUniversalProviders}
@@ -204,12 +220,12 @@ export function ProviderPresetSelector({
 
   if (!step) {
     // 没有两步外壳（单独渲染的表单）：就地显示选择列表，选中多版本的那一家时下面跟版本切换
-    const versions = entry ? presetVersions(presetEntries, entry) : [];
+    const versions = entry ? presetVersions(visibleEntries, entry) : [];
     return (
       <div className="space-y-3" data-preset-selector="">
         <div className="h-[420px] overflow-hidden rounded-panel border border-border">
           <PresetPicker
-            entries={presetEntries}
+            entries={visibleEntries}
             onPick={onPresetChange}
             selectedPresetId={selectedPresetId}
             onUniversalPresetSelect={onUniversalPresetSelect}
@@ -232,7 +248,7 @@ export function ProviderPresetSelector({
       action={barAction}
       appId={step.appId}
       entry={entry}
-      versions={entry ? presetVersions(presetEntries, entry) : []}
+      versions={entry ? presetVersions(visibleEntries, entry) : []}
       onChange={() => step.setStep("pick")}
       // 换版本 = 选了同一家的另一个预设，表单按它重填
       onVersionChange={onPresetChange}

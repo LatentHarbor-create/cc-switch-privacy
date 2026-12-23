@@ -129,6 +129,7 @@ pub(super) async fn get_single_tool_version_impl(
     tool: &str,
     wsl_shell: Option<&str>,
     wsl_shell_flag: Option<&str>,
+    check_latest: bool,
 ) -> ToolVersion {
     debug_assert!(
         known_tool(tool).is_some(),
@@ -290,15 +291,16 @@ pub(super) async fn get_single_tool_version_impl(
     } else {
         (false, false, false)
     };
-    let latest_version = if desktop_managed || local.is_none() || !update_check_supported {
-        None
-    } else if let Some((launcher, real)) = &location {
-        latest_version_for_installation(&client, tool, launcher, real, local).await
-    } else if wsl_distro.is_some() {
-        wsl_latest_version(&client, tool, local).await
-    } else {
-        None
-    };
+    let latest_version =
+        if !check_latest || desktop_managed || local.is_none() || !update_check_supported {
+            None
+        } else if let Some((launcher, real)) = &location {
+            latest_version_for_installation(&client, tool, launcher, real, local).await
+        } else if wsl_distro.is_some() {
+            wsl_latest_version(&client, tool, local).await
+        } else {
+            None
+        };
 
     // The update plan pins a newer prerelease exactly, so it stays on the channel.
     let manual_update_only = manual_update_only

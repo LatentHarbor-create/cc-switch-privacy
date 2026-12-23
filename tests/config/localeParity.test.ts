@@ -122,6 +122,13 @@ describe("locale parity", () => {
       "quota.tierUsed",
       "quota.tierUsedUp",
     ],
+    "zh-HK": [
+      "providerPreset.matchedVersions",
+      "prompts.updatedOn",
+      "quota.tierLeft",
+      "quota.tierUsed",
+      "quota.tierUsedUp",
+    ],
     ja: ["prompts.updatedOn"],
   };
   it.each(locales)("uses English's interpolation variables in %s", (name) => {

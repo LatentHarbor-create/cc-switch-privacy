@@ -1,57 +1,38 @@
+import i18next from "i18next";
 import { z } from "zod";
 
-/**
- * 解析 JSON 语法错误，提取位置信息
- */
-function parseJsonError(error: unknown): string {
-  if (!(error instanceof SyntaxError)) {
-    return "配置 JSON 格式错误";
-  }
+// Messages are looked up when a value is checked, so they follow the interface language.
+const invalid = (ctx: z.RefinementCtx, message: string) =>
+  ctx.addIssue({ code: z.ZodIssueCode.custom, message });
 
-  const message = error.message;
-
-  // 提取位置信息：Chrome/V8: "Unexpected token ... in JSON at position 123"
-  const positionMatch = message.match(/at position (\d+)/i);
-  if (positionMatch) {
-    const position = parseInt(positionMatch[1], 10);
-    return `JSON 格式错误：${message.split(" in JSON")[0]}（位置：${position}）`;
-  }
-
-  // Firefox: "JSON.parse: unexpected character at line 1 column 23"
-  const lineColumnMatch = message.match(/line (\d+) column (\d+)/i);
-  if (lineColumnMatch) {
-    const line = lineColumnMatch[1];
-    const column = lineColumnMatch[2];
-    return `JSON 格式错误：第 ${line} 行，第 ${column} 列`;
-  }
-
-  // 通用情况：提取关键错误信息
-  const cleanMessage = message
-    .replace(/^JSON\.parse:\s*/i, "")
-    .replace(/^Unexpected\s+/i, "意外的 ")
-    .replace(/token/gi, "符号")
-    .replace(/Expected/gi, "预期");
-
-  return `JSON 格式错误：${cleanMessage}`;
-}
+const isUrl = (value: string) => z.string().url().safeParse(value).success;
 
 export const providerSchema = z.object({
   name: z.string(), // 必填由各表单的 nameIssues 校验，红字和其他字段一起出现
-  websiteUrl: z.string().url("请输入有效的网址").optional().or(z.literal("")),
-  notes: z.string().optional(),
-  settingsConfig: z
+  websiteUrl: z
     .string()
-    .min(1, "请填写配置内容")
     .superRefine((value, ctx) => {
-      try {
-        JSON.parse(value);
-      } catch (error) {
-        ctx.addIssue({
-          code: z.ZodIssueCode.custom,
-          message: parseJsonError(error),
-        });
-      }
-    }),
+      if (value && !isUrl(value))
+        invalid(ctx, i18next.t("providerForm.validation.websiteUrlInvalid"));
+    })
+    .optional(),
+  notes: z.string().optional(),
+  settingsConfig: z.string().superRefine((value, ctx) => {
+    if (!value) {
+      invalid(ctx, i18next.t("providerForm.validation.configRequired"));
+      return;
+    }
+    try {
+      JSON.parse(value);
+    } catch (error) {
+      invalid(
+        ctx,
+        i18next.t("providerForm.validation.configInvalid", {
+          error: error instanceof Error ? error.message : String(error),
+        }),
+      );
+    }
+  }),
   // 图标配置
   icon: z.string().optional(),
   iconColor: z.string().optional(),

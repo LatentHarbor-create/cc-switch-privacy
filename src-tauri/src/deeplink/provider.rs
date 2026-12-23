@@ -469,7 +469,7 @@ pub(crate) fn build_provider_from_request(
     };
 
     // Build usage script configuration if provided
-    let mut meta = build_provider_meta(app_type, request)?;
+    let mut meta = build_provider_meta(request)?;
     if matches!(app_type, AppType::ClaudeDesktop) {
         fill_claude_desktop_card(
             meta.get_or_insert_with(ProviderMeta::default),
@@ -559,22 +559,14 @@ fn usage_base_url_override(request: &DeepLinkImportRequest) -> Option<String> {
 }
 
 /// 主地址命中套餐用量路由表时返回套餐 id，规则同前端 `injectCodingPlanUsageScript`：
-/// 所有应用一视同仁，只有 ZenMux 限 Claude（它的查询直接 GET base_url，
-/// 其他应用的推理地址没验证过能返回额度）。
-fn link_coding_plan_provider(
-    app_type: &AppType,
-    request: &DeepLinkImportRequest,
-) -> Option<&'static str> {
-    let id = crate::services::coding_plan::detect_provider_id(&get_primary_endpoint(request))?;
-    (id != "zenmux" || matches!(app_type, AppType::Claude)).then_some(id)
+/// 所有应用一视同仁。
+fn link_coding_plan_provider(request: &DeepLinkImportRequest) -> Option<&'static str> {
+    crate::services::coding_plan::detect_provider_id(&get_primary_endpoint(request))
 }
 
 /// Build provider meta with usage script configuration
-fn build_provider_meta(
-    app_type: &AppType,
-    request: &DeepLinkImportRequest,
-) -> Result<Option<ProviderMeta>, AppError> {
-    let coding_plan_provider = link_coding_plan_provider(app_type, request);
+fn build_provider_meta(request: &DeepLinkImportRequest) -> Result<Option<ProviderMeta>, AppError> {
+    let coding_plan_provider = link_coding_plan_provider(request);
 
     // Check if any usage script fields are provided
     if coding_plan_provider.is_none()
