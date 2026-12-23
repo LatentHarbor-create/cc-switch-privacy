@@ -49,7 +49,7 @@ jobs:
           New-Item -ItemType Directory -Force assets | Out-Null
           Compress-Archive -Path "$dir/*" -DestinationPath "assets/$name.zip"
           $hash = (Get-FileHash "assets/$name.zip" -Algorithm SHA256).Hash.ToLower()
-          Set-Content "assets/$name.zip.sha256" "$hash  $name.zip" -Encoding ascii
+          Set-Content "assets/$name.zip.sha256" "$hash  $name.zip`n" -Encoding ascii -NoNewline
           "version=$version" >> $env:GITHUB_OUTPUT
 
       - name: Start the packaged app and record its connections
