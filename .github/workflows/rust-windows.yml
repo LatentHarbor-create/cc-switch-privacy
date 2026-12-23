@@ -50,13 +50,13 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: cc-switch-privacy-windows-test
-          path: src-tauri/target/debug/cc-switch.exe
+          path: src-tauri/target/debug/cc-switch-privacy.exe
           if-no-files-found: error
           retention-days: 3
 
       - name: Start the app and record its connections
         shell: pwsh
-        run: ./scripts/check-windows-startup.ps1 -Exe src-tauri/target/debug/cc-switch.exe
+        run: ./scripts/check-windows-startup.ps1 -Exe src-tauri/target/debug/cc-switch-privacy.exe
       - uses: actions/upload-artifact@v4
         if: ${{ !cancelled() }}
         with:

@@ -115,10 +115,6 @@ export const settingsApi = {
     return await invoke("download_app_update");
   },
 
-  async checkUpdates(): Promise<void> {
-    await invoke("check_for_updates");
-  },
-
   async openPortableUpdateDownload(version: string): Promise<void> {
     await invoke("open_portable_update_download", { version });
   },

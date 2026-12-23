@@ -8,7 +8,7 @@
 - **去广告化。** 移除赞助的中转站、推荐链接和跟踪参数；想用的供应商仍可以自己添加。
 - **国际化，拿掉以中国为主的默认设置。** 云同步里的中国云服务全部删除，其他在中国大陆运营的服务默认隐藏，要你自己打开才会出现；界面有 12 种语言，错误信息也经过翻译。
 
-**[下载](https://github.com/LatentHarbor-create/cc-switch-privacy/releases)** — 64 位 Windows 10／11 便携版 · [隐私说明](../../PRIVACY.md) (English)
+**[下载](https://github.com/LatentHarbor-create/cc-switch-privacy/releases)** — 64 位 Windows 10／11 安装版（可选自动更新）或便携版 · [隐私说明](../../PRIVACY.md) (English)
 
 目前只编译了 Windows 版本，macOS 版本后续也会上线。
 

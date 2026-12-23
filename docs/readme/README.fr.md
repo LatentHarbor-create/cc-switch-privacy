@@ -8,7 +8,7 @@ Une seule application de bureau pour gérer les fournisseurs, les serveurs MCP, 
 - **Sans publicité.** Les relais sponsorisés, liens de parrainage et paramètres de suivi ont disparu. Vous pouvez toujours ajouter n'importe quel fournisseur.
 - **International, sans les réglages pensés pour la Chine.** Les services chinois de stockage sont supprimés de la synchronisation, les autres services de Chine continentale restent masqués tant que vous ne les activez pas, et l'interface existe en douze langues avec des messages d'erreur traduits.
 
-**[Télécharger](https://github.com/LatentHarbor-create/cc-switch-privacy/releases)** — Version portable pour Windows 10 et 11 64 bits · [Détails sur la confidentialité](../../PRIVACY.md) (English)
+**[Télécharger](https://github.com/LatentHarbor-create/cc-switch-privacy/releases)** — Installateur avec mise à jour automatique facultative, ou version portable, pour Windows 10 et 11 64 bits · [Détails sur la confidentialité](../../PRIVACY.md) (English)
 
 Pour l'instant, seule la version Windows est compilée ; une version macOS suivra.
 

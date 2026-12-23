@@ -8,7 +8,7 @@ Claude Code、Codex、Gemini CLI などの AI コーディングツールのプ�
 - **広告なし。** スポンサーの中継サービス、紹介リンク、追跡パラメーターを削除しました。プロバイダーは自分で自由に追加できます。
 - **国際化、中国向けの初期設定を排除。** 中国のクラウドストレージをクラウド同期から削除し、中国本土で運営されるその他のサービスはオンにするまで非表示です。表示は 12 言語で、エラーメッセージも翻訳しています。
 
-**[ダウンロード](https://github.com/LatentHarbor-create/cc-switch-privacy/releases)** — 64 ビット版 Windows 10・11 用ポータブル版 · [プライバシーの詳細](../../PRIVACY.md) (English)
+**[ダウンロード](https://github.com/LatentHarbor-create/cc-switch-privacy/releases)** — 64 ビット版 Windows 10・11 用インストーラー（自動更新は任意）とポータブル版 · [プライバシーの詳細](../../PRIVACY.md) (English)
 
 現在ビルド済みなのは Windows 版のみです。macOS 版も今後公開する予定です。
 

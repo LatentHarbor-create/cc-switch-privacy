@@ -8,7 +8,7 @@ Una sola aplicación de escritorio para gestionar proveedores, servidores MCP, s
 - **Sin publicidad.** Se han eliminado los intermediarios patrocinados, los enlaces de referidos y los parámetros de seguimiento. Puedes añadir cualquier proveedor por tu cuenta.
 - **Internacional, sin los valores pensados para China.** Los servicios chinos de almacenamiento se han eliminado de la sincronización, otros servicios de China continental quedan ocultos hasta que los actives, y la interfaz está en doce idiomas con mensajes de error traducidos.
 
-**[Descargar](https://github.com/LatentHarbor-create/cc-switch-privacy/releases)** — Versión portátil para Windows 10 y 11 de 64 bits · [Detalles de privacidad](../../PRIVACY.md) (English)
+**[Descargar](https://github.com/LatentHarbor-create/cc-switch-privacy/releases)** — Instalador con actualización automática opcional, o versión portátil, para Windows 10 y 11 de 64 bits · [Detalles de privacidad](../../PRIVACY.md) (English)
 
 Por ahora solo se ha compilado la versión para Windows; la versión para macOS llegará más adelante.
 

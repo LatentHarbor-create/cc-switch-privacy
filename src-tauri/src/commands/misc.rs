@@ -86,8 +86,13 @@ pub async fn copy_text_to_clipboard(text: String) -> Result<bool, String> {
 /// A plain file that the release workflow attaches to every release (scripts/release-files.mjs).
 /// GitHub's API would work too, but it allows only 60 anonymous requests an hour per IP address,
 /// which people behind a VPN or a shared connection often find used up.
-const LATEST_RELEASE: &str =
-    "https://github.com/LatentHarbor-create/cc-switch-privacy/releases/latest/download/latest.json";
+///
+/// The updater plugin reads the same file, so its address is kept once, in tauri.conf.json.
+fn latest_release_url(handle: &AppHandle) -> Option<String> {
+    let updater = handle.config().plugins.0.get("updater")?;
+    updater["endpoints"][0].as_str().map(str::to_string)
+}
+
 const RELEASES_PAGE: &str = "https://github.com/LatentHarbor-create/cc-switch-privacy/releases";
 
 #[derive(Debug, PartialEq, serde::Serialize)]
@@ -101,8 +106,9 @@ pub struct AppRelease {
 /// The newest published release, or `None` when this version is current.
 #[tauri::command]
 pub async fn check_app_release(handle: AppHandle) -> Result<Option<AppRelease>, String> {
+    let url = latest_release_url(&handle).ok_or("This build has no update channel")?;
     let response = crate::proxy::http_client::get()
-        .get(LATEST_RELEASE)
+        .get(url)
         .header("User-Agent", "cc-switch-privacy")
         .timeout(std::time::Duration::from_secs(20))
         .send()
@@ -161,14 +167,8 @@ fn portable_zip_url(version: &str) -> Option<String> {
     ))
 }
 
-/// This build cannot install updates itself; see `app_update::UPDATES_CONFIGURED`.
-#[tauri::command]
-pub async fn check_for_updates(_handle: AppHandle) -> Result<bool, String> {
-    Err("This build has no update channel".to_string())
-}
-
-/// Opens the download in the browser. The app does not replace its own file: antivirus programs
-/// tend to block that.
+/// Opens the download in the browser. The portable version does not replace its own file: antivirus
+/// programs tend to block that.
 #[tauri::command]
 pub async fn open_portable_update_download(
     handle: AppHandle,

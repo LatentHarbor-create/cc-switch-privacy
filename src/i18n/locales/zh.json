@@ -843,7 +843,7 @@
         "nextcloud": "Nextcloud",
         "nextcloudHint": "请将 your-server 替换为你的 Nextcloud 服务器地址，USERNAME 替换为你的用户名。",
         "synology": "群晖 NAS",
-        "synologyHint": "请先在群晖「套件中心」安装并启用 WebDAV Server 套件。",
+        "synologyHint": "请先在群晖「套件中心」安装并启用 WebDAV Server 套件。请使用 HTTPS 端口（默认 5006）并配置有效证书；本程序不接受未加密的 HTTP。",
         "custom": "自定义"
       },
       "saveAndTestSuccess": "配置已保存，连接正常",
@@ -3103,7 +3103,7 @@
     "checking": "正在检查可用更新…",
     "updateAvailable": "发现新版本 v{{version}}，升级后即可继续使用。",
     "incompatibleTitle": "升级也无法解决",
-    "incompatibleDescription": "你已是最新版本，但数据库版本（v{{db}}）仍高于本应用支持的版本（v{{supported}}）。该数据库可能由第三方客户端或更高版本创建，升级当前官方应用也无法兼容。",
+    "incompatibleDescription": "你已是最新版本，但数据库版本（v{{db}}）仍高于本应用支持的版本（v{{supported}}）。该数据库可能由第三方客户端或更高版本创建，升级本应用也无法兼容。",
     "preparing": "正在准备更新…",
     "downloading": "正在下载更新…",
     "upgradeNow": "升级应用",

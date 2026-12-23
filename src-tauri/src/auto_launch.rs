@@ -1,6 +1,9 @@
 use crate::error::AppError;
 use auto_launch::{AutoLaunch, AutoLaunchBuilder};
 
+/// Also named in wix/per-user-main.wxs, which removes the entry on uninstall.
+const APP_NAME: &str = "CC Switch Privacy";
+
 /// 获取 macOS 上的 .app bundle 路径
 /// 将 `/path/to/CC Switch Privacy.app/Contents/MacOS/CC Switch Privacy` 转换为 `/path/to/CC Switch Privacy.app`
 #[cfg(target_os = "macos")]
@@ -17,7 +20,6 @@ fn get_macos_app_bundle_path(exe_path: &std::path::Path) -> Option<std::path::Pa
 
 /// 初始化 AutoLaunch 实例
 fn get_auto_launch() -> Result<AutoLaunch, AppError> {
-    let app_name = "CC Switch Privacy";
     let exe_path =
         std::env::current_exe().map_err(|e| AppError::Message(format!("无法获取应用路径: {e}")))?;
 
@@ -32,7 +34,7 @@ fn get_auto_launch() -> Result<AutoLaunch, AppError> {
     // macOS: 使用 AppleScript 方式（默认），需要 .app bundle 路径
     // Windows/Linux: 使用注册表/XDG autostart
     let auto_launch = AutoLaunchBuilder::new()
-        .set_app_name(app_name)
+        .set_app_name(APP_NAME)
         .set_app_path(&app_path.to_string_lossy())
         .build()
         .map_err(|e| AppError::Message(format!("创建 AutoLaunch 失败: {e}")))?;
@@ -58,6 +60,37 @@ pub fn disable_auto_launch() -> Result<(), AppError> {
         .map_err(|e| AppError::Message(format!("禁用开机自启失败: {e}")))?;
     log::info!("已禁用开机自启");
     Ok(())
+}
+
+/// Someone who moves from the portable version to the installer keeps a startup entry for the old
+/// file. Point it at the installed app. Only the path changes: the entry is never created here, and
+/// Windows keeps "disabled in Task Manager" in a separate place.
+#[cfg(windows)]
+pub fn follow_installed_app() {
+    use winreg::enums::{HKEY_CURRENT_USER, KEY_READ, KEY_WRITE};
+
+    if cfg!(debug_assertions) || !crate::app_update::auto_install_supported() {
+        return;
+    }
+    let update = || -> std::io::Result<()> {
+        let run = winreg::RegKey::predef(HKEY_CURRENT_USER).open_subkey_with_flags(
+            r"Software\Microsoft\Windows\CurrentVersion\Run",
+            KEY_READ | KEY_WRITE,
+        )?;
+        let entry: String = match run.get_value(APP_NAME) {
+            Ok(entry) => entry,
+            Err(e) if e.kind() == std::io::ErrorKind::NotFound => return Ok(()),
+            Err(e) => return Err(e),
+        };
+        let exe = std::env::current_exe()?.to_string_lossy().into_owned();
+        if entry.to_lowercase().contains(&exe.to_lowercase()) {
+            return Ok(());
+        }
+        run.set_value(APP_NAME, &format!("\"{exe}\""))
+    };
+    if let Err(e) = update() {
+        log::warn!("更新开机自启路径失败: {e}");
+    }
 }
 
 #[cfg(test)]

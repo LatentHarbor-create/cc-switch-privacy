@@ -49,6 +49,7 @@ describe("UpdateProvider auto update", () => {
     vi.useRealTimers();
     mocks.status.ready = null;
     mocks.status.enabled = false;
+    mocks.status.supported = true;
     mocks.status.downloading = false;
     mocks.checkForUpdate.mockReset();
     mocks.downloadAppUpdate.mockReset();
@@ -102,6 +103,21 @@ describe("UpdateProvider auto update", () => {
     await new Promise((resolve) => setTimeout(resolve, 1500));
     expect(mocks.checkForUpdate).not.toHaveBeenCalled();
     expect(mocks.downloadAppUpdate).not.toHaveBeenCalled();
+  });
+
+  it("contacts no update server at startup where updates cannot be installed", async () => {
+    mocks.status.enabled = true;
+    mocks.status.supported = false;
+    mocks.checkForUpdate.mockResolvedValue(available("4.1.0"));
+
+    render(
+      <UpdateProvider>
+        <Probe />
+      </UpdateProvider>,
+    );
+
+    await new Promise((resolve) => setTimeout(resolve, 1500));
+    expect(mocks.checkForUpdate).not.toHaveBeenCalled();
   });
 
   it("treats a downloaded package as an available update even when the online check fails", async () => {

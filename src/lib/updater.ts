@@ -1,8 +1,5 @@
-import { APP_UPDATES_CONFIGURED } from "@/config/privacy";
 import { getVersion } from "@tauri-apps/api/app";
 import { invoke } from "@tauri-apps/api/core";
-
-export type UpdateChannel = "stable" | "beta";
 
 export interface UpdateInfo {
   currentVersion: string;
@@ -32,11 +29,6 @@ export interface AutoUpdateStatus {
 /** 待安装版本变了的事件，载荷是 {@link ReadyUpdate}；null 表示下好的版本被撤回 */
 export const UPDATE_READY_EVENT = "app-update-ready";
 
-export interface CheckOptions {
-  timeout?: number;
-  channel?: UpdateChannel;
-}
-
 export async function getCurrentVersion(): Promise<string> {
   try {
     return await getVersion();
@@ -45,8 +37,11 @@ export async function getCurrentVersion(): Promise<string> {
   }
 }
 
-/** The newest GitHub release of this project; only asked for by the user. */
-async function checkGithubRelease(): Promise<
+/**
+ * Asks for the newest release of this project (`check_app_release` in misc.rs).
+ * Goes through the backend: the windows have no permission to use the updater.
+ */
+export async function checkForUpdate(): Promise<
   { status: "up-to-date" } | { status: "available"; info: UpdateInfo }
 > {
   const release = await invoke<{
@@ -64,31 +59,4 @@ async function checkGithubRelease(): Promise<
       pubDate: release.publishedAt ?? undefined,
     },
   };
-}
-
-export async function checkForUpdate(
-  opts: CheckOptions = {},
-): Promise<
-  { status: "up-to-date" } | { status: "available"; info: UpdateInfo }
-> {
-  if (!APP_UPDATES_CONFIGURED) return checkGithubRelease();
-
-  // 动态引入，避免在未安装插件时导致打包期问题
-  const { check } = await import("@tauri-apps/plugin-updater");
-
-  const currentVersion = await getCurrentVersion();
-  const update = await check({ timeout: opts.timeout ?? 30000 } as any);
-
-  if (!update) {
-    return { status: "up-to-date" };
-  }
-
-  const info: UpdateInfo = {
-    currentVersion,
-    availableVersion: (update as any).version ?? "",
-    notes: (update as any).notes,
-    pubDate: (update as any).date,
-  };
-
-  return { status: "available", info };
 }

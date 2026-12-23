@@ -8,7 +8,7 @@
 - **去廣告化。** 移除贊助的轉接站、推薦連結和追蹤參數；想用的供應商仍可以自己新增。
 - **國際化，拿掉以中國為主的預設。** 雲端同步裡的中國雲端服務全部刪除，其他在中國大陸營運的服務預設隱藏，要你自己打開才會出現；介面有 12 種語言，錯誤訊息也經過翻譯。
 
-**[下載](https://github.com/LatentHarbor-create/cc-switch-privacy/releases)** — 64 位元 Windows 10／11 可攜版 · [私隱說明](../../PRIVACY.md) (English)
+**[下載](https://github.com/LatentHarbor-create/cc-switch-privacy/releases)** — 64 位元 Windows 10／11 安裝版（可選擇自動更新）或可攜版 · [私隱說明](../../PRIVACY.md) (English)
 
 目前只編譯了 Windows 版本，macOS 版本稍後也會推出。
 

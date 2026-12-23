@@ -12,13 +12,14 @@ It is not affiliated with or endorsed by the CC Switch project. More: [Privacy](
 
 ## Download
 
-Get the zip from [Releases](https://github.com/LatentHarbor-create/cc-switch-privacy/releases). There is a portable version for 64-bit Windows 10 and 11. Only the Windows version has been built so far; a macOS version will follow. Until then, other systems have to [build it](#build).
+From [Releases](https://github.com/LatentHarbor-create/cc-switch-privacy/releases), for 64-bit Windows 10 and 11. Only the Windows version has been built so far; a macOS version will follow. Until then, other systems have to [build it](#build).
 
-1. Extract the zip into a folder of its own and run `cc-switch.exe`.
-2. The program is not code-signed, so Windows SmartScreen may warn on the first start. Compare the SHA-256 with the one on the release page, then choose **More info** and **Run anyway**.
-3. To update, use **Settings > About > Check for updates** and replace the files with the new ones.
+- **Installer** (`.msi`): installs for your user account, without administrator rights. It can update itself. Automatic updates are off; turn them on in **Settings > About**. They download in the background and ask before installing.
+- **Portable** (`.zip`): extract it into a folder of its own and run `cc-switch.exe`. To update, use **Settings > About > Check for updates** and replace the files with the new ones.
 
-Settings and encrypted keys are kept in `.cc-switch-privacy` in your user folder, not next to the program.
+You can change from one to the other at any time; both use the same settings. Neither is code-signed, so Windows SmartScreen may warn on the first start. Compare the SHA-256 with the one on the release page, then choose **More info** and **Run anyway**. Updates are checked against this project's own signing key before they are installed.
+
+Settings and encrypted keys are kept in `.cc-switch-privacy` in your user folder, not next to the program. Uninstalling keeps them.
 
 ## What changed, and why
 
@@ -93,7 +94,9 @@ Taking upstream's side of a locale file also drops this fork's own strings (`bas
 
 ## Release
 
-Add a section to `CHANGELOG.md` and set the version in `package.json`, `src-tauri/Cargo.toml`, `src-tauri/Cargo.lock` and `src-tauri/tauri.conf.json`, then start the "Release" workflow by hand. It builds the zip, checks that it starts without any connection and creates a draft release.
+Add a section to `CHANGELOG.md` and set the version in `package.json`, `src-tauri/Cargo.toml`, `src-tauri/Cargo.lock` and `src-tauri/tauri.conf.json`, then start the "Release" workflow by hand. It builds the installer and the zip, checks that the app starts without any connection and that the installer works, signs the installer for the updater and creates a draft release. Run "Installer and update test" first when the installer or the updater changed; it lets an installed test version update itself.
+
+The updater key is in the repository secrets `TAURI_SIGNING_PRIVATE_KEY` and `TAURI_SIGNING_PRIVATE_KEY_PASSWORD`. Installed copies accept only updates signed with it, so keep a backup outside GitHub.
 
 ## License
 

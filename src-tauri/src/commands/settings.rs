@@ -550,22 +550,11 @@ pub async fn download_app_update(
     crate::app_update::download_latest(&app).await
 }
 
-/// 检查是否有可用的应用更新，返回可用的新版本号（无更新时返回 None）。
-///
-/// 数据库版本过新的恢复界面用它判断：升级应用能否解决问题。若返回 None，说明
-/// 已是最新版本，但数据库仍不兼容（通常由第三方客户端或更高版本创建），应提示用户
-/// 升级无法解决，而不是让其反复尝试。
+/// Whether this copy can install updates itself. Needs no app state, so the recovery screen for a
+/// database that is too new can ask as well.
 #[tauri::command]
-pub async fn check_app_update_available(app: AppHandle) -> Result<Option<String>, String> {
-    let updater = app
-        .updater_builder()
-        .build()
-        .map_err(|e| format!("初始化更新器失败: {e}"))?;
-    let update = updater
-        .check()
-        .await
-        .map_err(|e| format!("检查更新失败: {e}"))?;
-    Ok(update.map(|u| u.version))
+pub async fn can_install_updates() -> bool {
+    crate::app_update::auto_install_supported()
 }
 
 /// 获取 app_config_dir 覆盖配置 (从 Store)

@@ -53,9 +53,11 @@
              Newer tauri-plugin-updater versions only pass AUTOLAUNCHAPP while restart_after_install is
              enabled (the default). If that is ever turned off, an update install falls back to the polite
              close request and nothing is terminated. -->
-        <util:CloseApplication Id="TerminateAppForUpdate" Target="cc-switch.exe"
+        <!-- Privacy fork: the target is mainBinaryName in tauri.conf.json. It must differ from the official
+             app's cc-switch.exe, or an update of this app would close that one too. -->
+        <util:CloseApplication Id="TerminateAppForUpdate" Target="cc-switch-privacy.exe"
                                CloseMessage="no" TerminateProcess="0" RebootPrompt="no">AUTOLAUNCHAPP</util:CloseApplication>
-        <util:CloseApplication Id="CloseAppForInstall" Target="cc-switch.exe"
+        <util:CloseApplication Id="CloseAppForInstall" Target="cc-switch-privacy.exe"
                                CloseMessage="yes" RebootPrompt="no">NOT AUTOLAUNCHAPP</util:CloseApplication>
 
         <!-- Whether the desktop shortcut is still there before this install runs (AppSearch runs before the old version is removed) -->
@@ -103,7 +105,16 @@
             (REMOVE = "ALL" AND NOT UPGRADINGPRODUCTCODE) OR (WIX_UPGRADE_DETECTED AND DESKTOPSHORTCUTEXISTS AND NOT REMOVE AND CREATEDESKTOPSHORTCUT &lt;&gt; "1")
         </SetProperty>
 
+        <!-- Privacy fork: "start with the system" writes this value (auto_launch.rs); do not leave it behind. -->
+        <CustomAction Id="RemoveAutoLaunch" BinaryKey="WixCA" DllEntry="CAQuietExec"
+                      Execute="deferred" Impersonate="yes" Return="ignore" />
+        <SetProperty Id="RemoveAutoLaunch" Before="RemoveAutoLaunch" Sequence="execute"
+                     Value="&quot;[SystemFolder]reg.exe&quot; delete HKCU\Software\Microsoft\Windows\CurrentVersion\Run /v &quot;{{product_name}}&quot; /f">
+            REMOVE = "ALL" AND NOT UPGRADINGPRODUCTCODE
+        </SetProperty>
+
         <InstallExecuteSequence>
+            <Custom Action="RemoveAutoLaunch" After="RemoveShortcuts">REMOVE = "ALL" AND NOT UPGRADINGPRODUCTCODE</Custom>
             <Custom Action="RemoveDesktopShortcut" After="RemoveShortcuts">
                 (REMOVE = "ALL" AND NOT UPGRADINGPRODUCTCODE) OR (WIX_UPGRADE_DETECTED AND DESKTOPSHORTCUTEXISTS AND NOT REMOVE AND CREATEDESKTOPSHORTCUT &lt;&gt; "1")
             </Custom>
@@ -150,12 +161,12 @@
                theirs doubled. A doubled backslash here survives into the rendered XML and
                WiX then rejects the path with ICE03 (invalid registry path). -->
           <!-- First attempt: Search for "InstallDir" -->
-          <RegistrySearch Id="PrevInstallDirWithName" Root="HKCU" Key="Software\ccswitch\\{{product_name}}" Name="InstallDir" Type="raw" />
+          <RegistrySearch Id="PrevInstallDirWithName" Root="HKCU" Key="Software\ccswitchprivacy\\{{product_name}}" Name="InstallDir" Type="raw" />
 
           <!-- Second attempt: If the first fails, search for the default key value, which is
                how the nsis installer stores the path. nsis derives that key from the publisher
                too, so this only matches an nsis install built before bundle.publisher was set. -->
-          <RegistrySearch Id="PrevInstallDirNoName" Root="HKCU" Key="Software\ccswitch\\{{product_name}}" Type="raw" />
+          <RegistrySearch Id="PrevInstallDirNoName" Root="HKCU" Key="Software\ccswitchprivacy\\{{product_name}}" Type="raw" />
         </Property>
 
         <!-- launch app checkbox -->
@@ -235,7 +246,7 @@
                 <!-- An MSI install can reuse a directory previously used by the portable build.
                      Remove its marker so the installed app can use the in-app updater. -->
                 <RemoveFile Id="RemovePortableMarker" Directory="INSTALLDIR" Name="portable.ini" On="install" />
-                <RegistryKey Root="HKCU" Key="Software\ccswitch\\{{product_name}}">
+                <RegistryKey Root="HKCU" Key="Software\ccswitchprivacy\\{{product_name}}">
                     <RegistryValue Name="InstallDir" Type="string" Value="[INSTALLDIR]" KeyPath="yes" />
                 </RegistryKey>
                 <!-- Change the Root to HKCU for perUser installations -->
@@ -254,7 +265,7 @@
             </Component>
             <Component Id="Path" Guid="{{path_component_guid}}" Win64="$(var.Win64)">
                 <File Id="Path" Source="{{main_binary_path}}" KeyPath="no" Checksum="yes"/>
-                <RegistryValue Root="HKCU" Key="Software\ccswitch\\{{product_name}}" Name="PathComponent" Type="integer" Value="1" KeyPath="yes" />
+                <RegistryValue Root="HKCU" Key="Software\ccswitchprivacy\\{{product_name}}" Name="PathComponent" Type="integer" Value="1" KeyPath="yes" />
                 {{#each file_associations as |association| ~}}
                 {{#each association.ext as |ext| ~}}
                 <ProgId Id="{{../../product_name}}.{{ext}}" Advertise="yes" Description="{{association.description}}">
@@ -290,14 +301,14 @@
 						  Target="[System64Folder]msiexec.exe"
 						  Arguments="/x [ProductCode]" />
 
-                <RemoveFile Id="RemoveUserProgramsFiles" Directory="TauriLocalAppDataPrograms" Name="*" On="uninstall" />
+                <!-- Privacy fork: upstream also deletes every loose file in the shared Programs folder here. -->
                 <RemoveFolder Id="RemoveUserProgramsFolder" Directory="TauriLocalAppDataPrograms" On="uninstall" />
 
 				<RemoveFolder Id="INSTALLDIR"
 							  On="uninstall" />
 
 				<RegistryValue Root="HKCU"
-							   Key="Software\ccswitch\\{{product_name}}"
+							   Key="Software\ccswitchprivacy\\{{product_name}}"
 							   Name="Uninstaller Shortcut"
 							   Type="integer"
 							   Value="1"
@@ -315,7 +326,7 @@
                     <ShortcutProperty Key="System.AppUserModel.ID" Value="{{bundle_id}}"/>
                 </Shortcut>
                 <RemoveFolder Id="ApplicationProgramsFolder" On="uninstall"/>
-                <RegistryValue Root="HKCU" Key="Software\ccswitch\\{{product_name}}" Name="Start Menu Shortcut" Type="integer" Value="1" KeyPath="yes"/>
+                <RegistryValue Root="HKCU" Key="Software\ccswitchprivacy\\{{product_name}}" Name="Start Menu Shortcut" Type="integer" Value="1" KeyPath="yes"/>
            </Component>
         </DirectoryRef>
 

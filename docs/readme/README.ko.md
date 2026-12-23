@@ -8,7 +8,7 @@ Claude Code, Codex, Gemini CLI 등 AI 코딩 도구의 공급자, MCP 서버, �
 - **광고 없음.** 후원 중계 서비스, 추천 링크, 추적 매개변수를 제거했습니다. 원하는 공급자는 직접 추가할 수 있습니다.
 - **중국 중심 기본값이 없는 국제판.** 중국 클라우드 저장소를 클라우드 동기화에서 삭제했고, 중국 본토에서 운영되는 다른 서비스는 켜기 전까지 숨깁니다. 12개 언어와 번역된 오류 메시지를 제공합니다.
 
-**[다운로드](https://github.com/LatentHarbor-create/cc-switch-privacy/releases)** — 64비트 Windows 10·11용 포터블 버전 · [개인정보 보호 세부 내용](../../PRIVACY.md) (English)
+**[다운로드](https://github.com/LatentHarbor-create/cc-switch-privacy/releases)** — 64비트 Windows 10·11용 설치 프로그램(자동 업데이트 선택 가능) 또는 포터블 버전 · [개인정보 보호 세부 내용](../../PRIVACY.md) (English)
 
 현재는 Windows 버전만 빌드되어 있으며, macOS 버전도 추후 공개할 예정입니다.
 

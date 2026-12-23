@@ -8,7 +8,7 @@ Eine Desktop-App, um Anbieter, MCP-Server, Skills und Nutzung von Claude Code, C
 - **Keine Werbung.** Gesponserte Zwischenanbieter, Empfehlungslinks und Tracking-Parameter sind entfernt. Jeden Anbieter können Sie weiterhin selbst hinzufügen.
 - **International, ohne die Voreinstellungen für China.** Chinesische Cloud-Speicher sind aus der Synchronisierung gelöscht, andere Dienste vom chinesischen Festland bleiben verborgen, bis Sie sie einschalten, und die Oberfläche gibt es in zwölf Sprachen mit übersetzten Fehlermeldungen.
 
-**[Herunterladen](https://github.com/LatentHarbor-create/cc-switch-privacy/releases)** — Portable Version für Windows 10 und 11 (64 Bit) · [Details zum Datenschutz](../../PRIVACY.md) (English)
+**[Herunterladen](https://github.com/LatentHarbor-create/cc-switch-privacy/releases)** — Installationsprogramm mit optionaler automatischer Aktualisierung oder portable Version für Windows 10 und 11 (64 Bit) · [Details zum Datenschutz](../../PRIVACY.md) (English)
 
 Bisher gibt es nur eine fertige Version für Windows; eine Version für macOS folgt später.
 

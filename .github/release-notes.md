@@ -10,8 +10,13 @@ One desktop app to manage providers, MCP servers, skills and usage for Claude Co
 
 ## Download
 
-**Portable version for Windows 10 and 11 (64-bit).** Only the Windows version has been built so far; a macOS version will follow. Extract the zip into a folder of its own and run `cc-switch.exe`. Settings and encrypted keys are kept in `.cc-switch-privacy` in your user folder, not next to the program, so a new version can simply replace the old files.
+For 64-bit Windows 10 and 11. Only the Windows version has been built so far; a macOS version will follow.
 
-- The program is not code-signed. Windows SmartScreen may warn on the first start; choose **More info**, then **Run anyway**, after checking the SHA-256 below.
-- It never looks for updates by itself. Use **Settings > About > Check for updates**.
+- **Installer** (`.msi`): installs for your user account, without administrator rights. It can update itself: automatic updates are off until you turn them on in **Settings > About**, and it asks before installing.
+- **Portable** (`.zip`): extract it into a folder of its own and run `cc-switch.exe`. To update, replace the files with the new ones.
+
+Both use the same settings and encrypted keys, kept in `.cc-switch-privacy` in your user folder.
+
+- Neither is code-signed. Windows SmartScreen may warn on the first start; choose **More info**, then **Run anyway**, after checking the SHA-256 below.
+- The app never looks for updates by itself unless you turn that on. **Settings > About > Check for updates** checks once.
 - What connects to the network, and when, is listed in [PRIVACY.md](https://github.com/LatentHarbor-create/cc-switch-privacy/blob/main/PRIVACY.md).

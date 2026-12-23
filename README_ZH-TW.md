@@ -12,13 +12,14 @@
 
 ## 下載
 
-到 [Releases](https://github.com/LatentHarbor-create/cc-switch-privacy/releases) 下載壓縮檔。目前提供 64 位元 Windows 10／11 可攜版。目前只編譯了 Windows 版本，macOS 版本後續也會上線；在那之前，其他系統要自行[建置](README.md#build)。
+到 [Releases](https://github.com/LatentHarbor-create/cc-switch-privacy/releases) 下載，適用 64 位元 Windows 10／11。目前只編譯了 Windows 版本，macOS 版本後續也會上線；在那之前，其他系統要自行[建置](README.md#build)。
 
-1. 解壓縮到單獨的資料夾，執行 `cc-switch.exe`。
-2. 程式沒有程式碼簽章，第一次執行時 Windows SmartScreen 可能會警告。請先核對發布頁上的 SHA-256，再點「其他資訊」→「仍要執行」。
-3. 要更新時，到「設定 > 關於 > 檢查更新」下載新版，覆蓋原本的檔案即可。
+- **安裝版**（`.msi`）：只安裝給目前的使用者，不需要系統管理員權限，可以自動更新。自動更新預設關閉，要到「設定 > 關於」打開；打開後會在背景下載，安裝前先詢問你。
+- **可攜版**（`.zip`）：解壓縮到單獨的資料夾，執行 `cc-switch.exe`。要更新時，到「設定 > 關於 > 檢查更新」下載新版，覆蓋原本的檔案即可。
 
-設定和加密後的金鑰放在使用者目錄的 `.cc-switch-privacy`，不在程式旁邊。
+兩種可以隨時互換，設定是共用的。兩種都沒有程式碼簽章，第一次執行時 Windows SmartScreen 可能會警告。請先核對發布頁上的 SHA-256，再點「其他資訊」→「仍要執行」。自動更新在安裝前，會先用本專案自己的簽章金鑰驗證檔案。
+
+設定和加密後的金鑰放在使用者目錄的 `.cc-switch-privacy`，不在程式旁邊；解除安裝時會保留。
 
 ## 改了什麼、為什麼改
 

@@ -23,7 +23,6 @@ const update = vi.hoisted(() => ({
 const api = vi.hoisted(() => ({
   installUpdateAndRestart: vi.fn(async () => true),
   openPortableUpdateDownload: vi.fn(async () => {}),
-  checkUpdates: vi.fn(async () => {}),
   openExternal: vi.fn(async () => {}),
 }));
 
@@ -69,6 +68,7 @@ async function renderAbout(autoUpdateEnabled = false) {
 
 describe("AboutSection update button", () => {
   beforeEach(() => {
+    vi.clearAllMocks();
     update.hasUpdate = false;
     update.updateInfo = null;
     update.isChecking = false;
@@ -96,7 +96,19 @@ describe("AboutSection update button", () => {
     expect(update.checkUpdate).not.toHaveBeenCalled();
   });
 
-  it("opens the download once an update is available", async () => {
+  it("installs an available update in the installed version", async () => {
+    update.hasUpdate = true;
+    update.updateInfo = AVAILABLE;
+    await renderAbout();
+    await userEvent.click(
+      screen.getByRole("button", { name: "settings.updateTo:9.9.9" }),
+    );
+    expect(api.installUpdateAndRestart).toHaveBeenCalledTimes(1);
+    expect(api.openPortableUpdateDownload).not.toHaveBeenCalled();
+  });
+
+  it("opens the download where updates cannot be installed", async () => {
+    update.autoUpdateSupported = false;
     update.hasUpdate = true;
     update.updateInfo = AVAILABLE;
     await renderAbout();
@@ -107,7 +119,6 @@ describe("AboutSection update button", () => {
     expect(button).toBeEnabled();
 
     await userEvent.click(button);
-    // This fork has no signing key, so it never installs an update by itself.
     expect(api.openPortableUpdateDownload).toHaveBeenCalledWith("9.9.9");
     expect(api.installUpdateAndRestart).not.toHaveBeenCalled();
   });

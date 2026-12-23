@@ -7,11 +7,16 @@ import {
   Database,
   Download,
   RefreshCw,
+  ExternalLink,
   FolderOpen,
   Loader2,
   AlertTriangle,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { RELEASES_URL } from "@/config/privacy";
+import { settingsApi } from "@/lib/api/settings";
+import { checkForUpdate } from "@/lib/updater";
+import { extractErrorMessage } from "@/utils/errorUtils";
 
 interface DatabaseUpgradeProps {
   payload: {
@@ -23,12 +28,19 @@ interface DatabaseUpgradeProps {
   };
 }
 
-// checking: 启动时检查是否有可用更新
+// idle: 等用户点「检查更新」（隐私分支：不点不联网）
+// checking: 正在检查是否有可用更新
 // upgradable: 有可用更新，升级应用即可解决
 // incompatible: 已是最新版本但数据库仍过新（可能来自第三方客户端），升级无法解决
 // updating: 正在下载/安装更新
 // error: 升级过程出错
-type Phase = "checking" | "upgradable" | "incompatible" | "updating" | "error";
+type Phase =
+  | "idle"
+  | "checking"
+  | "upgradable"
+  | "incompatible"
+  | "updating"
+  | "error";
 
 interface DownloadProgress {
   downloaded: number;
@@ -38,15 +50,16 @@ interface DownloadProgress {
 /**
  * 数据库版本过新（应用过旧）时的应用内恢复界面。
  *
- * 启动时先检查是否有可用更新：
- * - 有 → 提供「升级应用」一键下载+安装+重启，并展示下载进度条。
+ * 用户点「检查更新」后：
+ * - 有 → 安装版提供「升级应用」一键下载+安装+重启，并展示下载进度条；便携版打开下载。
  * - 无 → 说明当前已是最新版本但数据库仍不兼容（通常由第三方客户端或更高版本创建），
  *   升级无法解决，及时提醒用户备份后改用兼容客户端或等待官方支持。
  */
 export function DatabaseUpgrade({ payload }: DatabaseUpgradeProps) {
   const { t } = useTranslation();
-  const [phase, setPhase] = useState<Phase>("checking");
+  const [phase, setPhase] = useState<Phase>("idle");
   const [availableVersion, setAvailableVersion] = useState<string | null>(null);
+  const [canInstall, setCanInstall] = useState(false);
   const [progress, setProgress] = useState<DownloadProgress | null>(null);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const unlistenRef = useRef<(() => void) | null>(null);
@@ -54,29 +67,25 @@ export function DatabaseUpgrade({ payload }: DatabaseUpgradeProps) {
   const dbVersion = payload.db_version;
   const supportedVersion = payload.supported_version;
 
-  // 启动时检查可用更新，决定 upgradable / incompatible
-  useEffect(() => {
-    let cancelled = false;
-    (async () => {
-      try {
-        const version = await invoke<string | null>(
-          "check_app_update_available",
-        );
-        if (cancelled) return;
-        if (version) {
-          setAvailableVersion(version);
-          setPhase("upgradable");
-        } else {
-          setPhase("incompatible");
-        }
-      } catch {
-        // 检查失败（如离线）：仍允许尝试升级，避免完全卡死
-        if (!cancelled) setPhase("upgradable");
+  const checkUpdate = useCallback(async () => {
+    setPhase("checking");
+    setErrorMsg(null);
+    try {
+      const [result, installable] = await Promise.all([
+        checkForUpdate(),
+        invoke<boolean>("can_install_updates"),
+      ]);
+      setCanInstall(installable);
+      if (result.status === "available") {
+        setAvailableVersion(result.info.availableVersion);
+        setPhase("upgradable");
+      } else {
+        setPhase("incompatible");
       }
-    })();
-    return () => {
-      cancelled = true;
-    };
+    } catch (e) {
+      setErrorMsg(extractErrorMessage(e) || String(e));
+      setPhase("error");
+    }
   }, []);
 
   useEffect(() => {
@@ -86,6 +95,15 @@ export function DatabaseUpgrade({ payload }: DatabaseUpgradeProps) {
   }, []);
 
   const startUpgrade = useCallback(async () => {
+    if (!canInstall) {
+      try {
+        await settingsApi.openPortableUpdateDownload(availableVersion ?? "");
+      } catch (e) {
+        setErrorMsg(extractErrorMessage(e) || String(e));
+        setPhase("error");
+      }
+      return;
+    }
     setPhase("updating");
     setProgress(null);
     setErrorMsg(null);
@@ -107,10 +125,10 @@ export function DatabaseUpgrade({ payload }: DatabaseUpgradeProps) {
     } catch (e) {
       unlistenRef.current?.();
       unlistenRef.current = null;
-      setErrorMsg(e instanceof Error ? e.message : String(e));
+      setErrorMsg(extractErrorMessage(e) || String(e));
       setPhase("error");
     }
-  }, []);
+  }, [availableVersion, canInstall]);
 
   const percent =
     progress && progress.total && progress.total > 0
@@ -242,19 +260,34 @@ export function DatabaseUpgrade({ payload }: DatabaseUpgradeProps) {
         )}
 
         <div className="flex flex-wrap items-center gap-2">
-          {(phase === "upgradable" || phase === "error") && (
+          {(phase === "idle" || phase === "error") && (
             <Button
-              onClick={startUpgrade}
+              onClick={() => void checkUpdate()}
               className="gap-2 bg-warning text-white hover:bg-warning"
             >
-              {phase === "error" ? (
-                <RefreshCw className="h-4 w-4" />
-              ) : (
-                <Download className="h-4 w-4" />
-              )}
-              {phase === "error"
-                ? t("dbUpgrade.retry", "重试升级")
-                : t("dbUpgrade.upgradeNow", "升级应用")}
+              <RefreshCw className="h-4 w-4" />
+              {t("settings.checkForUpdates")}
+            </Button>
+          )}
+
+          {phase === "upgradable" && (
+            <Button
+              onClick={() => void startUpgrade()}
+              className="gap-2 bg-warning text-white hover:bg-warning"
+            >
+              <Download className="h-4 w-4" />
+              {t("dbUpgrade.upgradeNow", "升级应用")}
+            </Button>
+          )}
+
+          {(phase === "error" || phase === "incompatible") && (
+            <Button
+              variant="outline"
+              className="gap-2"
+              onClick={() => void settingsApi.openExternal(RELEASES_URL)}
+            >
+              <ExternalLink className="h-4 w-4" />
+              {t("dbUpgrade.openReleases")}
             </Button>
           )}
 

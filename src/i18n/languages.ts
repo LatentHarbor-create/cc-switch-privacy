@@ -8,26 +8,78 @@
 // Privacy fork: English first, then by how widely a language is used around the
 // world, with the Chinese variants last.
 export const LANGUAGES = [
-  { id: "en", labelKey: "settings.languageOptionEnglish", locale: "en-US" },
-  { id: "es", labelKey: "settings.languageOptionSpanish", locale: "es-ES" },
-  { id: "fr", labelKey: "settings.languageOptionFrench", locale: "fr-FR" },
-  { id: "pt", labelKey: "settings.languageOptionPortuguese", locale: "pt-BR" },
-  { id: "ru", labelKey: "settings.languageOptionRussian", locale: "ru-RU" },
-  { id: "de", labelKey: "settings.languageOptionGerman", locale: "de-DE" },
-  { id: "ja", labelKey: "settings.languageOptionJapanese", locale: "ja-JP" },
-  { id: "tr", labelKey: "settings.languageOptionTurkish", locale: "tr-TR" },
-  { id: "ko", labelKey: "settings.languageOptionKorean", locale: "ko-KR" },
+  {
+    id: "en",
+    flag: "gb",
+    labelKey: "settings.languageOptionEnglish",
+    locale: "en-US",
+  },
+  {
+    id: "es",
+    flag: "es",
+    labelKey: "settings.languageOptionSpanish",
+    locale: "es-ES",
+  },
+  {
+    id: "fr",
+    flag: "fr",
+    labelKey: "settings.languageOptionFrench",
+    locale: "fr-FR",
+  },
+  {
+    id: "pt",
+    flag: "br",
+    labelKey: "settings.languageOptionPortuguese",
+    locale: "pt-BR",
+  },
+  {
+    id: "ru",
+    flag: "ru",
+    labelKey: "settings.languageOptionRussian",
+    locale: "ru-RU",
+  },
+  {
+    id: "de",
+    flag: "de",
+    labelKey: "settings.languageOptionGerman",
+    locale: "de-DE",
+  },
+  {
+    id: "ja",
+    flag: "jp",
+    labelKey: "settings.languageOptionJapanese",
+    locale: "ja-JP",
+  },
+  {
+    id: "tr",
+    flag: "tr",
+    labelKey: "settings.languageOptionTurkish",
+    locale: "tr-TR",
+  },
+  {
+    id: "ko",
+    flag: "kr",
+    labelKey: "settings.languageOptionKorean",
+    locale: "ko-KR",
+  },
   {
     id: "zh-TW",
+    flag: "tw",
     labelKey: "settings.languageOptionTraditionalChinese",
     locale: "zh-TW",
   },
   {
     id: "zh-HK",
+    flag: "hk",
     labelKey: "settings.languageOptionHongKongChinese",
     locale: "zh-HK",
   },
-  { id: "zh", labelKey: "settings.languageOptionChinese", locale: "zh-CN" },
+  {
+    id: "zh",
+    flag: "cn",
+    labelKey: "settings.languageOptionChinese",
+    locale: "zh-CN",
+  },
 ] as const;
 
 export type Language = (typeof LANGUAGES)[number]["id"];

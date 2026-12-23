@@ -843,7 +843,7 @@
         "nextcloud": "Nextcloud",
         "nextcloudHint": "Ersetzen Sie your-server durch Ihre Nextcloud-Domain und USERNAME durch Ihren Benutzernamen.",
         "synology": "Synology NAS",
-        "synologyHint": "Installieren und aktivieren Sie zuerst das Paket „WebDAV Server“ im Synology-Paket-Zentrum.",
+        "synologyHint": "Installieren und aktivieren Sie zuerst das Paket „WebDAV Server“ im Synology-Paket-Zentrum. Verwenden Sie den HTTPS-Port (standardmäßig 5006) mit einem gültigen Zertifikat; unverschlüsseltes HTTP lehnt diese App ab.",
         "custom": "Benutzerdefiniert"
       },
       "saveAndTestSuccess": "Konfiguration gespeichert, Verbindung OK",
@@ -3103,7 +3103,7 @@
     "checking": "Suche nach verfügbaren Updates …",
     "updateAvailable": "Version v{{version}} ist verfügbar; nach der Aktualisierung können Sie fortfahren.",
     "incompatibleTitle": "Eine Aktualisierung behebt das nicht",
-    "incompatibleDescription": "Sie verwenden bereits die neueste Version, aber die Datenbank (v{{db}}) ist weiterhin neuer, als diese App unterstützt (v{{supported}}). Sie wurde vermutlich von einem Drittanbieter-Client oder einem neueren Build erstellt, daher lässt sich die offizielle App durch eine Aktualisierung nicht kompatibel machen.",
+    "incompatibleDescription": "Sie verwenden bereits die neueste Version, aber die Datenbank (v{{db}}) ist weiterhin neuer, als diese App unterstützt (v{{supported}}). Sie wurde vermutlich von einem Drittanbieter-Client oder einem neueren Build erstellt, daher lässt sich diese App durch eine Aktualisierung nicht kompatibel machen.",
     "preparing": "Update wird vorbereitet …",
     "downloading": "Update wird heruntergeladen …",
     "upgradeNow": "App aktualisieren",

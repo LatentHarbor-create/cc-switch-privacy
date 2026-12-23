@@ -21,7 +21,6 @@ import { startOnboardingTour } from "@/lib/onboardingTour";
 import { WHATS_NEW_ENTRIES, entriesUpTo } from "@/lib/whatsNew";
 import ccswitchLogo from "@/assets/icons/logo.svg";
 import {
-  APP_UPDATES_CONFIGURED,
   PROJECT_URL,
   RELEASES_URL,
   UPSTREAM_NAME,
@@ -122,8 +121,12 @@ export function AboutSection({
   }, []);
 
   const handleCheckUpdate = useCallback(async () => {
+    const openReleases = {
+      label: t("dbUpgrade.openReleases"),
+      onClick: () => void settingsApi.openExternal(RELEASES_URL),
+    };
     if (hasUpdate) {
-      if (isPortable || !APP_UPDATES_CONFIGURED) {
+      if (isPortable || !autoUpdateSupported) {
         try {
           await settingsApi.openPortableUpdateDownload(
             updateInfo?.availableVersion ?? "",
@@ -150,15 +153,9 @@ export function AboutSection({
         toast.error(t("settings.updateFailed"), {
           description: extractErrorMessage(error) || undefined,
           closeButton: true,
+          duration: 10_000,
+          action: openReleases,
         });
-        try {
-          await settingsApi.checkUpdates();
-        } catch (fallbackError) {
-          console.error(
-            "[AboutSection] Failed to open fallback updater",
-            fallbackError,
-          );
-        }
       } finally {
         setIsDownloading(false);
       }
@@ -176,13 +173,11 @@ export function AboutSection({
         description: extractErrorMessage(error) || undefined,
         closeButton: true,
         duration: 10_000,
-        action: {
-          label: t("dbUpgrade.openReleases"),
-          onClick: () => void settingsApi.openExternal(RELEASES_URL),
-        },
+        action: openReleases,
       });
     }
   }, [
+    autoUpdateSupported,
     checkUpdate,
     hasUpdate,
     isPortable,
@@ -291,7 +286,7 @@ export function AboutSection({
         </div>
       )}
 
-      {APP_UPDATES_CONFIGURED && onAutoSave && (
+      {onAutoSave && (
         // 关于页的其它行是 px-5，这里用 SettingsRow 对齐（SettingsSwitchRow 固定 px-4）
         <SettingsRow
           className="px-5 py-4"

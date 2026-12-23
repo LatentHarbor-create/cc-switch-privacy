@@ -1,0 +1,76 @@
+# Manual only. Tests the installer and a real in-app update before a release:
+# builds two versions with a throwaway key and a local update address, installs the
+# older one and lets it update itself. The release key is not used here.
+name: Installer and update test (Windows, manual)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: update-test
+  cancel-in-progress: true
+
+jobs:
+  update:
+    runs-on: windows-2025
+    timeout-minutes: 45
+    env:
+      CARGO_PROFILE_DEV_DEBUG: 0
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "24"
+      - name: Exclude build folders from Windows Defender
+        continue-on-error: true
+        shell: pwsh
+        run: Add-MpPreference -ExclusionPath "${{ github.workspace }}", "$env:USERPROFILE\.cargo"
+      - uses: Swatinem/rust-cache@6323deb102c322ba6fcbdcafc7e3dddab59af2b6 # v2.9.2
+        with:
+          workspaces: src-tauri -> target
+          cache-on-failure: true
+      - name: Install frontend dependencies
+        shell: pwsh
+        run: |
+          npm install --global pnpm@10.12.3
+          pnpm install --frozen-lockfile
+      - name: Build two versions
+        shell: bash
+        run: |
+          set -euo pipefail
+          export TAURI_SIGNING_PRIVATE_KEY_PASSWORD=test
+          pnpm tauri signer generate --ci -w test.key -p test > /dev/null
+          export TAURI_SIGNING_PRIVATE_KEY="$(cat test.key)"
+          mkdir msi
+          for version in 0.0.1 0.0.2; do
+            node -e '
+              const [version, pubkey] = process.argv.slice(1);
+              require("fs").writeFileSync("test.conf.json", JSON.stringify({
+                version,
+                plugins: { updater: {
+                  pubkey,
+                  endpoints: ["http://127.0.0.1:8123/latest.json"],
+                  dangerousInsecureTransportProtocol: true,
+                } },
+              }));
+            ' "$version" "$(cat test.key.pub)"
+            pnpm tauri build --debug --bundles msi --config test.conf.json
+            cp src-tauri/target/debug/bundle/msi/*_"$version"_*.msi "msi/$version.msi"
+          done
+          pnpm tauri signer sign msi/0.0.2.msi > /dev/null
+      - name: Install, update by hand, remove
+        shell: pwsh
+        run: ./scripts/check-windows-installer.ps1 -Msi msi/0.0.1.msi
+      - name: Let the installed app update itself
+        shell: pwsh
+        run: |
+          Start-Process msiexec.exe -ArgumentList "/i msi\0.0.1.msi /qn" -Wait
+          node scripts/check-windows-update.mjs msi/0.0.2.msi 0.0.2
+          if ($LASTEXITCODE -ne 0) { throw "update test failed" }
+      - name: App log
+        if: ${{ !cancelled() }}
+        shell: pwsh
+        run: Get-ChildItem "$env:USERPROFILE\.cc-switch-privacy\logs" -Filter *.log -ErrorAction SilentlyContinue | Get-Content -Encoding utf8 | Select-Object -Last 60

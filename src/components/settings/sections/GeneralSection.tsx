@@ -34,6 +34,13 @@ import {
   SettingsSwitchRow,
 } from "@/components/settings/SettingsLayout";
 
+// Images, not emoji: Windows shows flag emoji as two letters.
+const flags = import.meta.glob<string>("/src/assets/flags/*.svg", {
+  eager: true,
+  query: "?url",
+  import: "default",
+});
+
 interface GeneralSectionProps {
   settings: SettingsFormState;
   onAutoSave: (updates: Partial<SettingsFormState>) => Promise<boolean>;
@@ -72,7 +79,15 @@ export function GeneralSection({
                 <SelectContent>
                   {LANGUAGES.map((language) => (
                     <SelectItem key={language.id} value={language.id}>
-                      {t(language.labelKey)}
+                      <span className="flex items-center gap-2">
+                        <img
+                          src={flags[`/src/assets/flags/${language.flag}.svg`]}
+                          alt=""
+                          draggable={false}
+                          className="h-3 w-4 shrink-0 rounded-[2px] ring-1 ring-border"
+                        />
+                        {t(language.labelKey)}
+                      </span>
                     </SelectItem>
                   ))}
                 </SelectContent>

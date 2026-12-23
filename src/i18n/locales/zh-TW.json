@@ -843,7 +843,7 @@
         "nextcloud": "Nextcloud",
         "nextcloudHint": "請將 your-server 替換為您的 Nextcloud 伺服器位址，USERNAME 替換為您的使用者名稱。",
         "synology": "Synology NAS",
-        "synologyHint": "請先在 Synology「套件中心」安裝並啟用 WebDAV Server 套件。",
+        "synologyHint": "請先在 Synology「套件中心」安裝並啟用 WebDAV Server 套件。請使用 HTTPS 連接埠（預設 5006）並設定有效憑證；本程式不接受未加密的 HTTP。",
         "custom": "自訂"
       },
       "saveAndTestSuccess": "設定已儲存，連線正常",
@@ -3103,7 +3103,7 @@
     "checking": "正在檢查可用更新…",
     "updateAvailable": "發現新版本 v{{version}}，升級後即可繼續使用。",
     "incompatibleTitle": "升級也無法解決",
-    "incompatibleDescription": "你已是最新版本，但資料庫版本（v{{db}}）仍高於本應用支援的版本（v{{supported}}）。該資料庫可能由第三方用戶端或更高版本建立，升級目前官方應用也無法相容。",
+    "incompatibleDescription": "你已是最新版本，但資料庫版本（v{{db}}）仍高於本應用支援的版本（v{{supported}}）。該資料庫可能由第三方用戶端或更高版本建立，升級本應用也無法相容。",
     "preparing": "正在準備更新…",
     "downloading": "正在下載更新…",
     "upgradeNow": "升級應用",

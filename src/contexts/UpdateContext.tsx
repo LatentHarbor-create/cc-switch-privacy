@@ -129,7 +129,7 @@ export function UpdateProvider({ children }: { children: React.ReactNode }) {
     setError(null);
 
     try {
-      const result = await checkForUpdate({ timeout: 30000 });
+      const result = await checkForUpdate();
 
       if (result.status === "available") {
         setHasUpdate(true);
@@ -217,9 +217,10 @@ export function UpdateProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   // Privacy build: contact the update server at startup only after the user
-  // turned automatic updates on. The About page can still check on demand.
+  // turned automatic updates on. The portable version shares the settings file but
+  // cannot install updates, so it never asks. The About page can check on demand.
   useEffect(() => {
-    if (!autoUpdateEnabled) return;
+    if (!autoUpdateEnabled || !autoUpdateSupported) return;
     // 延迟1秒后检查，避免影响启动体验
     const timer = setTimeout(() => {
       checkUpdate().catch((err) =>
@@ -228,7 +229,7 @@ export function UpdateProvider({ children }: { children: React.ReactNode }) {
     }, 1000);
 
     return () => clearTimeout(timer);
-  }, [autoUpdateEnabled, checkUpdate]);
+  }, [autoUpdateEnabled, autoUpdateSupported, checkUpdate]);
 
   // 后端手里有下好的包，就算有更新：离线、或主窗口重建后联网检查还没成功，
   // 侧栏红点和关于页的安装按钮也要在（安装命令离线时会直接装缓存的包）

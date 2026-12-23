@@ -1472,6 +1472,8 @@ pub fn run() {
             }
 
             // 自动更新：开关打开时后台定时检查并下载新版本（装不装由用户确认）
+            #[cfg(windows)]
+            crate::auto_launch::follow_installed_app();
             crate::app_update::spawn_background_loop(app.handle().clone());
 
             // 异常退出恢复 + 代理状态自动恢复
@@ -1725,8 +1727,7 @@ pub fn run() {
             commands::install_update_and_restart,
             commands::get_auto_update_status,
             commands::download_app_update,
-            commands::check_app_update_available,
-            commands::check_for_updates,
+            commands::can_install_updates,
             commands::check_app_release,
             commands::open_portable_update_download,
             commands::is_portable_mode,

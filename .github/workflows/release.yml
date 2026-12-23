@@ -1,7 +1,12 @@
-# Manual only. Builds the portable Windows version of the commit it is started on,
-# checks that it starts without any network connection, and puts it in a draft
-# release. Nobody can see or download a draft until it is published by hand.
-name: Release (Windows portable, manual)
+# Manual only. Builds the Windows installer and portable version of the commit it is
+# started on, checks that the app starts without any network connection and that the
+# installer works, signs the installer for the updater, and puts all in a draft release.
+#
+# Needs the secrets TAURI_SIGNING_PRIVATE_KEY and TAURI_SIGNING_PRIVATE_KEY_PASSWORD.
+# Installed copies accept only updates signed with that key: if it is lost, everyone has
+# to install the next version by hand.
+# Nobody can see or download a draft until it is published by hand.
+name: Release (Windows, manual)
 
 on:
   workflow_dispatch:
@@ -34,9 +39,10 @@ jobs:
           npm install --global pnpm@10.12.3
           pnpm install --frozen-lockfile
       - name: Build the app
-        run: pnpm tauri build --no-bundle
+        run: pnpm tauri build --bundles msi
 
-      # The name is also built by portable_zip_url in src-tauri/src/commands/misc.rs.
+      # The zip name is also built by portable_zip_url in src-tauri/src/commands/misc.rs.
+      # The portable program keeps its first name, so that a new version replaces the old file.
       - name: Package
         id: package
         shell: pwsh
@@ -44,12 +50,19 @@ jobs:
           $version = (Get-Content package.json -Raw | ConvertFrom-Json).version
           $name = "CC-Switch-Privacy-v$version-Windows-Portable"
           $dir = New-Item -ItemType Directory -Force "portable"
-          Copy-Item src-tauri/target/release/cc-switch.exe, LICENSE $dir
+          Copy-Item src-tauri/target/release/cc-switch-privacy.exe "$dir/cc-switch.exe"
+          Copy-Item LICENSE $dir
           Set-Content "$dir/portable.ini" "# CC Switch Privacy portable build marker", "portable=true" -Encoding utf8
           New-Item -ItemType Directory -Force assets | Out-Null
           Compress-Archive -Path "$dir/*" -DestinationPath "assets/$name.zip"
-          $hash = (Get-FileHash "assets/$name.zip" -Algorithm SHA256).Hash.ToLower()
-          Set-Content "assets/$name.zip.sha256" "$hash  $name.zip`n" -Encoding ascii -NoNewline
+          $msi = @(Get-ChildItem src-tauri/target/release/bundle/msi/*.msi)
+          if ($msi.Count -ne 1) { throw "Expected one installer, found $($msi.Count)" }
+          $msiName = "CC-Switch-Privacy-v$version-Windows-Installer.msi"
+          Copy-Item $msi[0].FullName "assets/$msiName"
+          foreach ($file in "$name.zip", $msiName) {
+            $hash = (Get-FileHash "assets/$file" -Algorithm SHA256).Hash.ToLower()
+            Set-Content "assets/$file.sha256" "$hash  $file`n" -Encoding ascii -NoNewline
+          }
           "version=$version" >> $env:GITHUB_OUTPUT
 
       - name: Start the packaged app and record its connections
@@ -57,6 +70,9 @@ jobs:
         run: |
           Expand-Archive (Get-Item assets/*.zip) -DestinationPath unpacked
           ./scripts/check-windows-startup.ps1 -Exe unpacked/cc-switch.exe
+      - name: Install, update and remove
+        shell: pwsh
+        run: ./scripts/check-windows-installer.ps1 -Msi (Get-Item assets/*.msi)
       - uses: actions/upload-artifact@v4
         if: ${{ !cancelled() }}
         with:
@@ -88,16 +104,24 @@ jobs:
         with:
           name: assets
           path: assets
-      # Lets anyone check that the zip was built here from this source:
-      #   gh attestation verify <zip> -R LatentHarbor-create/cc-switch-privacy
+      # Only this step sees the key; the build job runs a lot of third-party code.
+      - name: Sign the installer for the updater
+        env:
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
+        run: npx --yes @tauri-apps/cli@2.12.4 signer sign --app-version "${TAG#v}" assets/*.msi > /dev/null
+      # Lets anyone check that a file was built here from this source:
+      #   gh attestation verify <file> -R LatentHarbor-create/cc-switch-privacy
       # GitHub offers this to private repositories only on paid plans.
       - uses: actions/attest-build-provenance@v4
         if: ${{ !github.event.repository.private }}
         with:
-          subject-path: assets/*.zip
+          subject-path: |
+            assets/*.zip
+            assets/*.msi
       - name: Create the draft
         run: |
-          node scripts/release-files.mjs assets/latest.json changes.md
+          node scripts/release-files.mjs assets/latest.json changes.md assets/*.msi
           {
             printf '## What is new\n\n'
             cat changes.md

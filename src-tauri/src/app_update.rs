@@ -74,14 +74,12 @@ fn platform_supports_self_install() -> bool {
     true
 }
 
-/// This build cannot install updates itself: that needs a signing key. Upstream's endpoints and key
-/// are removed on purpose: using them would replace this app with the official upstream app. New
-/// versions are downloaded by hand from GitHub (see `check_app_release`). Set this to true together
-/// with `plugins.updater` in tauri.conf.json and `src/config/privacy.ts`.
-pub const UPDATES_CONFIGURED: bool = false;
+/// Only the 64-bit Windows installer is published, so only that build can replace itself. The
+/// endpoint and key in tauri.conf.json belong to this fork; upstream's would install the official app.
+const INSTALLER_PUBLISHED: bool = cfg!(all(windows, target_arch = "x86_64"));
 
 pub fn auto_install_supported() -> bool {
-    UPDATES_CONFIGURED && !is_portable() && platform_supports_self_install()
+    INSTALLER_PUBLISHED && !is_portable() && platform_supports_self_install()
 }
 
 fn enabled() -> bool {
@@ -177,10 +175,17 @@ pub fn install_update(update: &Update, bytes: &[u8]) -> Result<(), String> {
 }
 
 pub fn build_updater(app: &AppHandle) -> Result<Updater, String> {
-    if !UPDATES_CONFIGURED {
-        return Err("This build has no update channel".to_string());
+    if !auto_install_supported() {
+        return Err("This build cannot install updates itself".to_string());
     }
-    let builder = app.updater_builder();
+    let mut builder = app.updater_builder();
+    // The plugin only knows the system proxy; follow the one set in the app as well.
+    if let Some(proxy) = crate::proxy::http_client::get_current_proxy_url() {
+        let proxy = proxy
+            .parse()
+            .map_err(|_| "The proxy address is not valid".to_string())?;
+        builder = builder.proxy(proxy);
+    }
     // Windows 上 updater 以 `msiexec /passive /promptrestart` 安装 MSI。passive 没有模态框、
     // 未指定重启选项时，安装目录里有文件被占用，Windows Installer 会不经确认直接重启系统
     // （#8534）。`/promptrestart` 只对应 REBOOTPROMPT，挡不住这一点，因此显式追加

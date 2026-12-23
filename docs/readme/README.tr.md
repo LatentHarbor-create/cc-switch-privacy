@@ -8,7 +8,7 @@ Claude Code, Codex, Gemini CLI ve diğer yapay zekâ kodlama araçlarının sağ
 - **Reklamsız.** Sponsorlu aracılar, yönlendirme bağlantıları ve izleme parametreleri kaldırıldı. İstediğiniz sağlayıcıyı yine kendiniz ekleyebilirsiniz.
 - **Uluslararası, Çin'e göre ayarlanmış varsayılanlar olmadan.** Çin bulut depolama hizmetleri eşitlemeden silindi, Çin anakarasındaki diğer hizmetler siz açana kadar gizli, arayüz ise çevrilmiş hata iletileriyle on iki dilde.
 
-**[İndir](https://github.com/LatentHarbor-create/cc-switch-privacy/releases)** — 64 bit Windows 10 ve 11 için taşınabilir sürüm · [Gizlilik ayrıntıları](../../PRIVACY.md) (English)
+**[İndir](https://github.com/LatentHarbor-create/cc-switch-privacy/releases)** — 64 bit Windows 10 ve 11 için isteğe bağlı otomatik güncellemeli yükleyici veya taşınabilir sürüm · [Gizlilik ayrıntıları](../../PRIVACY.md) (English)
 
 Şimdilik yalnızca Windows sürümü derlendi; macOS sürümü daha sonra gelecek.
 

@@ -843,7 +843,7 @@
         "nextcloud": "Nextcloud",
         "nextcloudHint": "your-server を Nextcloud サーバーのアドレスに、USERNAME をユーザー名に置き換えてください。",
         "synology": "Synology NAS",
-        "synologyHint": "Synology の「パッケージセンター」で WebDAV Server パッケージをインストール・有効化してください。",
+        "synologyHint": "Synology の「パッケージセンター」で WebDAV Server パッケージをインストール・有効化してください。HTTPS ポート（既定は 5006）と有効な証明書を使用してください。暗号化されていない HTTP には接続しません。",
         "custom": "カスタム"
       },
       "saveAndTestSuccess": "設定を保存しました。接続正常です",
@@ -3103,7 +3103,7 @@
     "checking": "利用可能な更新を確認中…",
     "updateAvailable": "新しいバージョン v{{version}} が利用可能です。更新すると続行できます。",
     "incompatibleTitle": "更新しても解決できません",
-    "incompatibleDescription": "すでに最新バージョンですが、データベース（v{{db}}）はこのアプリの対応バージョン（v{{supported}}）より新しいままです。サードパーティ製クライアントまたはより新しいビルドで作成された可能性があり、公式アプリを更新しても互換性は得られません。",
+    "incompatibleDescription": "すでに最新バージョンですが、データベース（v{{db}}）はこのアプリの対応バージョン（v{{supported}}）より新しいままです。サードパーティ製クライアントまたはより新しいビルドで作成された可能性があり、このアプリを更新しても互換性は得られません。",
     "preparing": "更新を準備中…",
     "downloading": "更新をダウンロード中…",
     "upgradeNow": "アプリを更新",

@@ -63,9 +63,9 @@ const WEBDAV_PRESETS: WebDavPreset[] = [
   {
     id: "synology",
     label: "settings.webdavSync.presets.synology",
-    baseUrl: "http://your-nas-ip:5005/",
+    baseUrl: "https://your-nas-address:5006/",
     hint: "settings.webdavSync.presets.synologyHint",
-    matchPattern: ":5005",
+    matchPattern: ":5006",
   },
   {
     id: "custom",

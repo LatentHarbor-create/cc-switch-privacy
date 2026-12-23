@@ -4,6 +4,7 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import policy from "@/config/presetPolicy.json";
+import { verifySignature } from "../../scripts/minisign.mjs";
 import { providerPresets } from "@/config/claudeProviderPresets";
 import { claudeDesktopProviderPresets } from "@/config/claudeDesktopProviderPresets";
 import { codebuddyProviderPresets } from "@/config/codebuddyProviderPresets";
@@ -142,13 +143,55 @@ describe("release", () => {
   });
 });
 
+describe("update signature", () => {
+  // Made with `tauri signer`: a throwaway key and a signature of "hello".
+  const { pubkey, signature } = JSON.parse(
+    read("tests/fixtures/update-signature.json"),
+  );
+
+  it("accepts only the signed file", () => {
+    expect(verifySignature(pubkey, signature, Buffer.from("hello"))).toBe(true);
+    expect(verifySignature(pubkey, signature, Buffer.from("hellO"))).toBe(
+      false,
+    );
+  });
+
+  it("does not accept another key", () => {
+    const own = JSON.parse(read("src-tauri/tauri.conf.json")).plugins.updater;
+    expect(verifySignature(own.pubkey, signature, Buffer.from("hello"))).toBe(
+      false,
+    );
+  });
+});
+
 describe("network surface", () => {
   const tauri = JSON.parse(read("src-tauri/tauri.conf.json"));
 
   it("cannot be replaced by an upstream update", () => {
     expect(tauri.identifier).not.toBe("com.ccswitch.desktop");
-    expect(tauri.plugins.updater.endpoints).toEqual([]);
-    expect(tauri.plugins.updater.pubkey).toBe("");
+    expect(tauri.plugins.updater.endpoints).toEqual([
+      "https://github.com/LatentHarbor-create/cc-switch-privacy/releases/latest/download/latest.json",
+    ]);
+    expect(tauri.plugins.updater.pubkey).toMatch(/^[A-Za-z0-9+/]{100,}=*$/);
+    // Upstream's key ID.
+    expect(atob(tauri.plugins.updater.pubkey)).not.toContain(
+      "C8028C9A573928E3",
+    );
+  });
+
+  // Both programs can be installed side by side, and the installer closes and
+  // replaces the running program by its file name.
+  it("does not share a program name with the official app", () => {
+    expect(tauri.mainBinaryName).toBe("cc-switch-privacy");
+    const installer = read("src-tauri/wix/per-user-main.wxs");
+    expect([...installer.matchAll(/Target="([^"]+\.exe)"/g)].map((m) => m[1]))
+      // The third is the shortcut that runs msiexec to uninstall.
+      .toEqual([
+        "cc-switch-privacy.exe",
+        "cc-switch-privacy.exe",
+        "[System64Folder]msiexec.exe",
+      ]);
+    expect(installer).not.toContain('Key="Software\\ccswitch\\');
   });
 
   it("keeps the renderer from contacting any remote host", () => {
