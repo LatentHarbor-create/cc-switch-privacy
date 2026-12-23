@@ -10,6 +10,8 @@ Eine Desktop-App, um Anbieter, MCP-Server, Skills und Nutzung von Claude Code, C
 
 **[Herunterladen](https://github.com/LatentHarbor-create/cc-switch-privacy/releases)** — Portable Version für Windows 10 und 11 (64 Bit) · [Details zum Datenschutz](../../PRIVACY.md) (English)
 
+Bisher gibt es nur eine fertige Version für Windows; eine Version für macOS folgt später.
+
 ## Was geändert wurde und warum
 
 Vergleich mit CC Switch 4.0.60, der Version, auf der dieser Fork beruht.

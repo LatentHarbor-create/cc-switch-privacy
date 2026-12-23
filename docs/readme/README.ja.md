@@ -10,6 +10,8 @@ Claude Code、Codex、Gemini CLI などの AI コーディングツールのプ�
 
 **[ダウンロード](https://github.com/LatentHarbor-create/cc-switch-privacy/releases)** — 64 ビット版 Windows 10・11 用ポータブル版 · [プライバシーの詳細](../../PRIVACY.md) (English)
 
+現在ビルド済みなのは Windows 版のみです。macOS 版も今後公開する予定です。
+
 ## 変更点とその理由
 
 このフォークの元になった CC Switch 4.0.60 との比較です。

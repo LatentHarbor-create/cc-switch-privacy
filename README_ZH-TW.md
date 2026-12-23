@@ -12,7 +12,7 @@
 
 ## 下載
 
-到 [Releases](https://github.com/LatentHarbor-create/cc-switch-privacy/releases) 下載壓縮檔。目前提供 64 位元 Windows 10／11 可攜版，其他系統暫時要自行[建置](README.md#build)。
+到 [Releases](https://github.com/LatentHarbor-create/cc-switch-privacy/releases) 下載壓縮檔。目前提供 64 位元 Windows 10／11 可攜版。目前只編譯了 Windows 版本，macOS 版本後續也會上線；在那之前，其他系統要自行[建置](README.md#build)。
 
 1. 解壓縮到單獨的資料夾，執行 `cc-switch.exe`。
 2. 程式沒有程式碼簽章，第一次執行時 Windows SmartScreen 可能會警告。請先核對發布頁上的 SHA-256，再點「其他資訊」→「仍要執行」。

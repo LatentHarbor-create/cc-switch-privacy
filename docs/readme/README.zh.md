@@ -10,6 +10,8 @@
 
 **[下载](https://github.com/LatentHarbor-create/cc-switch-privacy/releases)** — 64 位 Windows 10／11 便携版 · [隐私说明](../../PRIVACY.md) (English)
 
+目前只编译了 Windows 版本，macOS 版本后续也会上线。
+
 ## 改了什么、为什么改
 
 以下和本分支所依据的原版 CC Switch 4.0.60 比较。

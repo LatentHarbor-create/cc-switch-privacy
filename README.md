@@ -12,7 +12,7 @@ It is not affiliated with or endorsed by the CC Switch project. More: [Privacy](
 
 ## Download
 
-Get the zip from [Releases](https://github.com/LatentHarbor-create/cc-switch-privacy/releases). There is a portable version for 64-bit Windows 10 and 11; other systems have to [build it](#build) for now.
+Get the zip from [Releases](https://github.com/LatentHarbor-create/cc-switch-privacy/releases). There is a portable version for 64-bit Windows 10 and 11. Only the Windows version has been built so far; a macOS version will follow. Until then, other systems have to [build it](#build).
 
 1. Extract the zip into a folder of its own and run `cc-switch.exe`.
 2. The program is not code-signed, so Windows SmartScreen may warn on the first start. Compare the SHA-256 with the one on the release page, then choose **More info** and **Run anyway**.

@@ -10,6 +10,8 @@ Claude Code, Codex, Gemini CLI 등 AI 코딩 도구의 공급자, MCP 서버, �
 
 **[다운로드](https://github.com/LatentHarbor-create/cc-switch-privacy/releases)** — 64비트 Windows 10·11용 포터블 버전 · [개인정보 보호 세부 내용](../../PRIVACY.md) (English)
 
+현재는 Windows 버전만 빌드되어 있으며, macOS 버전도 추후 공개할 예정입니다.
+
 ## 무엇을 왜 바꾸었나
 
 이 포크의 기반인 CC Switch 4.0.60과 비교한 내용입니다.

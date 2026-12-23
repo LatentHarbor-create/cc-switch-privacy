@@ -10,6 +10,8 @@ Claude Code, Codex, Gemini CLI ve diğer yapay zekâ kodlama araçlarının sağ
 
 **[İndir](https://github.com/LatentHarbor-create/cc-switch-privacy/releases)** — 64 bit Windows 10 ve 11 için taşınabilir sürüm · [Gizlilik ayrıntıları](../../PRIVACY.md) (English)
 
+Şimdilik yalnızca Windows sürümü derlendi; macOS sürümü daha sonra gelecek.
+
 ## Neler değişti ve neden
 
 Bu çatalın temel aldığı CC Switch 4.0.60 sürümüyle karşılaştırma.

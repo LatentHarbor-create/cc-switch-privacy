@@ -10,6 +10,8 @@ Une seule application de bureau pour gérer les fournisseurs, les serveurs MCP, 
 
 **[Télécharger](https://github.com/LatentHarbor-create/cc-switch-privacy/releases)** — Version portable pour Windows 10 et 11 64 bits · [Détails sur la confidentialité](../../PRIVACY.md) (English)
 
+Pour l'instant, seule la version Windows est compilée ; une version macOS suivra.
+
 ## Ce qui a changé, et pourquoi
 
 Comparaison avec CC Switch 4.0.60, la version sur laquelle ce fork est basé.
