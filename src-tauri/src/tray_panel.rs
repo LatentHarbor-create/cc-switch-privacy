@@ -566,7 +566,7 @@ fn create_window(app: &AppHandle) -> tauri::Result<WebviewWindow> {
     });
     #[cfg(not(target_os = "linux"))]
     let resizable = false;
-    let window =
+    let mut builder =
         WebviewWindowBuilder::new(app, PANEL_LABEL, WebviewUrl::App("tray-panel.html".into()))
             .title("CC Switch Privacy")
             .inner_size(MAIN_WIDTH, 420.0)
@@ -581,8 +581,20 @@ fn create_window(app: &AppHandle) -> tauri::Result<WebviewWindow> {
             .skip_taskbar(true)
             .visible_on_all_workspaces(true)
             .visible(false)
-            .focused(false)
-            .build()?;
+            .focused(false);
+    // WebView2 refuses a second window in the same data folder when its browser arguments
+    // differ, so the panel takes the ones tauri.windows.conf.json gives the main window.
+    if let Some(args) = app
+        .config()
+        .app
+        .windows
+        .iter()
+        .find(|window| window.label == "main")
+        .and_then(|window| window.additional_browser_args.as_deref())
+    {
+        builder = builder.additional_browser_args(args);
+    }
+    let window = builder.build()?;
     platform::init(&window);
     #[cfg(target_os = "linux")]
     if transparent {

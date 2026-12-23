@@ -10,7 +10,14 @@ import { fileURLToPath } from "node:url";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const check = process.argv.includes("--check");
-const ROOTS = ["src", "tests", "src-tauri/src", "src-tauri/tests", "src-tauri/Info.plist"];
+const ROOTS = [
+  "src",
+  "tests",
+  "src-tauri/src",
+  "src-tauri/tests",
+  "src-tauri/Info.plist",
+  "src-tauri/tauri.windows.conf.json",
+];
 const EXTENSIONS = /\.(ts|tsx|json|html|rs|plist)$/;
 // Upstream's own release history, and tests that inspect this fork's rules.
 const SKIP = [

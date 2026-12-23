@@ -1,9 +1,15 @@
 # Manual only: private repositories spend the account's Actions minutes.
-# Windows is billed at 2x; the timeout caps a run at 60 minutes (120 billed).
+# Windows is billed at 2x. The timeout caps a full run at 60 minutes (120 billed)
+# and a run without the test suite at 20 minutes (40 billed).
 name: Rust (Windows, manual)
 
 on:
   workflow_dispatch:
+    inputs:
+      tests:
+        description: Run the whole test suite (without it - build and startup check only)
+        type: boolean
+        default: true
 
 permissions:
   contents: read
@@ -15,7 +21,7 @@ concurrency:
 jobs:
   windows:
     runs-on: windows-2025
-    timeout-minutes: 60
+    timeout-minutes: ${{ inputs.tests && 60 || 20 }}
     env:
       CARGO_PROFILE_DEV_DEBUG: 0
     steps:
@@ -29,6 +35,7 @@ jobs:
           workspaces: src-tauri -> target
           cache-on-failure: true
       - uses: taiki-e/install-action@e407f7bafb71fd004bc5c2da3032e5470cbb6ef0 # v2.87.24
+        if: inputs.tests
         with:
           tool: cargo-nextest
       - name: Install frontend dependencies
@@ -50,10 +57,16 @@ jobs:
       - name: Start the app and record its connections
         shell: pwsh
         run: ./scripts/check-windows-startup.ps1 -Exe src-tauri/target/debug/cc-switch.exe
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: startup-check
+          path: startup-check
+          retention-days: 3
 
       - name: Tests
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && inputs.tests }}
         run: cargo nextest run --manifest-path src-tauri/Cargo.toml --profile ci --no-fail-fast
       - name: Real keychain test
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && inputs.tests }}
         run: cargo nextest run --manifest-path src-tauri/Cargo.toml --profile ci --lib --run-ignored only -E "test(=secret_store::tests::real_keychain_keeps_the_key)"

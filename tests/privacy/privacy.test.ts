@@ -129,6 +129,21 @@ describe("network surface", () => {
     }
   });
 
+  // WebView2 contacts Microsoft on its own unless it cannot look up any host.
+  it("keeps the WebView2 runtime from looking up remote hosts", () => {
+    const [main] = JSON.parse(read("src-tauri/tauri.windows.conf.json")).app
+      .windows;
+    expect(main.additionalBrowserArgs).toContain(
+      '--host-resolver-rules="MAP * ^NOTFOUND, EXCLUDE localhost, EXCLUDE *.localhost"',
+    );
+    // Setting any argument drops the defaults that turn off SmartScreen lookups.
+    expect(main.additionalBrowserArgs).toContain("msSmartScreenProtection");
+    // WebView2 refuses windows whose arguments differ from the main window's.
+    expect(read("src-tauri/src/tray_panel.rs")).toContain(
+      "builder.additional_browser_args(args)",
+    );
+  });
+
   it("does not depend on a telemetry package", () => {
     const manifests = read("package.json") + read("src-tauri/Cargo.toml");
     expect(manifests).not.toMatch(

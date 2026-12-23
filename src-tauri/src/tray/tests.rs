@@ -386,7 +386,7 @@ fn locale_maps_japanese_and_english() {
 #[test]
 fn locale_unknown_falls_back_to_en() {
     // 与前端 getInitialLanguage 保持一致：认不出的语言、区域为空都用英文。
-    for locale in ["it-IT", "fr", "es-ES"] {
+    for locale in ["it-IT", "nl-NL", "pl-PL"] {
         assert_eq!(
             map_locale_to_tray_language(locale),
             "en",
