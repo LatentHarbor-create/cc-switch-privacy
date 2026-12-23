@@ -3037,6 +3037,10 @@ fn omo_membership_uses_its_category_and_ignores_unreadable_rows() {
 #[serial_test::serial]
 fn external_membership_changes_invalidate_the_native_menu_status() {
     let fixture = AdditiveTrayFixture::new();
+    // OpenCode is hidden by default, and hidden apps are not in the menu.
+    let mut settings = crate::settings::get_settings();
+    settings.visible_apps = Some(every_app_visible());
+    crate::settings::update_settings(settings).unwrap();
     fixture.save("model", None);
     std::fs::write(&fixture.config, r#"{"provider":{"model":{}}}"#).unwrap();
     let (_, before) = collect_status(&fixture.state, &en()).unwrap();

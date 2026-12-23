@@ -123,7 +123,7 @@
     "kimi_monthly_total",
     "kimi_monthly_code"
   ],
-  "quotaWarnBelowPercent": 20,
+  "quotaWarnBelowPercent": 20.0,
   "exchangeRateCurrencies": [
     "CNY",
     "EUR",
