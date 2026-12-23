@@ -6,7 +6,7 @@ Une seule application de bureau pour gérer les fournisseurs, les serveurs MCP, 
 
 - **Confidentialité.** Une nouvelle installation ne se connecte pas sans votre demande, les clés enregistrées sont chiffrées et les fonctions qui lisent ou enregistrent plus que nécessaire sont désactivées par défaut.
 - **Sans publicité.** Les relais sponsorisés, liens de parrainage et paramètres de suivi ont disparu. Vous pouvez toujours ajouter n'importe quel fournisseur.
-- **International.** Douze langues, des messages d'erreur traduits et des réglages par défaut adaptés au monde entier.
+- **International, sans les réglages pensés pour la Chine.** Les services chinois de stockage sont supprimés de la synchronisation, les autres services de Chine continentale restent masqués tant que vous ne les activez pas, et l'interface existe en douze langues avec des messages d'erreur traduits.
 
 **[Télécharger](https://github.com/LatentHarbor-create/cc-switch-privacy/releases)** — Version portable pour Windows 10 et 11 64 bits · [Détails sur la confidentialité](../../PRIVACY.md) (English)
 
@@ -39,9 +39,11 @@ Comparaison avec CC Switch 4.0.60, la version sur laquelle ce fork est basé.
 
 | Élément | CC Switch 4.0.60 | CC Switch Privacy | Pourquoi |
 |---|---|---|---|
+| **Stockage chinois dans la synchronisation** | Jianguoyun, Alibaba Cloud OSS, Tencent Cloud COS, Huawei Cloud OBS | **Les quatre supprimés.** Restent Nextcloud, Synology, AWS S3, Cloudflare R2, MinIO et les serveurs personnalisés | Vos réglages et vos clés ne doivent pas être orientés vers un stockage en Chine |
 | **Langues de l'interface** | 8 | 12 | Ajout de l'espagnol, du français, du portugais du Brésil et du chinois de Hong Kong ; chinois de Taïwan révisé |
 | **Messages d'erreur internes** | Surtout en chinois simplifié | En anglais, ou en chinois traditionnel pour Taïwan et Hong Kong | Une erreur n'est utile que si on la comprend |
-| **Services de Chine continentale** | Affichés en premier | Masqués derrière un réglage | La plupart des utilisateurs à l'étranger ne peuvent pas s'en servir |
+| **Services de Chine continentale** | Affichés en premier | Masqués derrière un réglage : Volcengine, Baidu Qianfan, Tencent, iFlytek et les sites continentaux de Kimi, Zhipu et MiniMax | La plupart des utilisateurs à l'étranger ne peuvent pas s'en servir |
+| **Outils affichés au départ** | Les 19, dont WorkBuddy, CodeBuddy, Qoder, Kimi Code et ZCode | 7 outils courants ; les autres sont désactivés jusqu'à ce que vous les activiez | Montrer ce dont la plupart ont besoin hors de Chine |
 | **Édition de WorkBuddy et Qoder** | Chinoise si l'interface est en chinois | Internationale dans toutes les langues | La langue ne dit pas où vous vivez |
 
 MIT · [LICENSE](../../LICENSE) · Copyright (c) 2025 Jason Young and contributors

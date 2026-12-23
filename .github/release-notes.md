@@ -4,7 +4,7 @@ One desktop app to manage providers, MCP servers, skills and usage for Claude Co
 
 - **Privacy.** A new installation makes no connection until you ask, saved keys are encrypted, and features that read or record more than they need are off by default.
 - **No advertising.** Sponsored relays, referral links and tracking parameters are gone. You can still add any provider yourself.
-- **International.** Twelve languages, translated error messages, and defaults that suit users around the world.
+- **International, without the China defaults.** Chinese cloud storage services are deleted from cloud sync, other services that run in mainland China are hidden until you switch them on, and the interface comes in twelve languages with translated error messages.
 
 [Full comparison with CC Switch 4.0.60](https://github.com/LatentHarbor-create/cc-switch-privacy/blob/main/README.md#what-changed-and-why)
 

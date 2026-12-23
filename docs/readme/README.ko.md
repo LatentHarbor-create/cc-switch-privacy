@@ -6,7 +6,7 @@ Claude Code, Codex, Gemini CLI 등 AI 코딩 도구의 공급자, MCP 서버, �
 
 - **개인정보 보호.** 새로 설치하면 요청하기 전에는 인터넷에 연결하지 않고, 저장한 키를 암호화하며, 필요 이상으로 읽거나 기록하는 기능은 기본적으로 꺼져 있습니다.
 - **광고 없음.** 후원 중계 서비스, 추천 링크, 추적 매개변수를 제거했습니다. 원하는 공급자는 직접 추가할 수 있습니다.
-- **국제화.** 12개 언어, 번역된 오류 메시지, 전 세계 사용자에게 맞는 기본값을 제공합니다.
+- **중국 중심 기본값이 없는 국제판.** 중국 클라우드 저장소를 클라우드 동기화에서 삭제했고, 중국 본토에서 운영되는 다른 서비스는 켜기 전까지 숨깁니다. 12개 언어와 번역된 오류 메시지를 제공합니다.
 
 **[다운로드](https://github.com/LatentHarbor-create/cc-switch-privacy/releases)** — 64비트 Windows 10·11용 포터블 버전 · [개인정보 보호 세부 내용](../../PRIVACY.md) (English)
 
@@ -39,9 +39,11 @@ Claude Code, Codex, Gemini CLI 등 AI 코딩 도구의 공급자, MCP 서버, �
 
 | 항목 | CC Switch 4.0.60 | CC Switch Privacy | 이유 |
 |---|---|---|---|
+| **클라우드 동기화의 중국 저장소** | Jianguoyun, Alibaba Cloud OSS, Tencent Cloud COS, Huawei Cloud OBS | **네 가지 모두 삭제.** Nextcloud, Synology, AWS S3, Cloudflare R2, MinIO, 사용자 지정 서버는 유지 | 설정과 키가 중국 저장소로 유도되지 않도록 |
 | **인터페이스 언어** | 8 | 12 | 스페인어, 프랑스어, 브라질 포르투갈어, 홍콩 중국어 추가, 대만 표현 개선 |
 | **내부 오류 메시지** | 대부분 중국어 간체 | 영어, 대만·홍콩은 중국어 번체 | 읽을 수 없는 오류는 도움이 되지 않음 |
-| **중국 본토 서비스** | 맨 앞에 표시 | 스위치 하나로 숨김 | 해외 사용자 대부분은 이용할 수 없음 |
+| **중국 본토 서비스** | 맨 앞에 표시 | 스위치 하나로 숨김: Volcengine, Baidu Qianfan, Tencent, iFlytek 및 Kimi·Zhipu·MiniMax의 중국 본토 사이트 | 해외 사용자 대부분은 이용할 수 없음 |
+| **처음 표시되는 도구** | WorkBuddy, CodeBuddy, Qoder, Kimi Code, ZCode를 포함한 19개 전체 | 널리 쓰이는 7개, 나머지는 켜기 전까지 꺼짐 | 해외 사용자 대부분에게 필요한 것만 표시 |
 | **WorkBuddy와 Qoder 에디션** | 중국어 인터페이스에서는 중국판 | 모든 언어에서 국제판 | 언어로 거주지를 알 수는 없음 |
 
 MIT · [LICENSE](../../LICENSE) · Copyright (c) 2025 Jason Young and contributors

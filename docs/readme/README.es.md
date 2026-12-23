@@ -6,7 +6,7 @@ Una sola aplicación de escritorio para gestionar proveedores, servidores MCP, s
 
 - **Privacidad.** Una instalación nueva no se conecta a Internet hasta que lo pides, las claves guardadas se cifran y las funciones que leen o registran más de lo necesario vienen desactivadas.
 - **Sin publicidad.** Se han eliminado los intermediarios patrocinados, los enlaces de referidos y los parámetros de seguimiento. Puedes añadir cualquier proveedor por tu cuenta.
-- **Internacional.** Doce idiomas, mensajes de error traducidos y valores predeterminados adecuados para usuarios de todo el mundo.
+- **Internacional, sin los valores pensados para China.** Los servicios chinos de almacenamiento se han eliminado de la sincronización, otros servicios de China continental quedan ocultos hasta que los actives, y la interfaz está en doce idiomas con mensajes de error traducidos.
 
 **[Descargar](https://github.com/LatentHarbor-create/cc-switch-privacy/releases)** — Versión portátil para Windows 10 y 11 de 64 bits · [Detalles de privacidad](../../PRIVACY.md) (English)
 
@@ -39,9 +39,11 @@ Comparación con CC Switch 4.0.60, la versión en la que se basa esta bifurcaci�
 
 | Elemento | CC Switch 4.0.60 | CC Switch Privacy | Motivo |
 |---|---|---|---|
+| **Almacenamiento chino en la sincronización** | Jianguoyun, Alibaba Cloud OSS, Tencent Cloud COS, Huawei Cloud OBS | **Los cuatro eliminados.** Quedan Nextcloud, Synology, AWS S3, Cloudflare R2, MinIO y servidores propios | Tus ajustes y claves no deben dirigirse a un almacenamiento en China |
 | **Idiomas de la interfaz** | 8 | 12 | Se añaden español, francés, portugués de Brasil y chino de Hong Kong; se revisa el de Taiwán |
 | **Mensajes de error internos** | En su mayoría en chino simplificado | En inglés, o en chino tradicional para Taiwán y Hong Kong | Un error solo sirve si se entiende |
-| **Servicios de China continental** | Aparecen primero | Ocultos tras un interruptor | La mayoría de usuarios de fuera no puede usarlos |
+| **Servicios de China continental** | Aparecen primero | Ocultos tras un interruptor: Volcengine, Baidu Qianfan, Tencent, iFlytek y los sitios continentales de Kimi, Zhipu y MiniMax | La mayoría de usuarios de fuera no puede usarlos |
+| **Herramientas visibles al principio** | Las 19, incluidas WorkBuddy, CodeBuddy, Qoder, Kimi Code y ZCode | 7 muy usadas; el resto, desactivadas hasta que las actives | Mostrar lo que necesita la mayoría fuera de China |
 | **Edición de WorkBuddy y Qoder** | La china si la interfaz está en chino | La internacional en todos los idiomas | El idioma no indica dónde vives |
 
 MIT · [LICENSE](../../LICENSE) · Copyright (c) 2025 Jason Young and contributors

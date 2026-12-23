@@ -6,7 +6,7 @@ One desktop app to manage providers, MCP servers, skills and usage for Claude Co
 
 - **Privacy.** A new installation makes no connection until you ask, saved keys are encrypted, and features that read or record more than they need are off by default.
 - **No advertising.** Sponsored relays, referral links and tracking parameters are gone. You can still add any provider yourself.
-- **International.** Twelve languages, translated error messages, and defaults that suit users around the world.
+- **International, without the China defaults.** Chinese cloud storage services are deleted from cloud sync, other services that run in mainland China are hidden until you switch them on, and the interface comes in twelve languages with translated error messages.
 
 It is not affiliated with or endorsed by the CC Switch project. More: [Privacy](PRIVACY.md) · [Changelog](CHANGELOG.md) · [Security](SECURITY.md)
 
@@ -49,9 +49,11 @@ Compared with CC Switch 4.0.60, the version this fork is based on. Once you sign
 
 | Item | CC Switch 4.0.60 | CC Switch Privacy | Why |
 |---|---|---|---|
+| **Chinese cloud storage in cloud sync** | Jianguoyun, Alibaba Cloud OSS, Tencent Cloud COS, Huawei Cloud OBS | **All four deleted.** Nextcloud, Synology, AWS S3, Cloudflare R2, MinIO and custom servers remain | Your settings and keys should not be steered to storage in China |
 | **Interface languages** | 8 | 12 | Added Spanish, French, Brazilian Portuguese and Hong Kong Chinese; Taiwan wording revised |
 | **Error messages from the core** | Mostly Simplified Chinese | English, or Traditional Chinese for Taiwan and Hong Kong | Errors must be readable to be useful |
-| **Services in mainland China** | Listed first | Hidden behind one switch | Most users abroad cannot use them |
+| **Services in mainland China** | Listed first | Hidden behind one switch: Volcengine, Baidu Qianfan, Tencent, iFlytek, and the mainland sites of Kimi, Zhipu and MiniMax | Most users abroad cannot use them |
+| **Tools shown at first** | All 19, including WorkBuddy, CodeBuddy, Qoder, Kimi Code and ZCode | 7 widely used ones; the rest are off until you turn them on | Show what most users abroad need |
 | **WorkBuddy and Qoder edition** | China edition in a Chinese interface | International edition in every language | Language does not tell where you live |
 
 This app has its own app ID, data folder (`~/.cc-switch-privacy`) and link scheme (`ccswitchprivacy://`). Both apps edit the same Claude Code, Codex and Gemini configuration files, and use the same default proxy port (15721), so do not run them at the same time.

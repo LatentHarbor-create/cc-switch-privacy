@@ -21,6 +21,6 @@ First release, based on CC Switch 4.0.60. Portable version for Windows.
 
 **International**
 
-- Sponsored relays, their logos and quota lookups, affiliate links and tracking parameters are removed. So are the cloud sync presets of mainland China providers.
+- Sponsored relays, their logos and quota lookups, affiliate links and tracking parameters are removed. The Chinese cloud storage services in cloud sync (Jianguoyun, Alibaba Cloud OSS, Tencent Cloud COS and Huawei Cloud OBS) are deleted.
 - Services that run in mainland China are hidden until they are switched on. WorkBuddy, Qoder and Kimi use the international edition by default.
 - New interface languages: Spanish, French, Brazilian Portuguese and Traditional Chinese for Hong Kong. The Taiwan wording is revised, and backend messages are translated into English and Traditional Chinese.
