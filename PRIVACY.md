@@ -16,7 +16,7 @@ CC Switch Privacy has no telemetry, analytics, crash reporting or project-run se
 | api.github.com | You click "Check for updates" in Settings > About. The request contains no identifier | Manual |
 | Microsoft | Windows only: the WebView2 runtime that draws the window can contact Microsoft on its own | Blocked, see below |
 
-The app makes no connection at startup. Saved accounts and enabled aggregation features may refresh tokens or model lists in the background. The interface itself cannot load remote images or call remote hosts; the Tauri content security policy blocks both.
+A new installation makes no connection at startup. Saved accounts and enabled aggregation features may refresh tokens or model lists in the background. The interface itself cannot load remote images or call remote hosts; the Tauri content security policy blocks both.
 
 On Windows the window is drawn by Microsoft's WebView2 runtime. This app starts the runtime with rules that stop it from looking up any host name, so it cannot reach Microsoft from inside the app. Microsoft does not guarantee these rules in future versions of the runtime. The separate Edge update service that Windows uses to update the runtime is not part of this app and is not affected.
 

@@ -1,4 +1,14 @@
-A privacy-focused edition of [CC Switch](https://github.com/farion1231/cc-switch) for international users. It is unofficial and not affiliated with the original project.
+One desktop app to manage providers, MCP servers, skills and usage for Claude Code, Codex, Gemini CLI and other AI coding tools. It is an unofficial fork of [CC Switch](https://github.com/farion1231/cc-switch) for people who want privacy, no advertising and an interface that works outside China.
+
+[English](https://github.com/LatentHarbor-create/cc-switch-privacy/blob/main/README.md) · [Español](https://github.com/LatentHarbor-create/cc-switch-privacy/blob/main/docs/readme/README.es.md) · [Français](https://github.com/LatentHarbor-create/cc-switch-privacy/blob/main/docs/readme/README.fr.md) · [Português (Brasil)](https://github.com/LatentHarbor-create/cc-switch-privacy/blob/main/docs/readme/README.pt.md) · [Русский](https://github.com/LatentHarbor-create/cc-switch-privacy/blob/main/docs/readme/README.ru.md) · [Deutsch](https://github.com/LatentHarbor-create/cc-switch-privacy/blob/main/docs/readme/README.de.md) · [日本語](https://github.com/LatentHarbor-create/cc-switch-privacy/blob/main/docs/readme/README.ja.md) · [Türkçe](https://github.com/LatentHarbor-create/cc-switch-privacy/blob/main/docs/readme/README.tr.md) · [한국어](https://github.com/LatentHarbor-create/cc-switch-privacy/blob/main/docs/readme/README.ko.md) · [繁體中文（台灣）](https://github.com/LatentHarbor-create/cc-switch-privacy/blob/main/README_ZH-TW.md) · [繁體中文（香港）](https://github.com/LatentHarbor-create/cc-switch-privacy/blob/main/docs/readme/README.zh-HK.md) · [简体中文](https://github.com/LatentHarbor-create/cc-switch-privacy/blob/main/docs/readme/README.zh.md)
+
+- **Privacy.** A new installation makes no connection until you ask, saved keys are encrypted, and features that read or record more than they need are off by default.
+- **No advertising.** Sponsored relays, referral links and tracking parameters are gone. You can still add any provider yourself.
+- **International.** Twelve languages, translated error messages, and defaults that suit users around the world.
+
+[Full comparison with CC Switch 4.0.60](https://github.com/LatentHarbor-create/cc-switch-privacy/blob/main/README.md#what-changed-and-why)
+
+## Download
 
 **Portable version for Windows 10 and 11 (64-bit).** Extract the zip into a folder of its own and run `cc-switch.exe`. Settings and encrypted keys are kept in `.cc-switch-privacy` in your user folder, not next to the program, so a new version can simply replace the old files.
 

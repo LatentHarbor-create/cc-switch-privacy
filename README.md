@@ -1,10 +1,14 @@
 # CC Switch Privacy
 
-English | [繁體中文](README_ZH-TW.md) | [Privacy](PRIVACY.md) | [Changelog](CHANGELOG.md)
+**English** · [Español](docs/readme/README.es.md) · [Français](docs/readme/README.fr.md) · [Português (Brasil)](docs/readme/README.pt.md) · [Русский](docs/readme/README.ru.md) · [Deutsch](docs/readme/README.de.md) · [日本語](docs/readme/README.ja.md) · [Türkçe](docs/readme/README.tr.md) · [한국어](docs/readme/README.ko.md) · [繁體中文（台灣）](README_ZH-TW.md) · [繁體中文（香港）](docs/readme/README.zh-HK.md) · [简体中文](docs/readme/README.zh.md)
 
-A privacy-focused, international fork of [CC Switch](https://github.com/farion1231/cc-switch): one desktop app to manage providers, MCP servers, skills and usage for Claude Code, Codex, Gemini CLI and other AI coding tools.
+One desktop app to manage providers, MCP servers, skills and usage for Claude Code, Codex, Gemini CLI and other AI coding tools. It is an unofficial fork of [CC Switch](https://github.com/farion1231/cc-switch) for people who want privacy, no advertising and an interface that works outside China.
 
-This is an unofficial fork. It is not affiliated with or endorsed by the CC Switch project.
+- **Privacy.** A new installation makes no connection until you ask, saved keys are encrypted, and features that read or record more than they need are off by default.
+- **No advertising.** Sponsored relays, referral links and tracking parameters are gone. You can still add any provider yourself.
+- **International.** Twelve languages, translated error messages, and defaults that suit users around the world.
+
+It is not affiliated with or endorsed by the CC Switch project. More: [Privacy](PRIVACY.md) · [Changelog](CHANGELOG.md) · [Security](SECURITY.md)
 
 ## Download
 
@@ -16,19 +20,41 @@ Get the zip from [Releases](https://github.com/LatentHarbor-create/cc-switch-pri
 
 Settings and encrypted keys are kept in `.cc-switch-privacy` in your user folder, not next to the program.
 
-## What is different
+## What changed, and why
 
-- No telemetry, and no connection at startup. Updates, tool versions, prices and quotas are checked only when you ask. See [PRIVACY.md](PRIVACY.md).
-- The scan of local conversation logs and the record of routed requests are off until you turn them on.
-- Only the widely used tools are shown at first: Claude Code, Claude Desktop, Codex, Gemini CLI, Antigravity, Grok Build and Pi. The others are on the Apps page, and are not read until you turn them on.
-- No sponsored relays, affiliate links or tracking parameters. Presets cover model vendors, cloud platforms, local runtimes and a short list of large international platforms such as OpenRouter.
-- Services that run in mainland China are hidden until you turn on **Settings > General > Show mainland China services**.
-- Saved API keys are encrypted with a key from the system keychain, and cloud sync is always encrypted.
-- 12 interface languages, chosen from the system language. Spanish, French, Brazilian Portuguese and Traditional Chinese for Hong Kong are new, and the Taiwan wording is revised.
-- The local proxy is closed to other devices unless you open it.
-- Its own app ID, data folder (`~/.cc-switch-privacy`) and link scheme (`ccswitchprivacy://`).
+Compared with CC Switch 4.0.60, the version this fork is based on. Once you sign in or turn on aggregation, the app may renew tokens or refresh model lists in the background; [PRIVACY.md](PRIVACY.md) lists every connection.
 
-Both apps edit the same Claude Code, Codex and Gemini configuration files, and use the same default proxy port (15721). Do not run them at the same time.
+### Privacy
+
+| Item | CC Switch 4.0.60 | CC Switch Privacy 0.1.0 | Why |
+|---|---|---|---|
+| **Telemetry** | None | None | Already good; kept that way |
+| **Connections at startup** | Checks for app updates; syncs model prices | None on a new installation | Opening an app should not tell anyone that you use it |
+| **Saved API keys** | Plain text in the local database | AES-256-GCM, key in the system keychain | A copied file should not give away your keys |
+| **Cloud sync** | Encryption optional | Encryption and HTTPS required | Keys must not reach a server in readable form |
+| **Scan of local conversation logs** | On, every 10 minutes | Off | Usage statistics are optional, so reading them is too |
+| **Record of routed requests** | On | Off | Keep no history that was not asked for |
+| **Tool settings read at startup** | Also those of tools you do not use | Only tools you turned on (7 at first) | Read only what is needed |
+| **Local proxy from other devices** | Allowed when it listens on the network | Also needs a separate switch, off by default | The proxy adds your keys to requests |
+
+### No advertising
+
+| Item | CC Switch 4.0.60 | CC Switch Privacy 0.1.0 | Why |
+|---|---|---|---|
+| **Presets marked as partners** | 51 | 0 | Your choice of provider should not carry advertising |
+| **Presets for Claude Code** | 151 | 72 | Small relays removed; model vendors, clouds and large platforms such as OpenRouter kept |
+| **Preset links with referral or tracking codes** | More than 400 | 0 | Links should not report where you came from |
+
+### International
+
+| Item | CC Switch 4.0.60 | CC Switch Privacy 0.1.0 | Why |
+|---|---|---|---|
+| **Interface languages** | 8 | 12 | Added Spanish, French, Brazilian Portuguese and Hong Kong Chinese; Taiwan wording revised |
+| **Error messages from the core** | Mostly Simplified Chinese | English, or Traditional Chinese for Taiwan and Hong Kong | Errors must be readable to be useful |
+| **Services in mainland China** | Listed first | Hidden behind one switch | Most users abroad cannot use them |
+| **WorkBuddy and Qoder edition** | China edition in a Chinese interface | International edition in every language | Language does not tell where you live |
+
+This app has its own app ID, data folder (`~/.cc-switch-privacy`) and link scheme (`ccswitchprivacy://`). Both apps edit the same Claude Code, Codex and Gemini configuration files, and use the same default proxy port (15721), so do not run them at the same time.
 
 ## Move from the official app
 

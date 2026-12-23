@@ -9,7 +9,7 @@ First release, based on CC Switch 4.0.60. Portable version for Windows.
 **Privacy**
 
 - Saved API keys, tokens and MCP settings are encrypted with a key from the system keychain. Cloud sync is always encrypted.
-- The app makes no connection at startup. It checks for its own updates, tool updates, prices, exchange rates and account quota only when asked to.
+- A new installation makes no connection at startup. It checks for its own updates, tool updates, prices, exchange rates and account quota only when asked to.
 - The background scan of local conversation logs, the record of routed requests and the detailed log are off by default. Tools that are turned off on the Apps page are not read at startup.
 - The WebView2 runtime cannot contact Microsoft from inside the app, and the windows have only the permissions they use.
 - The privacy filter also recognises international phone numbers and Taiwan, Hong Kong and United States ID numbers.

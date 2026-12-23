@@ -1,0 +1,47 @@
+# CC Switch Privacy
+
+[English](../../README.md) · [Español](README.es.md) · [Français](README.fr.md) · [Português (Brasil)](README.pt.md) · [Русский](README.ru.md) · **Deutsch** · [日本語](README.ja.md) · [Türkçe](README.tr.md) · [한국어](README.ko.md) · [繁體中文（台灣）](../../README_ZH-TW.md) · [繁體中文（香港）](README.zh-HK.md) · [简体中文](README.zh.md)
+
+Eine Desktop-App, um Anbieter, MCP-Server, Skills und Nutzung von Claude Code, Codex, Gemini CLI und weiteren KI-Programmierwerkzeugen zu verwalten. Sie ist ein inoffizieller Fork von [CC Switch](https://github.com/farion1231/cc-switch) für alle, die Datenschutz, keine Werbung und eine auch außerhalb Chinas gut nutzbare Oberfläche möchten.
+
+- **Datenschutz.** Eine neue Installation geht nicht ohne Ihre Aufforderung online, gespeicherte Schlüssel werden verschlüsselt, und Funktionen, die mehr als nötig lesen oder aufzeichnen, sind standardmäßig aus.
+- **Keine Werbung.** Gesponserte Zwischenanbieter, Empfehlungslinks und Tracking-Parameter sind entfernt. Jeden Anbieter können Sie weiterhin selbst hinzufügen.
+- **International.** Zwölf Sprachen, übersetzte Fehlermeldungen und Voreinstellungen, die weltweit passen.
+
+**[Herunterladen](https://github.com/LatentHarbor-create/cc-switch-privacy/releases)** — Portable Version für Windows 10 und 11 (64 Bit) · [Details zum Datenschutz](../../PRIVACY.md) (English)
+
+## Was geändert wurde und warum
+
+Vergleich mit CC Switch 4.0.60, der Version, auf der dieser Fork beruht.
+
+### Datenschutz
+
+| Punkt | CC Switch 4.0.60 | CC Switch Privacy 0.1.0 | Warum |
+|---|---|---|---|
+| **Telemetrie** | Keine | Keine | War schon gut und bleibt so |
+| **Verbindungen beim Start** | Sucht nach Updates und gleicht Modellpreise ab | Keine bei einer neuen Installation | Das Öffnen einer App soll niemandem verraten, dass Sie sie nutzen |
+| **Gespeicherte API-Schlüssel** | Klartext in der lokalen Datenbank | AES-256-GCM, Schlüssel im Schlüsselbund des Systems | Eine kopierte Datei soll Ihre Schlüssel nicht preisgeben |
+| **Cloud-Synchronisierung** | Verschlüsselung optional | Verschlüsselung und HTTPS Pflicht | Schlüssel dürfen nicht lesbar auf einen Server gelangen |
+| **Auslesen lokaler Gesprächsprotokolle** | An, alle 10 Minuten | Aus | Statistiken sind freiwillig, das Auslesen also auch |
+| **Aufzeichnung gerouteter Anfragen** | An | Aus | Kein Verlauf, um den niemand gebeten hat |
+| **Beim Start gelesene Werkzeugeinstellungen** | Auch von Werkzeugen, die Sie nicht nutzen | Nur eingeschaltete (anfangs 7) | Nur lesen, was nötig ist |
+| **Lokaler Proxy für andere Geräte** | Erlaubt, wenn er im Netzwerk lauscht | Braucht zusätzlich einen Schalter, der standardmäßig aus ist | Der Proxy fügt Anfragen Ihre Schlüssel hinzu |
+
+### Keine Werbung
+
+| Punkt | CC Switch 4.0.60 | CC Switch Privacy 0.1.0 | Warum |
+|---|---|---|---|
+| **Als Partner markierte Vorlagen** | 51 | 0 | Die Wahl des Anbieters soll keine Werbung enthalten |
+| **Vorlagen für Claude Code** | 151 | 72 | Kleine Zwischenanbieter entfernt; Modellhersteller, Clouds und große Plattformen wie OpenRouter bleiben |
+| **Links mit Empfehlungs- oder Tracking-Codes** | Mehr als 400 | 0 | Links sollen nicht melden, woher Sie kommen |
+
+### International
+
+| Punkt | CC Switch 4.0.60 | CC Switch Privacy 0.1.0 | Warum |
+|---|---|---|---|
+| **Sprachen der Oberfläche** | 8 | 12 | Neu: Spanisch, Französisch, brasilianisches Portugiesisch und Chinesisch für Hongkong; Taiwan-Fassung überarbeitet |
+| **Interne Fehlermeldungen** | Überwiegend vereinfachtes Chinesisch | Englisch, für Taiwan und Hongkong traditionelles Chinesisch | Fehler helfen nur, wenn man sie versteht |
+| **Dienste vom chinesischen Festland** | Stehen an erster Stelle | Hinter einem Schalter verborgen | Die meisten Nutzer im Ausland können sie nicht verwenden |
+| **Edition von WorkBuddy und Qoder** | China-Edition bei chinesischer Oberfläche | Internationale Edition in jeder Sprache | Die Sprache sagt nicht, wo Sie wohnen |
+
+MIT · [LICENSE](../../LICENSE) · Copyright (c) 2025 Jason Young and contributors
