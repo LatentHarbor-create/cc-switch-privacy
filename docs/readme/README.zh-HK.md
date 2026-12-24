@@ -8,9 +8,14 @@
 - **去廣告化。** 移除贊助的轉接站、推薦連結和追蹤參數；想用的供應商仍可以自己新增。
 - **國際化，拿掉以中國為主的預設。** 雲端同步裡的中國雲端服務全部刪除，其他在中國大陸營運的服務預設隱藏，要你自己打開才會出現；介面有 12 種語言，錯誤訊息也經過翻譯。
 
-**[下載](https://github.com/LatentHarbor-create/cc-switch-privacy/releases)** — 64 位元 Windows 10／11 安裝版（可選擇自動更新）或可攜版 · [私隱說明](../../PRIVACY.md) (English)
+**[下載](https://github.com/LatentHarbor-create/cc-switch-privacy/releases/latest)** — 64 位元 Windows 10／11 安裝版（可選擇自動更新）或可攜版 · [私隱說明](../../PRIVACY.md) (English)
 
 目前只編譯了 Windows 版本，macOS 版本稍後也會推出。
+
+- **安裝版**（`.msi`）：只安裝給目前的用戶，不需要系統管理員權限。自動更新預設關閉，可到「設定 > 關於」打開；更新會在背景下載，用本項目的簽署密鑰驗證，安裝前先詢問你。
+- **可攜版**（`.zip`）：解壓縮到獨立的資料夾，執行 `cc-switch.exe`。要更新時，到「設定 > 關於」檢查更新，再用新檔案覆蓋舊檔案。
+
+兩種共用同一份設定，放在用戶資料夾的 `.cc-switch-privacy`，解除安裝時會保留。兩種都沒有程式碼簽署，第一次執行時 Windows SmartScreen 可能會警告，請先核對發布頁上的 SHA-256。請不要和官方版 CC Switch 同時執行，兩者會修改同一份工具設定。
 
 ## 改了什麼、為什麼改
 

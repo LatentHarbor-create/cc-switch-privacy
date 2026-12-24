@@ -12,7 +12,7 @@
 
 ## 下載
 
-到 [Releases](https://github.com/LatentHarbor-create/cc-switch-privacy/releases) 下載，適用 64 位元 Windows 10／11。目前只編譯了 Windows 版本，macOS 版本後續也會上線；在那之前，其他系統要自行[建置](README.md#build)。
+到 [Releases](https://github.com/LatentHarbor-create/cc-switch-privacy/releases/latest) 下載，適用 64 位元 Windows 10／11。目前只編譯了 Windows 版本，macOS 版本後續也會上線；在那之前，其他系統要自行[建置](README.md#build)。
 
 - **安裝版**（`.msi`）：只安裝給目前的使用者，不需要系統管理員權限，可以自動更新。自動更新預設關閉，要到「設定 > 關於」打開；打開後會在背景下載，安裝前先詢問你。
 - **可攜版**（`.zip`）：解壓縮到單獨的資料夾，執行 `cc-switch.exe`。要更新時，到「設定 > 關於 > 檢查更新」下載新版，覆蓋原本的檔案即可。

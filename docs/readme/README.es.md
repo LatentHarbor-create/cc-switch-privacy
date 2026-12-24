@@ -8,9 +8,14 @@ Una sola aplicación de escritorio para gestionar proveedores, servidores MCP, s
 - **Sin publicidad.** Se han eliminado los intermediarios patrocinados, los enlaces de referidos y los parámetros de seguimiento. Puedes añadir cualquier proveedor por tu cuenta.
 - **Internacional, sin los valores pensados para China.** Los servicios chinos de almacenamiento se han eliminado de la sincronización, otros servicios de China continental quedan ocultos hasta que los actives, y la interfaz está en doce idiomas con mensajes de error traducidos.
 
-**[Descargar](https://github.com/LatentHarbor-create/cc-switch-privacy/releases)** — Instalador con actualización automática opcional, o versión portátil, para Windows 10 y 11 de 64 bits · [Detalles de privacidad](../../PRIVACY.md) (English)
+**[Descargar](https://github.com/LatentHarbor-create/cc-switch-privacy/releases/latest)** — Instalador con actualización automática opcional, o versión portátil, para Windows 10 y 11 de 64 bits · [Detalles de privacidad](../../PRIVACY.md) (English)
 
 Por ahora solo se ha compilado la versión para Windows; la versión para macOS llegará más adelante.
+
+- **Instalador** (`.msi`): se instala solo para tu usuario, sin permisos de administrador. Las actualizaciones automáticas están desactivadas; actívalas en **Ajustes > Acerca de**. Se descargan en segundo plano, se comprueban con la clave de firma de este proyecto y piden permiso antes de instalarse.
+- **Versión portátil** (`.zip`): extráela en una carpeta propia y ejecuta `cc-switch.exe`. Para actualizar, busca actualizaciones en **Ajustes > Acerca de** y sustituye los archivos por los nuevos.
+
+Ambas usan los mismos ajustes, guardados en `.cc-switch-privacy` dentro de tu carpeta de usuario; al desinstalar se conservan. Ninguna tiene firma de código, así que Windows SmartScreen puede avisar la primera vez. Compara antes el SHA-256 con el de la página de la versión. No la uses a la vez que el CC Switch oficial: ambos modifican los mismos ajustes de las herramientas.
 
 ## Qué ha cambiado y por qué
 

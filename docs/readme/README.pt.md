@@ -8,9 +8,14 @@ Um único aplicativo de desktop para gerenciar provedores, servidores MCP, skill
 - **Sem publicidade.** Intermediários patrocinados, links de indicação e parâmetros de rastreamento foram removidos. Você ainda pode adicionar qualquer provedor.
 - **Internacional, sem os padrões voltados à China.** Os serviços chineses de armazenamento foram excluídos da sincronização, outros serviços da China continental ficam ocultos até você ativá-los, e a interface tem doze idiomas com mensagens de erro traduzidas.
 
-**[Baixar](https://github.com/LatentHarbor-create/cc-switch-privacy/releases)** — Instalador com atualização automática opcional, ou versão portátil, para Windows 10 e 11 de 64 bits · [Detalhes de privacidade](../../PRIVACY.md) (English)
+**[Baixar](https://github.com/LatentHarbor-create/cc-switch-privacy/releases/latest)** — Instalador com atualização automática opcional, ou versão portátil, para Windows 10 e 11 de 64 bits · [Detalhes de privacidade](../../PRIVACY.md) (English)
 
 Por enquanto, apenas a versão para Windows foi compilada; a versão para macOS virá depois.
+
+- **Instalador** (`.msi`): instala apenas para o seu usuário, sem permissão de administrador. As atualizações automáticas vêm desativadas; ative-as em **Configurações > Sobre**. Elas são baixadas em segundo plano, verificadas com a chave de assinatura deste projeto e pedem confirmação antes de instalar.
+- **Versão portátil** (`.zip`): extraia em uma pasta própria e execute `cc-switch.exe`. Para atualizar, busque atualizações em **Configurações > Sobre** e substitua os arquivos pelos novos.
+
+As duas usam as mesmas configurações, guardadas em `.cc-switch-privacy` na sua pasta de usuário; a desinstalação as mantém. Nenhuma tem assinatura de código, por isso o Windows SmartScreen pode avisar na primeira execução. Antes, compare o SHA-256 com o da página da versão. Não use o aplicativo ao mesmo tempo que o CC Switch oficial: os dois alteram as mesmas configurações das ferramentas.
 
 ## O que mudou e por quê
 

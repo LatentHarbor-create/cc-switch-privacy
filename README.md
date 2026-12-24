@@ -12,7 +12,7 @@ It is not affiliated with or endorsed by the CC Switch project. More: [Privacy](
 
 ## Download
 
-From [Releases](https://github.com/LatentHarbor-create/cc-switch-privacy/releases), for 64-bit Windows 10 and 11. Only the Windows version has been built so far; a macOS version will follow. Until then, other systems have to [build it](#build).
+From [Releases](https://github.com/LatentHarbor-create/cc-switch-privacy/releases/latest), for 64-bit Windows 10 and 11. Only the Windows version has been built so far; a macOS version will follow. Until then, other systems have to [build it](#build).
 
 - **Installer** (`.msi`): installs for your user account, without administrator rights. It can update itself. Automatic updates are off; turn them on in **Settings > About**. They download in the background and ask before installing.
 - **Portable** (`.zip`): extract it into a folder of its own and run `cc-switch.exe`. To update, use **Settings > About > Check for updates** and replace the files with the new ones.

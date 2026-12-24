@@ -8,9 +8,14 @@ Une seule application de bureau pour gérer les fournisseurs, les serveurs MCP, 
 - **Sans publicité.** Les relais sponsorisés, liens de parrainage et paramètres de suivi ont disparu. Vous pouvez toujours ajouter n'importe quel fournisseur.
 - **International, sans les réglages pensés pour la Chine.** Les services chinois de stockage sont supprimés de la synchronisation, les autres services de Chine continentale restent masqués tant que vous ne les activez pas, et l'interface existe en douze langues avec des messages d'erreur traduits.
 
-**[Télécharger](https://github.com/LatentHarbor-create/cc-switch-privacy/releases)** — Installateur avec mise à jour automatique facultative, ou version portable, pour Windows 10 et 11 64 bits · [Détails sur la confidentialité](../../PRIVACY.md) (English)
+**[Télécharger](https://github.com/LatentHarbor-create/cc-switch-privacy/releases/latest)** — Installateur avec mise à jour automatique facultative, ou version portable, pour Windows 10 et 11 64 bits · [Détails sur la confidentialité](../../PRIVACY.md) (English)
 
 Pour l'instant, seule la version Windows est compilée ; une version macOS suivra.
+
+- **Installateur** (`.msi`): s'installe pour votre compte seulement, sans droits d'administrateur. Les mises à jour automatiques sont désactivées ; activez-les dans **Paramètres > À propos**. Elles se téléchargent en arrière-plan, sont vérifiées avec la clé de signature de ce projet et demandent votre accord avant l'installation.
+- **Version portable** (`.zip`): extrayez-la dans un dossier à part et lancez `cc-switch.exe`. Pour la mettre à jour, recherchez les mises à jour dans **Paramètres > À propos** et remplacez les fichiers par les nouveaux.
+
+Les deux utilisent les mêmes réglages, conservés dans `.cc-switch-privacy` dans votre dossier utilisateur ; la désinstallation les garde. Aucune n'a de signature de code : Windows SmartScreen peut donc afficher un avertissement au premier lancement. Comparez d'abord le SHA-256 avec celui de la page de la version. N'utilisez pas l'application en même temps que le CC Switch officiel : les deux modifient les mêmes réglages d'outils.
 
 ## Ce qui a changé, et pourquoi
 

@@ -8,9 +8,14 @@ Eine Desktop-App, um Anbieter, MCP-Server, Skills und Nutzung von Claude Code, C
 - **Keine Werbung.** Gesponserte Zwischenanbieter, Empfehlungslinks und Tracking-Parameter sind entfernt. Jeden Anbieter können Sie weiterhin selbst hinzufügen.
 - **International, ohne die Voreinstellungen für China.** Chinesische Cloud-Speicher sind aus der Synchronisierung gelöscht, andere Dienste vom chinesischen Festland bleiben verborgen, bis Sie sie einschalten, und die Oberfläche gibt es in zwölf Sprachen mit übersetzten Fehlermeldungen.
 
-**[Herunterladen](https://github.com/LatentHarbor-create/cc-switch-privacy/releases)** — Installationsprogramm mit optionaler automatischer Aktualisierung oder portable Version für Windows 10 und 11 (64 Bit) · [Details zum Datenschutz](../../PRIVACY.md) (English)
+**[Herunterladen](https://github.com/LatentHarbor-create/cc-switch-privacy/releases/latest)** — Installationsprogramm mit optionaler automatischer Aktualisierung oder portable Version für Windows 10 und 11 (64 Bit) · [Details zum Datenschutz](../../PRIVACY.md) (English)
 
 Bisher gibt es nur eine fertige Version für Windows; eine Version für macOS folgt später.
+
+- **Installationsprogramm** (`.msi`): installiert nur für Ihr Benutzerkonto, ohne Administratorrechte. Automatische Updates sind aus; einschalten können Sie sie unter **Einstellungen > Über**. Sie werden im Hintergrund geladen, mit dem Signaturschlüssel dieses Projekts geprüft und erst nach Ihrer Zustimmung installiert.
+- **Portable Version** (`.zip`): in einen eigenen Ordner entpacken und `cc-switch.exe` starten. Zum Aktualisieren unter **Einstellungen > Über** nach Updates suchen und die Dateien durch die neuen ersetzen.
+
+Beide nutzen dieselben Einstellungen im Benutzerordner unter `.cc-switch-privacy`; beim Deinstallieren bleiben sie erhalten. Keine der beiden Versionen hat eine Codesignatur, daher kann Windows SmartScreen beim ersten Start warnen. Vergleichen Sie vorher den SHA-256-Wert mit dem auf der Release-Seite. Führen Sie die App nicht gleichzeitig mit dem offiziellen CC Switch aus, da beide dieselben Werkzeugeinstellungen ändern.
 
 ## Was geändert wurde und warum
 
