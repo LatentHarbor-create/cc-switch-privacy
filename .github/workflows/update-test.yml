@@ -63,7 +63,7 @@ jobs:
           pnpm tauri signer sign msi/0.0.2.msi > /dev/null
       - name: Install, update by hand, remove
         shell: pwsh
-        run: ./scripts/check-windows-installer.ps1 -Msi msi/0.0.1.msi
+        run: ./scripts/check-windows-installer.ps1 -Msi msi/0.0.1.msi -NewerMsi msi/0.0.2.msi
       - name: Let the installed app update itself
         shell: pwsh
         run: |

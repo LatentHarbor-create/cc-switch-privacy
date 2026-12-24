@@ -70,7 +70,7 @@ jobs:
         run: |
           Expand-Archive (Get-Item assets/*.zip) -DestinationPath unpacked
           ./scripts/check-windows-startup.ps1 -Exe unpacked/cc-switch.exe
-      - name: Install, update and remove
+      - name: Install and remove
         shell: pwsh
         run: ./scripts/check-windows-installer.ps1 -Msi (Get-Item assets/*.msi)
       - uses: actions/upload-artifact@v4

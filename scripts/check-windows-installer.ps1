@@ -1,11 +1,11 @@
 <#
 Installs, updates and removes the MSI on a throwaway Windows machine, and checks that
 - it installs for the current user, without the portable marker;
-- a silent update closes and restarts this app, but leaves the official CC Switch alone
+- with -NewerMsi: a silent update closes and restarts this app, but leaves the official CC Switch alone
   (a stand-in process named cc-switch.exe);
 - removing it leaves no program files, shortcut or startup entry, and keeps the user's data.
 #>
-param([Parameter(Mandatory)][string]$Msi)
+param([Parameter(Mandatory)][string]$Msi, [string]$NewerMsi)
 $ErrorActionPreference = "Stop"
 if (-not $env:GITHUB_ACTIONS) { throw "Run this only on a CI machine." }
 
@@ -51,13 +51,18 @@ $first = Start-Process $exe -PassThru
 Start-Sleep -Seconds 15
 Assert (-not $first.HasExited) "installed app runs"
 
-# What tauri-plugin-updater runs.
-Invoke-Msi "/i `"$msiPath`" /passive /promptrestart REBOOT=ReallySuppress AUTOLAUNCHAPP=True"
-Start-Sleep -Seconds 10
-$first.Refresh()
-Assert $first.HasExited "update closed the running app"
-Assert ([bool](Get-App)) "update started the app again"
-Assert (-not $decoy.HasExited) "update left the official app running"
+# Needs a package with a higher version: installing the same one again is a repair to Windows
+# Installer, and the package does not start the app after a repair.
+if ($NewerMsi) {
+  $msiPath = (Resolve-Path $NewerMsi).Path
+  # What tauri-plugin-updater runs.
+  Invoke-Msi "/i `"$msiPath`" /passive /promptrestart REBOOT=ReallySuppress AUTOLAUNCHAPP=True"
+  Start-Sleep -Seconds 10
+  $first.Refresh()
+  Assert $first.HasExited "update closed the running app"
+  Assert ([bool](Get-App)) "update started the app again"
+  Assert (-not $decoy.HasExited) "update left the official app running"
+}
 
 Get-App | Stop-Process -Force
 Start-Sleep -Seconds 2
