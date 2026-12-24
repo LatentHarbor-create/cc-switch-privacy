@@ -44,9 +44,7 @@ const ps = (command) =>
     encoding: "utf8",
   }).trim();
 const installedVersion = () =>
-  ps(
-    "(Get-ItemProperty HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\* | Where-Object DisplayName -eq 'CC Switch Privacy').DisplayVersion",
-  );
+  ps(`(Get-Item '${exe}').VersionInfo.ProductVersion`);
 const pids = () =>
   ps(
     "(Get-Process cc-switch-privacy -ErrorAction SilentlyContinue).Id -join ','",
