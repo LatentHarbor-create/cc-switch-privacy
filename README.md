@@ -81,6 +81,7 @@ git fetch upstream --tags
 git merge <tag>
 # Upstream's manual, release notes and packaging files are not part of this fork.
 git rm -r --ignore-unmatch docs/release-notes docs/user-manual docs/guides docs/images flatpak deplink.html session-manager.md assets
+# Set the new version as UPSTREAM in .github/workflows/release.yml and in the README files.
 # For conflicts in src/config/*Presets.ts, src/icons/extracted and src/i18n/locales, take upstream's side.
 node scripts/privacy-presets.mjs
 node scripts/privacy-identity.mjs

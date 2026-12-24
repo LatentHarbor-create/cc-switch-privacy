@@ -120,9 +120,13 @@ jobs:
             assets/*.zip
             assets/*.msi
       - name: Create the draft
+        env:
+          # The CC Switch version this fork is based on; change it after merging upstream.
+          UPSTREAM: 4.0.60
         run: |
           node scripts/release-files.mjs assets/latest.json changes.md assets/*.msi
           {
+            printf '**Based on [CC Switch %s](https://github.com/farion1231/cc-switch/releases/tag/v%s).**\n\n' "$UPSTREAM" "$UPSTREAM"
             printf '## What is new\n\n'
             cat changes.md
             printf '\n## About\n\n'
@@ -130,4 +134,4 @@ jobs:
             printf '\n**SHA-256**\n\n```\n%s\n```\n' "$(cat assets/*.sha256)"
           } > notes.md
           gh release create "$TAG" assets/* --draft --target "$GITHUB_SHA" \
-            --title "CC Switch Privacy $TAG" --notes-file notes.md
+            --title "CC Switch Privacy $TAG (based on CC Switch $UPSTREAM)" --notes-file notes.md
