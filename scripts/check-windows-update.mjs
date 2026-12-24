@@ -44,7 +44,10 @@ const ps = (command) =>
     encoding: "utf8",
   }).trim();
 const installedVersion = () =>
-  ps(`(Get-Item '${exe}').VersionInfo.ProductVersion`);
+  // An administrator's per-user installation can be listed under HKLM.
+  ps(
+    "(Get-ItemProperty HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\*, HKLM:\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\* -ErrorAction SilentlyContinue | Where-Object DisplayName -eq 'CC Switch Privacy').DisplayVersion",
+  );
 const pids = () =>
   ps(
     "(Get-Process cc-switch-privacy -ErrorAction SilentlyContinue).Id -join ','",
