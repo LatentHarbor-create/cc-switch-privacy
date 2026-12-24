@@ -35,7 +35,7 @@ import {
 } from "@/components/settings/SettingsLayout";
 
 // Images, not emoji: Windows shows flag emoji as two letters.
-const flags = import.meta.glob<string>("/src/assets/flags/*.svg", {
+const flags = import.meta.glob<string>("../../../assets/flags/*.svg", {
   eager: true,
   query: "?url",
   import: "default",
@@ -81,7 +81,9 @@ export function GeneralSection({
                     <SelectItem key={language.id} value={language.id}>
                       <span className="flex items-center gap-2">
                         <img
-                          src={flags[`/src/assets/flags/${language.flag}.svg`]}
+                          src={
+                            flags[`../../../assets/flags/${language.flag}.svg`]
+                          }
                           alt=""
                           draggable={false}
                           className="h-3 w-4 shrink-0 rounded-[2px] ring-1 ring-border"

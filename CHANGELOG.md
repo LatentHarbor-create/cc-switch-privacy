@@ -6,7 +6,7 @@ This file lists the changes of this fork. For the code it is based on, see the [
 
 - New installer for Windows. It installs for your user account without administrator rights, next to the official CC Switch if you have it. The portable version stays available and uses the same settings.
 - The installed version can update itself. This is off until you turn it on in **Settings > About**. It downloads in the background, checks the file against this project's signing key and asks before installing.
-- The language menu shows flags.
+- The language menu shows flags. The themes are called Light and Dark.
 - If the database comes from a newer version of the app, the button on the start screen works: it checks for an update, then installs it or opens the download. It goes online only when you click it.
 - The Synology example for cloud sync uses the HTTPS address (port 5006). The old HTTP example could not work, because the app refuses unencrypted sync.
 
