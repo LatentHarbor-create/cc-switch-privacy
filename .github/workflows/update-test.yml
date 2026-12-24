@@ -48,8 +48,12 @@ jobs:
           for version in 0.0.1 0.0.2; do
             node -e '
               const [version, pubkey] = process.argv.slice(1);
-              require("fs").writeFileSync("test.conf.json", JSON.stringify({
+              const fs = require("fs");
+              const { app } = JSON.parse(fs.readFileSync("src-tauri/tauri.windows.conf.json", "utf8"));
+              app.windows[0].additionalBrowserArgs += " --remote-debugging-port=9333";
+              fs.writeFileSync("test.conf.json", JSON.stringify({
                 version,
+                app,
                 plugins: { updater: {
                   pubkey,
                   endpoints: ["http://127.0.0.1:8123/latest.json"],

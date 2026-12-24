@@ -7,7 +7,8 @@
  *   node scripts/check-windows-update.mjs <new.msi> <new version>
  *
  * Expects <new.msi>.sig and the old version already installed. The app is
- * driven through the debugging port of its WebView2 window.
+ * driven through the debugging port of its WebView2 window, which only the test
+ * builds open.
  */
 import { execFileSync, spawn } from "node:child_process";
 import fs from "node:fs";
@@ -22,7 +23,7 @@ const exe = path.join(
   "Programs/CC Switch Privacy/cc-switch-privacy.exe",
 );
 const SERVER = 8123; // also in update-test.yml
-const DEBUG = 9333;
+const DEBUG = 9333; // also in update-test.yml
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 async function until(what, seconds, probe) {
   const end = Date.now() + seconds * 1000;
@@ -75,23 +76,23 @@ const server = http
   })
   .listen(SERVER, "127.0.0.1");
 
-const { app } = JSON.parse(
-  fs.readFileSync("src-tauri/tauri.windows.conf.json", "utf8"),
-);
-spawn(exe, {
-  detached: true,
-  stdio: "ignore",
-  env: {
-    ...process.env,
-    WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS: `${app.windows[0].additionalBrowserArgs} --remote-debugging-port=${DEBUG}`,
-  },
-}).unref();
+spawn(exe, { detached: true, stdio: "ignore" }).unref();
 
+let targets = "no answer";
 const page = await until("the old version shows its window", 60, async () => {
   const list = await (await fetch(`http://127.0.0.1:${DEBUG}/json`)).json();
+  targets = list.map(({ type, url }) => `${type} ${url}`).join(", ");
   return list.find(
     (target) => target.type === "page" && !/tray/.test(target.url),
   );
+}).catch((error) => {
+  console.log(`Debugging port: ${targets}`);
+  console.log(
+    ps(
+      "Get-CimInstance Win32_Process -Filter \"Name='msedgewebview2.exe' or Name='cc-switch-privacy.exe'\" | ForEach-Object CommandLine",
+    ),
+  );
+  throw error;
 });
 const socket = new WebSocket(page.webSocketDebuggerUrl);
 await new Promise((resolve, reject) => {
