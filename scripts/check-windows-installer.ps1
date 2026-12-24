@@ -42,7 +42,10 @@ Assert (Test-Path $exe) "installed for the current user"
 Assert (-not (Test-Path "$dir\portable.ini")) "portable marker removed"
 Assert (Test-Path $link) "Start menu shortcut"
 $command = (Get-ItemProperty "HKCU:\Software\Classes\ccswitchprivacy\shell\open\command")."(default)"
-Assert ($command -like "*cc-switch-privacy.exe*") "link protocol registered"
+"link command: $command"
+# Windows Installer writes the short (8.3) path here, so compare the file, not its name.
+$target = [regex]::Match($command, '^"([^"]+)" "%1"$').Groups[1].Value
+Assert ($target -and (Get-FileHash $target).Hash -eq (Get-FileHash $exe).Hash) "link protocol registered"
 
 $first = Start-Process $exe -PassThru
 Start-Sleep -Seconds 15
