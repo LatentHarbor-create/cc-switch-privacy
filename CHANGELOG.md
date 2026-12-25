@@ -2,6 +2,11 @@
 
 This file lists the changes of this fork. For the code it is based on, see the [CC Switch changelog](https://github.com/farion1231/cc-switch/blob/main/CHANGELOG.md).
 
+## 0.1.3
+
+- The Windows installer speaks the language of Windows: English, Spanish, French, Brazilian Portuguese, Russian, German, Japanese, Turkish, Korean, Traditional Chinese (also for Hong Kong) or Simplified Chinese. It is now an `.exe` file, because an `.msi` holds only one language.
+- An installed 0.1.2 can update to it from inside the app. The old version is removed on the way; its folder, the settings and "start with the system" stay as they were.
+
 ## 0.1.2
 
 - New installer for Windows. It installs for your user account without administrator rights, next to the official CC Switch if you have it. The portable version stays available and uses the same settings.

@@ -19,5 +19,8 @@
         "center": true
       }
     ]
+  },
+  "bundle": {
+    "targets": ["nsis"]
   }
 }

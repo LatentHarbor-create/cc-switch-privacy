@@ -1,7 +1,7 @@
 use crate::error::AppError;
 use auto_launch::{AutoLaunch, AutoLaunchBuilder};
 
-/// Also named in wix/per-user-main.wxs, which removes the entry on uninstall.
+/// Also named in nsis/hooks.nsh; the uninstaller removes the entry of this name (productName).
 const APP_NAME: &str = "CC Switch Privacy";
 
 /// 获取 macOS 上的 .app bundle 路径

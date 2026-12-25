@@ -12,7 +12,7 @@ Une seule application de bureau pour gérer les fournisseurs, les serveurs MCP, 
 
 Pour l'instant, seule la version Windows est compilée ; une version macOS suivra.
 
-- **Installateur** (`.msi`): s'installe pour votre compte seulement, sans droits d'administrateur. Les mises à jour automatiques sont désactivées ; activez-les dans **Paramètres > À propos**. Elles se téléchargent en arrière-plan, sont vérifiées avec la clé de signature de ce projet et demandent votre accord avant l'installation.
+- **Installateur** (`.exe`): s'installe pour votre compte seulement, sans droits d'administrateur. Les mises à jour automatiques sont désactivées ; activez-les dans **Paramètres > À propos**. Elles se téléchargent en arrière-plan, sont vérifiées avec la clé de signature de ce projet et demandent votre accord avant l'installation.
 - **Version portable** (`.zip`): extrayez-la dans un dossier à part et lancez `cc-switch.exe`. Pour la mettre à jour, recherchez les mises à jour dans **Paramètres > À propos** et remplacez les fichiers par les nouveaux.
 
 Les deux utilisent les mêmes réglages, conservés dans `.cc-switch-privacy` dans votre dossier utilisateur ; la désinstallation les garde. Aucune n'a de signature de code : Windows SmartScreen peut donc afficher un avertissement au premier lancement. Comparez d'abord le SHA-256 avec celui de la page de la version. N'utilisez pas l'application en même temps que le CC Switch officiel : les deux modifient les mêmes réglages d'outils.

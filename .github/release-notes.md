@@ -12,7 +12,7 @@ One desktop app to manage providers, MCP servers, skills and usage for Claude Co
 
 For 64-bit Windows 10 and 11. Only the Windows version has been built so far; a macOS version will follow.
 
-- **Installer** (`.msi`): installs for your user account, without administrator rights. It can update itself: automatic updates are off until you turn them on in **Settings > About**, and it asks before installing.
+- **Installer** (`.exe`): installs for your user account, without administrator rights. It can update itself: automatic updates are off until you turn them on in **Settings > About**, and it asks before installing.
 - **Portable** (`.zip`): extract it into a folder of its own and run `cc-switch.exe`. To update, replace the files with the new ones.
 
 Both use the same settings and encrypted keys, kept in `.cc-switch-privacy` in your user folder.

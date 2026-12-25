@@ -14,7 +14,7 @@ It is not affiliated with or endorsed by the CC Switch project. More: [Privacy](
 
 From [Releases](https://github.com/LatentHarbor-create/cc-switch-privacy/releases/latest), for 64-bit Windows 10 and 11. Only the Windows version has been built so far; a macOS version will follow. Until then, other systems have to [build it](#build).
 
-- **Installer** (`.msi`): installs for your user account, without administrator rights. It can update itself. Automatic updates are off; turn them on in **Settings > About**. They download in the background and ask before installing.
+- **Installer** (`.exe`): installs for your user account, without administrator rights. It can update itself. Automatic updates are off; turn them on in **Settings > About**. They download in the background and ask before installing.
 - **Portable** (`.zip`): extract it into a folder of its own and run `cc-switch.exe`. To update, use **Settings > About > Check for updates** and replace the files with the new ones.
 
 You can change from one to the other at any time; both use the same settings. Neither is code-signed, so Windows SmartScreen may warn on the first start. Compare the SHA-256 with the one on the release page, then choose **More info** and **Run anyway**. Updates are checked against this project's own signing key before they are installed.

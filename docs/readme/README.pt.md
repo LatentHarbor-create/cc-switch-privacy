@@ -12,7 +12,7 @@ Um único aplicativo de desktop para gerenciar provedores, servidores MCP, skill
 
 Por enquanto, apenas a versão para Windows foi compilada; a versão para macOS virá depois.
 
-- **Instalador** (`.msi`): instala apenas para o seu usuário, sem permissão de administrador. As atualizações automáticas vêm desativadas; ative-as em **Configurações > Sobre**. Elas são baixadas em segundo plano, verificadas com a chave de assinatura deste projeto e pedem confirmação antes de instalar.
+- **Instalador** (`.exe`): instala apenas para o seu usuário, sem permissão de administrador. As atualizações automáticas vêm desativadas; ative-as em **Configurações > Sobre**. Elas são baixadas em segundo plano, verificadas com a chave de assinatura deste projeto e pedem confirmação antes de instalar.
 - **Versão portátil** (`.zip`): extraia em uma pasta própria e execute `cc-switch.exe`. Para atualizar, busque atualizações em **Configurações > Sobre** e substitua os arquivos pelos novos.
 
 As duas usam as mesmas configurações, guardadas em `.cc-switch-privacy` na sua pasta de usuário; a desinstalação as mantém. Nenhuma tem assinatura de código, por isso o Windows SmartScreen pode avisar na primeira execução. Antes, compare o SHA-256 com o da página da versão. Não use o aplicativo ao mesmo tempo que o CC Switch oficial: os dois alteram as mesmas configurações das ferramentas.

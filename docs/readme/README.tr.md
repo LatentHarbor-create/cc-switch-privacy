@@ -12,7 +12,7 @@ Claude Code, Codex, Gemini CLI ve diğer yapay zekâ kodlama araçlarının sağ
 
 Şimdilik yalnızca Windows sürümü derlendi; macOS sürümü daha sonra gelecek.
 
-- **Yükleyici** (`.msi`): yalnızca kendi kullanıcı hesabınıza kurulur, yönetici izni gerekmez. Otomatik güncellemeler kapalıdır; **Ayarlar > Hakkında** bölümünden açabilirsiniz. Güncellemeler arka planda indirilir, bu projenin imza anahtarıyla doğrulanır ve kurulmadan önce size sorulur.
+- **Yükleyici** (`.exe`): yalnızca kendi kullanıcı hesabınıza kurulur, yönetici izni gerekmez. Otomatik güncellemeler kapalıdır; **Ayarlar > Hakkında** bölümünden açabilirsiniz. Güncellemeler arka planda indirilir, bu projenin imza anahtarıyla doğrulanır ve kurulmadan önce size sorulur.
 - **Taşınabilir sürüm** (`.zip`): ayrı bir klasöre çıkarın ve `cc-switch.exe` dosyasını çalıştırın. Güncellemek için **Ayarlar > Hakkında** bölümünden güncellemeleri kontrol edin ve dosyaları yenileriyle değiştirin.
 
 İkisi de kullanıcı klasörünüzdeki `.cc-switch-privacy` içinde bulunan aynı ayarları kullanır; program kaldırıldığında ayarlar kalır. İkisinde de kod imzası yoktur, bu yüzden Windows SmartScreen ilk açılışta uyarabilir. Önce SHA-256 değerini sürüm sayfasındakiyle karşılaştırın. Uygulamayı resmi CC Switch ile aynı anda çalıştırmayın; ikisi de aynı araç ayarlarını değiştirir.
