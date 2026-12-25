@@ -1,6 +1,6 @@
 # Manual only. Tests the installer and a real in-app update before a release:
-# builds two versions with a throwaway key and a local update address, installs the
-# older one and lets it update itself. The release key is not used here.
+# builds 0.1.2 (an MSI) and two versions of this source with a throwaway key and a local
+# update address, installs the oldest and lets it update itself twice. The release key is not used here.
 name: Installer and update test (Windows, manual)
 
 on:
@@ -16,7 +16,7 @@ concurrency:
 jobs:
   update:
     runs-on: windows-2025
-    timeout-minutes: 45
+    timeout-minutes: 60
     env:
       CARGO_PROFILE_DEV_DEBUG: 0
     steps:
@@ -37,15 +37,16 @@ jobs:
         run: |
           npm install --global pnpm@10.12.3
           pnpm install --frozen-lockfile
-      - name: Build two versions
+      # 0.0.1 is the source of 0.1.2, the only version published as an MSI.
+      - name: Build three versions
         shell: bash
         run: |
           set -euo pipefail
           export TAURI_SIGNING_PRIVATE_KEY_PASSWORD=test
           pnpm tauri signer generate --ci -w test.key -p test > /dev/null
           export TAURI_SIGNING_PRIVATE_KEY="$(cat test.key)"
-          mkdir msi
-          for version in 0.0.1 0.0.2; do
+          export CARGO_TARGET_DIR="$(cygpath -m "$PWD/src-tauri/target")"
+          config() { # <version>
             node -e '
               const [version, pubkey] = process.argv.slice(1);
               const fs = require("fs");
@@ -60,20 +61,42 @@ jobs:
                   dangerousInsecureTransportProtocol: true,
                 } },
               }));
-            ' "$version" "$(cat test.key.pub)"
+            ' "$1" "$pubkey"
+          }
+          pubkey="$(cat test.key.pub)"
+          mkdir installers
+          out="$PWD/installers"
+          git fetch -q --depth 1 origin tag v0.1.2
+          git worktree add -q "$RUNNER_TEMP/old" v0.1.2
+          (
+            cd "$RUNNER_TEMP/old"
+            pnpm install --frozen-lockfile
+            config 0.0.1
             pnpm tauri build --debug --bundles msi --config test.conf.json
-            cp src-tauri/target/debug/bundle/msi/*_"$version"_*.msi "msi/$version.msi"
+          )
+          cp src-tauri/target/debug/bundle/msi/*_0.0.1_*.msi "$out/0.0.1.msi"
+          for version in 0.0.2 0.0.3; do
+            config "$version"
+            pnpm tauri build --debug --bundles nsis --config test.conf.json
+            cp src-tauri/target/debug/bundle/nsis/*_"$version"_*.exe "$out/$version.exe"
+            pnpm tauri signer sign "installers/$version.exe" > /dev/null
           done
-          pnpm tauri signer sign msi/0.0.2.msi > /dev/null
-      - name: Install, update by hand, remove
+      - uses: actions/upload-artifact@v4
+        with:
+          name: test-installers
+          path: installers/*.exe
+          retention-days: 3
+      - name: Install, update by hand, replace the MSI version, remove
         shell: pwsh
-        run: ./scripts/check-windows-installer.ps1 -Msi msi/0.0.1.msi -NewerMsi msi/0.0.2.msi
-      - name: Let the installed app update itself
+        run: ./scripts/check-windows-installer.ps1 -Setup installers/0.0.2.exe -Newer installers/0.0.3.exe -OldMsi installers/0.0.1.msi
+      - name: Let the installed MSI version update itself, then again
         shell: pwsh
         run: |
-          Start-Process msiexec.exe -ArgumentList "/i msi\0.0.1.msi /qn" -Wait
-          node scripts/check-windows-update.mjs msi/0.0.2.msi 0.0.2
-          if ($LASTEXITCODE -ne 0) { throw "update test failed" }
+          Start-Process msiexec.exe -ArgumentList "/i installers\0.0.1.msi /qn" -Wait
+          foreach ($version in "0.0.2", "0.0.3") {
+            node scripts/check-windows-update.mjs "installers/$version.exe" $version
+            if ($LASTEXITCODE -ne 0) { throw "update to $version failed" }
+          }
       - name: App log
         if: ${{ !cancelled() }}
         shell: pwsh

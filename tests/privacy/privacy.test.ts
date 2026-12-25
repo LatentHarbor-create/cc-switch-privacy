@@ -183,15 +183,38 @@ describe("network surface", () => {
   // replaces the running program by its file name.
   it("does not share a program name with the official app", () => {
     expect(tauri.mainBinaryName).toBe("cc-switch-privacy");
-    const installer = read("src-tauri/wix/per-user-main.wxs");
-    expect([...installer.matchAll(/Target="([^"]+\.exe)"/g)].map((m) => m[1]))
-      // The third is the shortcut that runs msiexec to uninstall.
-      .toEqual([
-        "cc-switch-privacy.exe",
-        "cc-switch-privacy.exe",
-        "[System64Folder]msiexec.exe",
-      ]);
-    expect(installer).not.toContain('Key="Software\\ccswitch\\');
+    const hooks = read("src-tauri/nsis/hooks.nsh");
+    expect(hooks).toContain('!define OUR_EXE "cc-switch-privacy.exe"');
+    // The hooks look for the old installation and the startup entry by these names.
+    expect(tauri.productName).toBe("CC Switch Privacy");
+    expect(tauri.bundle.publisher).toBe("CC Switch Privacy");
+    expect(hooks).toContain('!define OUR_NAME "CC Switch Privacy"');
+    expect(read("src-tauri/src/auto_launch.rs")).toContain(
+      'const APP_NAME: &str = "CC Switch Privacy";',
+    );
+  });
+
+  it("has an installer with complete texts in every language", () => {
+    const { languages, customLanguageFiles } = tauri.bundle.windows.nsis;
+    // The first is used when none matches; Windows for Hong Kong takes the first Chinese.
+    expect(languages[0]).toBe("English");
+    expect(languages.indexOf("TradChinese")).toBeLessThan(
+      languages.indexOf("SimpChinese"),
+    );
+    expect(Object.keys(customLanguageFiles)).toEqual(languages);
+    const names = (language: string) =>
+      [
+        ...read(`src-tauri/${customLanguageFiles[language]}`).matchAll(
+          /^LangString (\w+) \$\{LANG_(\w+)\} "[^"]+"$/gm,
+        ),
+      ].map(([, name, id]) => {
+        expect(id).toBe(language.toUpperCase());
+        return name;
+      });
+    const expected = names("English").sort();
+    expect(expected).toHaveLength(27);
+    for (const language of languages)
+      expect(names(language).sort(), language).toEqual(expected);
   });
 
   it("keeps the renderer from contacting any remote host", () => {

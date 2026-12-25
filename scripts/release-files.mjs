@@ -5,9 +5,9 @@
  *                by the updater of the installed version
  *   changes.md   the section for this version, for the release page
  *
- *   node scripts/release-files.mjs <latest.json> <changes.md> [installer.msi]
+ *   node scripts/release-files.mjs <latest.json> <changes.md> [installer.exe]
  *
- * With an installer, its signature (<installer.msi>.sig) is checked against the
+ * With an installer, its signature (<installer.exe>.sig) is checked against the
  * key built into the app and added to latest.json. A release signed with
  * another key would look fine here and fail on every user's computer.
  */

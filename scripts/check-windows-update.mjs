@@ -4,9 +4,9 @@
  * version finds a newer one on a local server, refuses it while the signature
  * is wrong, then installs it and starts again. See .github/workflows/update-test.yml.
  *
- *   node scripts/check-windows-update.mjs <new.msi> <new version>
+ *   node scripts/check-windows-update.mjs <new installer.exe> <new version>
  *
- * Expects <new.msi>.sig and the old version already installed. The app is
+ * Expects the signature in <new installer.exe>.sig and the old version already installed. The app is
  * driven through the debugging port of its WebView2 window, which only the test
  * builds open.
  */
@@ -17,7 +17,7 @@ import path from "node:path";
 
 if (!process.env.GITHUB_ACTIONS)
   throw new Error("Run this only on a CI machine.");
-const [msi, newVersion] = process.argv.slice(2);
+const [installer, newVersion] = process.argv.slice(2);
 const exe = path.join(
   process.env.LOCALAPPDATA,
   "Programs/CC Switch Privacy/cc-switch-privacy.exe",
@@ -44,7 +44,7 @@ const ps = (command) =>
     encoding: "utf8",
   }).trim();
 const installedVersion = () =>
-  // An administrator's per-user installation can be listed under HKLM.
+  // An administrator's per-user MSI can be listed under HKLM. Two entries never equal one version.
   ps(
     "(Get-ItemProperty HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\*, HKLM:\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\* -ErrorAction SilentlyContinue | Where-Object DisplayName -eq 'CC Switch Privacy').DisplayVersion",
   );
@@ -53,13 +53,13 @@ const pids = () =>
     "(Get-Process cc-switch-privacy -ErrorAction SilentlyContinue).Id -join ','",
   );
 
-const good = fs.readFileSync(`${msi}.sig`, "utf8").trim();
-const file = fs.readFileSync(msi);
+const good = fs.readFileSync(`${installer}.sig`, "utf8").trim();
+const file = fs.readFileSync(installer);
 let served = Buffer.concat([file, Buffer.from("tampered")]);
 const server = http
   .createServer((request, response) => {
     console.log(`  ${request.method} ${request.url}`);
-    if (request.url === "/new.msi") return response.end(served);
+    if (request.url === "/new.exe") return response.end(served);
     response.setHeader("content-type", "application/json");
     response.end(
       JSON.stringify({
@@ -69,7 +69,7 @@ const server = http
         platforms: {
           "windows-x86_64": {
             signature: good,
-            url: `http://127.0.0.1:${SERVER}/new.msi`,
+            url: `http://127.0.0.1:${SERVER}/new.exe`,
           },
         },
       }),
